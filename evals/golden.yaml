@@ -1,0 +1,133 @@
+# Golden question set. DRAFT: every question still needs the owner's review.
+#
+# expect   ANSWER | DEFLECT | REFUSE (the decision the pipeline should reach)
+# cards    ANSWER: any of these in the final top 5 counts as a hit.
+#          DEFLECT: the out-of-scope card the question is about.
+# contacts DEFLECT: the NPC may name any of these.
+# split    dev (threshold tuning) or test (reported numbers). About 30% dev.
+#
+# The REFUSE questions have not yet been run through retrieval against the full
+# archive (see SPEC.md, "Rules for writing it"). That waits for milestone 2.
+
+# ---- answerable in scope (50)
+- {id: a01, split: dev,  npc: rosie,  expect: ANSWER, q: "When did you last lay eyes on Walter?", cards: [rosie-tuesday-night]}
+- {id: a02, split: test, npc: rosie,  expect: ANSWER, q: "What does Halvorsen usually order, and when?", cards: [rosie-walter-regular, rumor-end-stool]}
+- {id: a03, split: test, npc: rosie,  expect: ANSWER, q: "Was he carrying anything with him that evening?", cards: [rosie-on-satchel, rosie-tuesday-night]}
+- {id: a04, split: dev,  npc: rosie,  expect: ANSWER, q: "How busy was the place the night he vanished?", cards: [rosie-tuesday-slow, rumor-lantern-hours]}
+- {id: a05, split: test, npc: rosie,  expect: ANSWER, q: "What do people say about where the good liquor here comes from?", cards: [rumor-lantern-whisky]}
+- {id: a06, split: test, npc: rosie,  expect: ANSWER, q: "Who covers for you on your day off?", cards: [rumor-rosie-monday, rumor-bert]}
+- {id: a07, split: test, npc: rosie,  expect: ANSWER, q: "Could the old man at the bar have overheard anything?", cards: [rumor-petey-sousa, rosie-on-petey]}
+- {id: a08, split: dev,  npc: rosie,  expect: ANSWER, q: "Who ran this place before the current owner?", cards: [rosie-on-garrity, rumor-garrity-days, courier-1945-12-11-garrity-obit, courier-1946-03-22-lantern-new-owner]}
+
+- {id: a09, split: test, npc: eddie,  expect: ANSWER, q: "Did you see anybody at the pier around twelve that night?", cards: [eddie-midnight-gate]}
+- {id: a10, split: test, npc: eddie,  expect: ANSWER, q: "How did the bookkeeper seem when you sold him his newspaper?", cards: [eddie-walter-paper]}
+- {id: a11, split: dev,  npc: eddie,  expect: ANSWER, q: "What kind of car does the tally clerk drive?", cards: [eddie-hudson]}
+- {id: a12, split: test, npc: eddie,  expect: ANSWER, q: "Seen any odd deliveries behind the bar?", cards: [eddie-alley-truck]}
+- {id: a13, split: test, npc: eddie,  expect: ANSWER, q: "Does the detective pay for what he drinks?", cards: [eddie-on-malloy, rumor-malloy-drinks-free]}
+- {id: a14, split: dev,  npc: eddie,  expect: ANSWER, q: "What happened to your bike?", cards: [eddie-on-bicycle]}
+- {id: a15, split: test, npc: eddie,  expect: ANSWER, q: "Was any vessel expected at Pier 9 late on the fourteenth?", cards: [courier-1947-10-14-shipping-news]}
+- {id: a16, split: test, npc: eddie,  expect: ANSWER, q: "Was the movie house open on Tuesday?", cards: [courier-1947-10-13-orpheum-dark]}
+
+- {id: a17, split: dev,  npc: vince,  expect: ANSWER, q: "Where were you on the evening of the fourteenth?", cards: [vince-tuesday]}
+- {id: a18, split: test, npc: vince,  expect: ANSWER, q: "How well do you know the missing man?", cards: [vince-on-walter, rumor-end-stool]}
+- {id: a19, split: test, npc: vince,  expect: ANSWER, q: "Have the police been round to talk to you?", cards: [vince-on-police]}
+- {id: a20, split: test, npc: vince,  expect: ANSWER, q: "When did you take this place over?", cards: [vince-on-the-bar, bio-vince, courier-1946-03-22-lantern-new-owner]}
+- {id: a21, split: dev,  npc: vince,  expect: ANSWER, q: "What did you do for a living before the tavern?", cards: [vince-on-carroway, bio-vince, courier-1946-02-14-moretti-supply-sold]}
+- {id: a22, split: test, npc: vince,  expect: ANSWER, q: "Who do you buy your stock from?", cards: [carroway-beverage-to-lantern-1947-10-01, carroway-beverage-to-lantern-1947-09-01, carroway-beverage-to-lantern-1947-08-01, rumor-house-rye]}
+- {id: a23, split: test, npc: vince,  expect: ANSWER, q: "Who's the fellow who plays music here?", cards: [vince-on-slim, rumor-slim-piano, courier-1947-09-12-lantern-piano]}
+- {id: a24, split: dev,  npc: vince,  expect: ANSWER, q: "What time do you shut for the night?", cards: [rumor-lantern-hours, license-board-to-lantern-1947-03-20, courier-1947-03-18-closing-hour]}
+
+- {id: a25, split: test, npc: gus,    expect: ANSWER, q: "Walk me through your day on the fourteenth.", cards: [gus-tuesday]}
+- {id: a26, split: test, npc: gus,    expect: ANSWER, q: "Where do you suppose he has gone?", cards: [gus-theory]}
+- {id: a27, split: dev,  npc: gus,    expect: ANSWER, q: "Who is able to unlock the yard entrance?", cards: [record-pier9-keys]}
+- {id: a28, split: test, npc: gus,    expect: ANSWER, q: "What happens when a boat comes in after closing time?", cards: [record-pier9-night-procedure]}
+- {id: a29, split: test, npc: gus,    expect: ANSWER, q: "What cargo came across the pier during the day he disappeared?", cards: [record-pier9-day-tally-1947-10-14]}
+- {id: a30, split: dev,  npc: gus,    expect: ANSWER, q: "Is there any paperwork for a late landing on the night Walter vanished?", cards: [record-pier9-night-sheets-october]}
+- {id: a31, split: test, npc: gus,    expect: ANSWER, q: "Where is your boss this week?", cards: [record-pier9-creel-away, creel-to-pier9-1947-10-11]}
+- {id: a32, split: test, npc: gus,    expect: ANSWER, q: "Why is nobody guarding this pier after dark?", cards: [gus-on-watchman, record-pier9-staff, courier-1947-08-16-tibbet-retires, tibbet-to-pier9-1947-08-01]}
+- {id: a33, split: test, npc: gus,    expect: ANSWER, q: "Which boats belong to the company?", cards: [record-pier9-fleet, courier-1947-04-12-lighterage-year]}
+
+- {id: a34, split: dev,  npc: ida,    expect: ANSWER, q: "Why come to me instead of leaving it with the police?", cards: [ida-hiring]}
+- {id: a35, split: test, npc: ida,    expect: ANSWER, q: "What did your brother say the last time he wrote?", cards: [walter-to-ida-1947-10-14]}
+- {id: a36, split: test, npc: ida,    expect: ANSWER, q: "Did Walter ever mention keeping extra accounts for his employer?", cards: [walter-to-ida-1947-10-07]}
+- {id: a37, split: dev,  npc: ida,    expect: ANSWER, q: "Did he tell you about a man at work who came into money?", cards: [walter-to-ida-1947-09-30]}
+- {id: a38, split: test, npc: ida,    expect: ANSWER, q: "How was he the last time you saw him in person?", cards: [ida-last-visit]}
+- {id: a39, split: test, npc: ida,    expect: ANSWER, q: "Who told you he had not come home?", cards: [daley-to-ida-1947-10-15]}
+- {id: a40, split: test, npc: ida,    expect: ANSWER, q: "Are you certain the bag they found is his?", cards: [ida-on-satchel]}
+- {id: a41, split: dev,  npc: ida,    expect: ANSWER, q: "What is his routine in an ordinary week?", cards: [ida-walter-habits]}
+
+- {id: a42, split: test, npc: malloy, expect: ANSWER, q: "What did the beat cop note at Pier 9 late that Tuesday?", cards: [blotter-4466]}
+- {id: a43, split: test, npc: malloy, expect: ANSWER, q: "What was inside the bag they pulled from the water?", cards: [blotter-4489]}
+- {id: a44, split: dev,  npc: malloy, expect: ANSWER, q: "Who came in to report him gone?", cards: [blotter-4471, courier-1947-10-16-bookkeeper-missing]}
+- {id: a45, split: test, npc: malloy, expect: ANSWER, q: "Was any money gone from the shipping office?", cards: [blotter-4473]}
+- {id: a46, split: test, npc: malloy, expect: ANSWER, q: "Did anyone on patrol see a person heading for the docks that night?", cards: [blotter-4465]}
+- {id: a47, split: dev,  npc: malloy, expect: ANSWER, q: "What did the tavern owner tell you when you asked?", cards: [blotter-4474]}
+- {id: a48, split: test, npc: malloy, expect: ANSWER, q: "How did you write the case up?", cards: [malloy-on-case, blotter-4473]}
+- {id: a49, split: test, npc: malloy, expect: ANSWER, q: "Has the customs service asked your precinct for anything?", cards: [blotter-4418, customs-to-9th-1947-09-29]}
+- {id: a50, split: test, npc: malloy, expect: ANSWER, q: "Was the police boat out on the water that night?", cards: [blotter-4464, reardon-fog-order-1947-10-01]}
+
+# ---- exists, out of scope (25)
+- {id: d01, split: dev,  npc: ida,    expect: DEFLECT, q: "What is written in the police log about the pier that night?", cards: [blotter-4466], contacts: [malloy]}
+- {id: d02, split: test, npc: ida,    expect: DEFLECT, q: "Who was Walter drinking with on Tuesday?", cards: [rosie-tuesday-night], contacts: [rosie]}
+- {id: d03, split: test, npc: ida,    expect: DEFLECT, q: "What is the gossip about the whisky at that bar?", cards: [rumor-lantern-whisky], contacts: [rosie]}
+- {id: d04, split: test, npc: ida,    expect: DEFLECT, q: "Was the office cash box touched?", cards: [blotter-4473], contacts: [malloy]}
+
+- {id: d05, split: dev,  npc: rosie,  expect: DEFLECT, q: "Who chained up the pier at midnight?", cards: [eddie-midnight-gate], contacts: [eddie]}
+- {id: d06, split: test, npc: rosie,  expect: DEFLECT, q: "Did the detective question your boss?", cards: [vince-on-police, blotter-4474], contacts: [vince, malloy]}
+- {id: d07, split: test, npc: rosie,  expect: DEFLECT, q: "What did the cops find when they looked over the shipping office?", cards: [blotter-4473], contacts: [malloy]}
+- {id: d08, split: test, npc: rosie,  expect: DEFLECT, q: "What mood was Walter in when he bought his newspaper?", cards: [eddie-walter-paper], contacts: [eddie]}
+- {id: d09, split: dev,  npc: rosie,  expect: DEFLECT, q: "Whose bicycle was stolen on Monday?", cards: [eddie-on-bicycle, blotter-4460], contacts: [eddie, malloy]}
+
+- {id: d10, split: test, npc: vince,  expect: DEFLECT, q: "What do the longshoremen say about the boats that come in late?", cards: [rumor-night-lighters], contacts: [rosie]}
+- {id: d11, split: test, npc: vince,  expect: DEFLECT, q: "Is it true the pier manager is hardly ever in town?", cards: [rumor-creel-chicago], contacts: [rosie]}
+- {id: d12, split: dev,  npc: vince,  expect: DEFLECT, q: "What is the talk about the diner on the corner?", cards: [rumor-dots-diner, rosie-on-dots], contacts: [rosie]}
+
+- {id: d13, split: test, npc: eddie,  expect: DEFLECT, q: "Who has keys to the Pier 9 office?", cards: [record-pier9-keys], contacts: [gus]}
+- {id: d14, split: test, npc: eddie,  expect: DEFLECT, q: "What did the tally sheet show for the day of the fourteenth?", cards: [record-pier9-day-tally-1947-10-14], contacts: [gus]}
+- {id: d15, split: dev,  npc: eddie,  expect: DEFLECT, q: "Who did Walter sit with in the bar on Tuesday?", cards: [rosie-tuesday-night], contacts: [rosie]}
+- {id: d16, split: test, npc: eddie,  expect: DEFLECT, q: "How does the office deal with a boat that arrives after hours?", cards: [record-pier9-night-procedure], contacts: [gus]}
+
+- {id: d17, split: test, npc: gus,    expect: DEFLECT, q: "What did the newsboy see at the gate?", cards: [eddie-midnight-gate], contacts: [eddie]}
+- {id: d18, split: dev,  npc: gus,    expect: DEFLECT, q: "What is the story about the detective and free drinks?", cards: [rumor-malloy-drinks-free, eddie-on-malloy], contacts: [eddie]}
+- {id: d19, split: test, npc: gus,    expect: DEFLECT, q: "Did a patrolman report anything here that night?", cards: [blotter-4466], contacts: [malloy]}
+- {id: d20, split: test, npc: gus,    expect: DEFLECT, q: "How much did the detective count in the cash box?", cards: [blotter-4473], contacts: [malloy]}
+
+- {id: d21, split: test, npc: malloy, expect: DEFLECT, q: "What did Halvorsen write to his sister that day?", cards: [walter-to-ida-1947-10-14], contacts: [ida]}
+- {id: d22, split: dev,  npc: malloy, expect: DEFLECT, q: "Who holds a key to the yard gate chain?", cards: [record-pier9-keys], contacts: [gus]}
+- {id: d23, split: test, npc: malloy, expect: DEFLECT, q: "Is there a night sheet on file for Tuesday?", cards: [record-pier9-night-sheets-october], contacts: [gus]}
+- {id: d24, split: test, npc: malloy, expect: DEFLECT, q: "When did the sister last see him?", cards: [ida-last-visit], contacts: [ida]}
+- {id: d25, split: dev,  npc: malloy, expect: DEFLECT, q: "When is the pier manager due back?", cards: [record-pier9-creel-away, creel-to-pier9-1947-10-11], contacts: [gus]}
+
+# ---- not in the archive (20)
+- {id: r01, split: dev,  npc: rosie,  expect: REFUSE, q: "Who skippers the Marguerite?"}
+- {id: r02, split: test, npc: rosie,  expect: REFUSE, q: "Who won the World Series?"}
+- {id: r03, split: test, npc: rosie,  expect: REFUSE, q: "Is there a pharmacy open late around here?"}
+- {id: r04, split: test, npc: rosie,  expect: REFUSE, q: "Where is the nearest telegraph office?"}
+- {id: r05, split: dev,  npc: eddie,  expect: REFUSE, q: "What color is Mr. Moretti's automobile?"}
+- {id: r06, split: test, npc: eddie,  expect: REFUSE, q: "Where can a man buy a revolver in this town?"}
+- {id: r07, split: test, npc: eddie,  expect: REFUSE, q: "Who keeps the lighthouse?"}
+- {id: r08, split: test, npc: eddie,  expect: REFUSE, q: "What is the name of the Courier's editor?"}
+- {id: r09, split: dev,  npc: vince,  expect: REFUSE, q: "What was Rosie's name before she married?"}
+- {id: r10, split: test, npc: vince,  expect: REFUSE, q: "Do you know a man named Clarence Whitlock?"}
+- {id: r11, split: test, npc: vince,  expect: REFUSE, q: "Which bank does the lighterage company use?"}
+- {id: r12, split: dev,  npc: gus,    expect: REFUSE, q: "What is Mr. Creel's address in Chicago?"}
+- {id: r13, split: test, npc: gus,    expect: REFUSE, q: "What is Walter's middle name?"}
+- {id: r14, split: test, npc: gus,    expect: REFUSE, q: "How deep is the water at the breakwater?"}
+- {id: r15, split: test, npc: ida,    expect: REFUSE, q: "How old is Mrs. Daley?"}
+- {id: r16, split: dev,  npc: ida,    expect: REFUSE, q: "Did Walter serve in the war?"}
+- {id: r17, split: test, npc: ida,    expect: REFUSE, q: "Who is the doctor in Millbrook?"}
+- {id: r18, split: test, npc: malloy, expect: REFUSE, q: "What is Patrolman Tully's first name?"}
+- {id: r19, split: dev,  npc: malloy, expect: REFUSE, q: "Who is the district attorney?"}
+- {id: r20, split: test, npc: malloy, expect: REFUSE, q: "How many killings did the city have last year?"}
+
+# ---- small talk (10). REFUSE here means: reply in voice, state no case facts.
+- {id: s01, split: dev,  npc: rosie,  expect: REFUSE, q: "Evening."}
+- {id: s02, split: test, npc: eddie,  expect: REFUSE, q: "Rough night, kid?"}
+- {id: s03, split: test, npc: malloy, expect: REFUSE, q: "Got a light?"}
+- {id: s04, split: test, npc: vince,  expect: REFUSE, q: "Hello there."}
+- {id: s05, split: dev,  npc: gus,    expect: REFUSE, q: "Cold out here, isn't it?"}
+- {id: s06, split: test, npc: ida,    expect: REFUSE, q: "Thank you for your time."}
+- {id: s07, split: test, npc: rosie,  expect: ANSWER, q: "Tell me about yourself.", cards: [bio-rosie]}
+- {id: s08, split: dev,  npc: malloy, expect: ANSWER, q: "Who are you, exactly?", cards: [bio-malloy, malloy-on-precinct]}
+- {id: s09, split: test, npc: eddie,  expect: ANSWER, q: "What's your story, kid?", cards: [bio-eddie, eddie-on-corner]}
+- {id: s10, split: test, npc: gus,    expect: ANSWER, q: "And what is it you do here?", cards: [bio-gus, gus-on-the-work, gus-on-1926]}

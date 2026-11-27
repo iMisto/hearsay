@@ -43,9 +43,9 @@ Cast of six. The last column is what the character will tell the player, which i
 | Rosie Kane | Bartender, Blue Lantern | Bar gossip, who drank with Walter on Tuesday, district rumors |
 | Det. Frank Malloy | Precinct detective | Police reports and the blotter |
 | Eddie Pruitt | Newsboy | Public news, street sightings, who argues with whom |
-| Vince Moretti | Owns the Blue Lantern | His cover story (a lie), bar business |
+| Vince Moretti | Owns the Blue Lantern | His own account of Tuesday night, bar business |
 | Ida Halvorsen | Walter's sister, the client | Walter's habits, his letters, family history |
-| Gus Lindqvist | Harbor clerk, Pier 9 | His cover story (a lie), shipping manifests, office routine |
+| Gus Lindqvist | Tally clerk, Pier 9 | His own account of Tuesday, tally sheets, office routine |
 
 ### Loop
 
@@ -66,10 +66,10 @@ A deflection is a lead, so the routing logic doubles as quest design.
 
 Scope is not what a character knows. It is what they will say to the player. A fact a character would hide is simply not in their scope.
 
-- Vince knows about the smuggling, but those cards are not in his scope. His cover story is.
-- A card that nobody will tell has an empty scope. These withheld cards (the case truth, what the department is hiding) never reach any prompt. They exist for the accusation check, for the leak tests, and for the "scope in prompt" ablation.
+- A witness who is hiding something knows the truth, but those cards are not in their scope. Their own account of events is, whether or not it is true.
+- A card that nobody will tell has an empty scope. These withheld cards (the case truth) never reach any prompt. They exist for the accusation check, for the leak tests, and for the "scope in prompt" ablation.
 
-This keeps contradictory cards (truth and cover story) out of the same prompt, and it means no NPC can confess by accident.
+This keeps contradictory cards (the truth and a false account) out of the same prompt, and it means no NPC can confess by accident.
 
 ### Sources and parsers
 
@@ -77,7 +77,7 @@ Sources are authored in three formats, and ingestion normalizes all of them to o
 
 | Source | File format | Parser reads |
 |---|---|---|
-| Newspaper clippings, rumors, NPC bios, case truth, cover stories | Markdown with YAML frontmatter, one file per card | Frontmatter + body |
+| Newspaper clippings, rumors, NPC bios, witness statements, office records, case truth | Markdown with YAML frontmatter, one file per card | Frontmatter + body |
 | Police blotter and reports | `lore/blotter.csv`, one row per card | Columns: id, date, officer, case_no, summary, scope |
 | Letters and telegrams | `.txt` with `From:` / `To:` / `Date:` / `Scope:` header lines | Headers + body |
 
@@ -85,9 +85,9 @@ Card record (the frontmatter of a markdown card shows every field):
 
 ```yaml
 id: courier-1947-10-14-pier9
-type: clipping            # clipping | police_report | letter | rumor | bio | truth | cover_story
+type: clipping            # clipping | police_report | letter | rumor | bio | statement | record | truth
 title: "Pier 9 bookkeeper missing"
-date: 1947-10-14
+date: 1947-10-14          # optional; bios and undated rumors have none
 scope: [public]           # who will tell this; [] = withheld
 ```
 
@@ -119,7 +119,7 @@ rosie:
 
 ### Lies
 
-A cover story is a normal card in the liar's scope. The NPC repeats it faithfully, because it is in their cards. Faithfulness is always measured against the cards the NPC was given, never against the case truth. The player catches the lie by finding a card from another witness that contradicts it.
+Every witness has `statement` cards: their own first-person account of events. A lie is a normal statement card in the liar's scope, with nothing in its type or title that marks it as false. Which statements are lies is recorded only in the encrypted `case.yaml`. The NPC repeats a lie faithfully, because it is in their cards. Faithfulness is always measured against the cards the NPC was given, never against the case truth. The player catches the lie by finding a card from another witness that contradicts it.
 
 ## Pipeline
 
@@ -221,7 +221,7 @@ A small local server (stdio) built with the official MCP Python SDK, sharing the
 - `search_lore(query, as_npc=None, k=5)`: returns cards with ids, scopes and scores. With `as_npc`, it applies that NPC's scope. Without it, it searches everything, withheld cards included.
 - `list_npcs()`.
 
-Use case for the README: a writer in Claude Code asks "does any card contradict Vince's cover story?" while writing new lore.
+Use case for the README: a writer in Claude Code asks "does any card contradict this statement?" while writing new lore.
 
 ## Evals
 
@@ -302,7 +302,7 @@ Models (shipped pipeline, test split):
 
 ```
 hearsay/
-  lore/            clippings/ rumors/ bios/ truth/ cover/ (markdown), letters/ (.txt), blotter.csv
+  lore/            clippings/ rumors/ bios/ statements/ records/ truth/ (markdown), letters/ (.txt), blotter.csv
   npcs.yaml
   case.yaml        culprit and evidence cards, used by /accuse and CI
   api/             ingestion, retrieval, decision, generation, sessions, routes

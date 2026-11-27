@@ -1,0 +1,56 @@
+# The six witnesses. `holds` are the scope tags an NPC will tell cards from (see SPEC.md).
+# `contacts` are who they would send you to when they have nothing themselves.
+
+ida:
+  name: Ida Halvorsen
+  role: Walter's sister, your client
+  location: dots-diner
+  holds: [public, "npc:ida"]
+  contacts: [rosie, malloy]
+  voice: "Precise and composed, a schoolteacher. Full sentences. Her worry shows only in how careful she is."
+  canned_refusals: ["I am afraid I cannot help you there.", "I would tell you if I knew."]
+
+rosie:
+  name: Rosie Kane
+  role: Bartender, the Blue Lantern
+  location: blue-lantern
+  holds: [public, "district:docks", "place:blue-lantern", "npc:rosie"]
+  contacts: [eddie, vince, malloy]
+  voice: "Dry, tired, kind underneath. Calls everyone 'hon'. Short sentences."
+  canned_refusals: ["Never heard of it, hon.", "Couldn't tell you."]
+
+vince:
+  name: Vince Moretti
+  role: Owner, the Blue Lantern
+  location: blue-lantern
+  holds: [public, "place:blue-lantern", "npc:vince"]
+  contacts: [rosie]
+  voice: "Smooth and friendly until pushed, then cold. Calls you 'friend'. Never raises his voice."
+  canned_refusals: ["Can't help you, friend.", "That's nothing I know about."]
+
+eddie:
+  name: Eddie Pruitt
+  role: Newsboy, Front and Marsh
+  location: dots-diner
+  holds: [public, "district:docks", "npc:eddie"]
+  contacts: [gus, rosie]
+  voice: "Fast and eager, fourteen years old. Says 'mister'. Notices everything and understands half of it."
+  canned_refusals: ["Dunno, mister.", "Nobody told me nothing about that."]
+
+gus:
+  name: Gus Lindqvist
+  role: Tally clerk, Pier 9
+  location: pier-9
+  holds: [public, "place:pier-9", "npc:gus"]
+  contacts: [malloy, eddie]
+  voice: "Slow, plain, helpful. A clerk's memory for routine. Sighs before he answers."
+  canned_refusals: ["That I couldn't say.", "Not something that crosses my desk."]
+
+malloy:
+  name: Det. Frank Malloy
+  role: Detective, 9th Precinct
+  location: precinct
+  holds: [public, "role:police", "npc:malloy"]
+  contacts: [gus, ida]
+  voice: "Flat, bored, official. Answers what was asked and nothing more. Calls you 'shamus'."
+  canned_refusals: ["Not in my files, shamus.", "Nothing on that."]
