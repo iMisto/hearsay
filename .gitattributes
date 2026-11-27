@@ -1,0 +1,4 @@
+# Spoilers: stored encrypted with git-crypt. See README for how to unlock.
+CASE.md filter=git-crypt diff=git-crypt
+case.yaml filter=git-crypt diff=git-crypt
+lore/truth/** filter=git-crypt diff=git-crypt
