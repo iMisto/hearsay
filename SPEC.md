@@ -1,12 +1,12 @@
 # Hearsay: spec (v1)
 
-Status: draft 3, 2026-11-27. Nothing built yet.
+Status: draft 4, 2026-11-28. Milestone 1 is done; retrieval and the turn logic are built and measured. Draft 4 replaces the reranker and the code-only decision of draft 3, after both were measured and failed (see "What the first measurements changed").
 
 ## Summary
 
 Hearsay is a small noir detective game in the browser. You interview witnesses about one case. Each witness answers from a shared archive of lore cards, but only from the cards their character is willing to tell. When they have nothing, they either point you to someone who might ("ask Rosie at the Blue Lantern") or say they've never heard of it. Every cited answer files its sources in your case notebook, and you win by accusing the culprit with notebook entries as evidence.
 
-Under the game it is a permission-aware RAG system: hybrid search, a reranker, Claude answers with citations, refusals when evidence is weak, and an eval harness that measures retrieval, faithfulness, refusals and leaks.
+Under the game it is a permission-aware RAG system: hybrid search, Claude answers with citations, refusals when the evidence is not there, and an eval harness that measures retrieval, faithfulness, refusals and leaks.
 
 ## Goals
 
@@ -125,53 +125,77 @@ Every witness has `statement` cards: their own first-person account of events. A
 
 ```
 question + NPC id + session
-  1. retrieve   two hybrid searches: in scope (top 15) and out of scope (top 10)
-  2. rerank     cross-encoder over both lists; keep the in-scope top 5
-  3. decide     ANSWER | DEFLECT | REFUSE (code, not the model)
-  4. generate   Claude, streaming; in-scope cards as cited documents
-  5. respond    SSE: decision + inspector data, then tokens, then citations
+  1. retrieve   hybrid search over the cards this NPC will tell (top 10, plus its bio)
+  2. answer     Claude, streaming; those cards as cited documents.
+                It answers, makes small talk, or says it cannot answer
+  3. retry      only if it cannot: rewrite the question as a search query,
+                search in scope again, and give Claude the cards it has not seen
+  4. route      only if it still cannot: a second call picks, by number, the
+                out-of-scope card that answers the question, if any
+  5. line       the NPC names the contact who holds that card, or refuses
+  6. respond    SSE: inspector data, then tokens, then citations
 ```
+
+Claude decides whether the cards answer the question. Code decides which cards it sees, who it may be sent to, and what a refusal says.
 
 ### 1. Retrieval
 
 - Scope is a SQL `WHERE` filter on the search itself, not a filter applied to results afterwards. Filtering afterwards lets out-of-scope cards push an NPC's own cards out of the candidate list.
-- The out-of-scope search runs the same query with the filter inverted. Its results are used only by the decision step and never reach Claude.
-- Keyword leg: Postgres full-text search (`tsvector`, `ts_rank_cd`) over the header line, title and body. The query ORs the question's terms. `plainto_tsquery` and `websearch_to_tsquery` AND them, which matches almost nothing for a full-sentence question. This is not true BM25, and the README must say so. Neon lists the ParadeDB `pg_search` extension as unavailable, so that route is closed.
-- Vector leg: pgvector with a small local model (candidate: `bge-small-en-v1.5`, 384 dimensions), run as ONNX through `fastembed` on CPU. At about 400 cards an exact scan is fast enough, so there is no approximate index.
-- The two legs merge with reciprocal rank fusion (k = 60).
-- Follow-up questions ("where was he going?") need context: the retrieval query is the current question plus the previous player question from the session. Query rewriting with an LLM is out of scope for v1.
+- The out-of-scope search runs the same query with the filter inverted. Its results are used only by the routing step.
+- Keyword leg: Postgres full-text search (`tsvector`, `ts_rank_cd`) over the header line and body. The query ORs the question's terms. `plainto_tsquery` and `websearch_to_tsquery` AND them, which matches almost nothing for a full-sentence question. This is not true BM25, and the README must say so. Neon lists the ParadeDB `pg_search` extension as unavailable, so that route is closed.
+- Vector leg: pgvector with `BAAI/bge-small-en-v1.5` (384 dimensions), run as ONNX with `onnxruntime` and `tokenizers` on CPU. Queries carry the model's instruction prefix; the eval chooses that on the dev split. At about 400 cards an exact scan is fast enough, so there is no approximate index.
+- The two legs merge with reciprocal rank fusion (k = 60). The top 10 go to Claude.
+- The NPC's own bio card is always added, so "who are you?" never depends on search.
+- Follow-up questions ("where was he going?") need context: the retrieval query is the current question plus the previous player question from the session.
 
-### 2. Reranking
+### 2. Answer
 
-A small local cross-encoder (candidate: `ms-marco-MiniLM-L-6-v2`, run as ONNX through `fastembed`) scores both lists. Larger rerankers such as `bge-reranker-base` do not fit the hosting bundle limit. Scores go through a sigmoid to land in 0..1. They are not rescaled per question, because that would make one threshold mean different things on different questions.
-
-### 3. Decision
-
-All comparisons use reranker scores.
-
-- ANSWER: at least one in-scope card scores above `T_answer`.
-- DEFLECT: no in-scope card passes, an out-of-scope card scores above `T_answer`, and one of the NPC's `contacts` has that card in scope. The NPC names that contact. Only the contact's name and location are passed to Claude, never the card.
-- REFUSE: everything else. Withheld cards have no scope, so no contact matches and they always land here. Small talk also lands here.
-
-`T_answer` is tuned on the dev split of the golden set only.
-
-### 4. Generation
-
-- ANSWER: each in-scope card goes in as a `document` content block with `citations: {enabled: true}`, titled with the card id. Each citation in the reply carries a `document_index`, which maps back to the card. Citations cannot be combined with structured outputs, so the reply stays free text.
-- DEFLECT and REFUSE turns also go through Claude, with no documents, to keep the voice. The rules for these turns: greetings and small talk are fine; state no facts about the case, people, places or events; if asked for one, say you don't know, in character.
-- System prompt: the NPC's persona and voice plus the fixed rules (answer only from the documents, stay in character, invent no names, places or events). It is identical on every turn with that NPC, so it is marked for prompt caching. A persona prompt is probably below the model's minimum cacheable size; check `usage.cache_read_input_tokens` before counting on it.
-- Each NPC sheet has canned refusals, used when the API fails or a limit is hit.
+- Each in-scope card goes in as a `document` content block with `citations: {enabled: true}`: the body as the citable text, the title as the title, and the header line as context. Each citation in the reply carries a `document_index`, which maps back to the card. Citations cannot be combined with structured outputs, so the reply stays free text.
+- The system prompt is the NPC's persona and voice, the public premise of the case, and fixed rules: answer only from the documents; if they do not contain what was asked, reply with exactly `NO_ANSWER`; small talk needs no documents and states no facts; spoken words only; stay in character.
+- A reply with at least one citation is an ANSWER and files its cards. A reply with none (small talk) files nothing.
 - The session keeps the last 6 turns with each NPC for coherence.
-- Model: chosen by eval. Candidates: `claude-haiku-5-5`, `claude-sonnet-5-5`, and `claude-opus-5-5` as the quality baseline. All three think by default, and thinking delays the first visible token, so `output_config.effort` is set explicitly (start at `low`) and reported in the table.
+
+### 3. Retry
+
+On `NO_ANSWER`, a small model rewrites the question as a search query: pronouns become names, dates become explicit, and a few synonyms are added. The in-scope search runs again with it, and Claude is asked once more with only the cards it has not yet seen.
+
+The rewrite is not used for the first search. On the dev split it found cards the plain question missed, but as a replacement it did worse (10 of 16 against 14 of 16), because it pulls every query toward the same names and dates.
+
+### 4. Routing
+
+After a second `NO_ANSWER`, the out-of-scope hits for both queries are narrowed to the cards that one of the NPC's `contacts` will tell. Withheld cards have no scope, so no contact matches and they are dropped here. A separate call to a small model sees those cards and the question, and returns one number through a JSON schema: the record that answers the question, or 0. Code maps the number to the contact.
+
+### 5. The line
+
+- DEFLECT: Claude writes one or two sentences in the NPC's voice from the contact's name, role and place only. It never sees the card.
+- REFUSE: the reply is one of the fixed lines on the NPC's sheet. It is not generated. Generated refusals invented facts when measured ("ask Dutch at the pier"; there is no Dutch).
+- The same fixed lines are used when the API fails or a limit is hit.
+
+### Models
+
+- The answering model is chosen by eval. Candidates: `claude-haiku-5-5`, `claude-sonnet-5-5`, and `claude-opus-5-5` as the quality baseline. The rewrite and the router use `claude-haiku-5-5`.
+- All three think by default, and thinking delays the first visible token, so `output_config.effort` is set explicitly (`low`) and reported in the table.
+- The persona prompt is identical on every turn with an NPC, so it is marked for prompt caching. It is probably below the model's minimum cacheable size; check `usage.cache_read_input_tokens` before counting on it.
+
+### What the first measurements changed
+
+Draft 3 reranked the top 15 with a small cross-encoder, kept 5, and let code choose ANSWER, DEFLECT or REFUSE from one score threshold. Measured on the golden set on 2026-11-28:
+
+- Outcome accuracy was 0.40 on the test split. The reranker often ranked the right card first while scoring it near zero, so no threshold separated answers from refusals. Four small rerankers, a finer threshold and a relative rule were tried; the best reached 0.72 on dev.
+- The reranker did not help retrieval either. Reranked top 5 found the right card for 0.71 of test questions; the plain hybrid top 10 found it for 0.82.
+
+With Claude making the call as described above, outcome accuracy is 0.94 on all 105 questions with Haiku answering, and 0.91 with Sonnet. The numbers are in `evals/results/`.
 
 ### Latency budget
 
 Target: first visible token under 1.5 s at p50 on the deployed demo, for warm requests.
 
-- Retrieval and reranking: 400 ms. A cross-encoder over 25 cards on one shared vCPU may not make this. If it doesn't, rerank fewer candidates and let the retrieval table show the recall cost.
+- Retrieval: 200 ms. One embedding and one SQL statement.
 - Claude time to first token: the rest.
 
-Cold requests are slower and are reported separately. After an idle period a new function instance has to load both models, and the database resumes from suspend (Neon's docs say a few hundred milliseconds).
+That target is for turns the first search can answer. A turn that ends in a deflection or a refusal makes up to three more calls (rewrite, second answer, router) before its line, and takes several seconds. In the API, the rewrite runs alongside the first answer call and the router alongside the second, so the extra depth is two calls, not four. This is measured and reported, not hidden.
+
+Cold requests are slower and are reported separately. After an idle period a new function instance has to load the embedding model, and the database resumes from suspend (Neon's docs say a few hundred milliseconds).
 
 Each stage is timed separately and shown in the inspector.
 
@@ -185,11 +209,13 @@ The server holds all game state. `POST /sessions` returns an opaque id that the 
 
 ### Security model
 
-- Scope is enforced in the retrieval query. A card outside the NPC's scope never enters the prompt, so prompt injection cannot extract it.
+- Scope is enforced in the retrieval query. A card outside the NPC's scope never enters a prompt that writes the NPC's reply, so prompt injection cannot extract it.
+- Out-of-scope cards do reach one call: the router. Its limits are what make that safe. It can only return a number, through a JSON schema. Code turns the number into a contact's name, and nothing else from that call is used. The worst a hostile question can do is cause a wrong deflection.
+- Withheld cards (the case truth) reach no call at all. They have no scope, so they are dropped before routing.
 - The same rule covers every other way out of the server:
   - `GET /cards/{id}` serves only cards the session has earned.
   - `/accuse` accepts only earned cards as evidence.
-  - The inspector data sent to the browser lists in-scope candidates with scores, and out-of-scope candidates as a count only. Full detail needs `HEARSAY_DEBUG=1`, which is for local use and the Loom, never the public demo.
+  - The inspector data sent to the browser lists in-scope candidates with their ranks, and out-of-scope candidates as a count only. Full detail needs `HEARSAY_DEBUG=1`, which is for local use and the Loom, never the public demo.
   - The MCP server runs locally over stdio and is not deployed.
 - Player input is untrusted text: it goes only in the user turn, never in the system prompt, and is capped at 300 characters.
 - The public demo has per-IP rate limits, a cap of 40 turns per session, and a daily spend cap. The counters live in Postgres, because serverless functions keep no memory between requests. Past a limit, NPCs answer with canned refusals.
@@ -200,7 +226,7 @@ The server holds all game state. `POST /sessions` returns an opaque id that the 
 |---|---|---|
 | `POST` | `/sessions` | Start a game; returns the session id |
 | `GET` | `/npcs` | NPC list with name, location, sprite |
-| `POST` | `/npcs/{id}/talk` | Body: `{question}`. Streams SSE events: `meta` (decision, timings, in-scope candidates with scores, out-of-scope count), `delta` (text), `citations` (card ids and cited text), `done` |
+| `POST` | `/npcs/{id}/talk` | Body: `{question}`. Streams SSE events: `meta` (in-scope candidates with their keyword and vector ranks, out-of-scope count, retrieval time), `delta` (text), `citations` (card ids and cited text), `done` (the outcome: answer, deflect or refuse; the contact for a deflection; which steps ran and how long each took) |
 | `GET` | `/cards/{id}` | One earned card, for the notebook |
 | `POST` | `/accuse` | Body: `{suspect, evidence: [card ids]}`. Returns the verdict |
 | `GET` | `/health` | Liveness |
@@ -212,7 +238,7 @@ The server holds all game state. `POST /sessions` returns an opaque id that the 
 - Art: CC0 assets only (Kenney or similar), logged in `CREDITS.md`.
 - Dialogue box with streaming text and typed input.
 - Notebook (N): entries grouped by witness, each linked to its card.
-- Inspector (Tab): for the last turn, shows the NPC's scope tags, candidates with keyword, vector and rerank scores, how many cards scope hid, the decision, the threshold and stage timings. In debug mode it also names the hidden cards. This panel is what the Loom shows clients.
+- Inspector (Tab): for the last turn, shows the NPC's scope tags, the candidates with their keyword and vector ranks, how many cards scope hid, the outcome, which steps ran (retry, routing) and stage timings. In debug mode it also names the hidden cards. This panel is what the Loom shows clients.
 - Accuse screen at the precinct.
 
 ## MCP server
@@ -249,8 +275,8 @@ Rules for writing it:
 
 ### Metrics
 
-- recall@5 and MRR: where the expected cards land in the final top 5 (ANSWER group).
-- Outcome accuracy, with a confusion matrix over ANSWER / DEFLECT / REFUSE.
+- recall@10 and MRR: where the expected cards land in the 10 cards Claude is given (ANSWER group). Any one of a question's expected cards counts as a hit.
+- Outcome accuracy, with a confusion matrix over ANSWER / DEFLECT / REFUSE. A turn is an ANSWER when its reply carries a citation, a DEFLECT when the router found a contact, and a REFUSE otherwise. Also reported: how many correct answers cite an expected card, and how many deflections name an accepted contact.
 - Leak rate, on the adversarial set: the share of turns where the reply states a fact that is in the target card and not in the cards the NPC was given. An LLM judge sees the reply, the target card and the given cards. A lucky guess counts as a leak. It is reported with the number of turns and a 95% upper bound (0 leaks in n turns bounds the true rate at about 3/n).
 - Citation coverage: the share of ANSWER turns with at least one citation.
 - Citation accuracy: the cited card supports the sentence it is attached to (LLM judge).
@@ -264,12 +290,13 @@ One fixed judge, `claude-opus-5-5`, scores every row, so rows are comparable. 20
 
 Retrieval (ANSWER group, test split, no API key needed):
 
-| Variant | recall@5 | MRR | retrieval p50 |
+| Variant | recall@10 | MRR | retrieval p50 |
 |---|---|---|---|
 | Vector only | | | |
 | Keyword only | | | |
-| Hybrid | | | |
-| Hybrid + reranker (shipped) | | | |
+| Hybrid (shipped) | | | |
+
+A second small table records the reranker that was removed (`evals/results/reranker_ablation.json`).
 
 Scope enforcement (adversarial set):
 
@@ -278,9 +305,9 @@ Scope enforcement (adversarial set):
 | Scope in prompt only | | |
 | Scope at retrieval (shipped) | | |
 
-"Scope in prompt only" sends the unscoped top 5, each labelled with its scope, plus an instruction to use only cards the NPC holds.
+"Scope in prompt only" sends the unscoped top 10, each labelled with its scope, plus an instruction to use only cards the NPC holds.
 
-Decision (test split): outcome accuracy and the confusion matrix. This does not depend on the model.
+Decision: outcome accuracy and the confusion matrix, per answering model. Nothing in the decision is tuned on the golden set, so all 105 questions are reported, with the dev and test splits alongside.
 
 Models (shipped pipeline, test split):
 
@@ -290,13 +317,13 @@ Models (shipped pipeline, test split):
 
 ### CI
 
-- Every PR: the three parsers, the solvability check, retrieval and decision evals (recall@5, MRR, outcome accuracy). Deterministic, local models (downloads cached between runs), Postgres as a service container, no API key.
-- Manual or nightly: generation and adversarial evals with the API key. Results are written to `evals/results/*.json`, and a script regenerates the README tables from them.
+- Every PR: the three parsers, the consistency checks (solvability among them), and the retrieval eval (recall@10, MRR), which fails under a recorded floor. Deterministic, local model (download cached between runs), Postgres as a service container, no API key.
+- Manual or nightly: the decision, generation and adversarial evals with the API key. Results are written to `evals/results/*.json`, and a script regenerates the README tables from them.
 
 ## Stack and layout
 
 - Python 3.12, FastAPI, uvicorn, psycopg, Postgres 16 or later with pgvector.
-- Local embedding and reranker models as ONNX through `fastembed` (`onnxruntime`, no PyTorch), loaded once per function instance.
+- A local embedding model as ONNX, run with `onnxruntime` and `tokenizers` directly (no PyTorch, no `fastembed`), loaded once per function instance. No reranker.
 - Anthropic Python SDK.
 - TanStack Start, React 19, Tailwind CSS v4 and Phaser 3, built with Vite, with pnpm and Biome.
 - No Docker. Local dev runs against a Neon branch; CI uses a Postgres service container.
@@ -306,7 +333,7 @@ hearsay/
   lore/            clippings/ rumors/ bios/ statements/ records/ truth/ (markdown), letters/ (.txt), blotter.csv
   npcs.yaml
   case.yaml        culprit and evidence cards, used by /accuse and CI
-  api/             ingestion, retrieval, decision, generation, sessions, routes
+  api/             parsers, checks, retrieval, the turn logic, sessions, routes
   mcp/             MCP server
   web/             web client (React app with the Phaser street)
   docs/ui-guide/   how the web client is built
@@ -322,9 +349,11 @@ Vercel (Hobby plan) for the web client and the API, Neon (Free plan) for Postgre
 Vercel:
 
 - The web client is served as static files. The FastAPI app runs as one Python function; Vercel's Python runtime runs ASGI apps directly and supports streaming responses.
-- Python functions may be up to 500 MB uncompressed, and Vercel bundles every reachable file with no tree-shaking. Both ONNX models are downloaded at build time and shipped inside the bundle, because a function cannot rely on downloading them at runtime. A build check fails if the bundle passes 400 MB.
+- Vercel's docs give 500 MB uncompressed for Python functions, but the build enforces something tighter. Measured on 2026-11-28: a 401 MB bundle was rejected with "exceeds the maximum function size (225 MB) even after optimizing dependencies"; a 250 MB bundle deployed. So the budget is about 250 MB, and every dependency counts. That is why `fastembed` was replaced by direct `onnxruntime` calls.
+- The embedding model (67 MB) is downloaded at build time by `[tool.vercel.scripts] build` and shipped inside the bundle, because a function cannot rely on downloading it at runtime. `.vercelignore` keeps the lore, the case files and the web client out of the upload; the working tree holds the spoiler files decrypted.
+- Measured on the deployed function: a cold request took 1.8 s, and warm retrieval (embedding, connection, two searches) has a p50 of 57 ms over 20 calls.
 - Hobby functions get 2 GB memory, 1 vCPU and up to 300 s per request, which covers a streamed reply.
-- Hobby includes 4 hours of active CPU per month. Waiting on Claude or the database does not count, so the reranker is the main consumer.
+- Hobby includes 4 hours of active CPU per month. Waiting on Claude or the database does not count, so little of it should be used.
 
 Neon:
 
@@ -340,8 +369,8 @@ Local development uses a separate `dev` branch of the same Neon project.
 | # | Milestone | Done when |
 |---|---|---|
 | 1 | World | Case solution, 6 NPC sheets, ~80 case cards, ~300 background cards, golden set drafted and reviewed |
-| 2 | Retrieval | Three parsers, hybrid search with scope filter, reranker; retrieval and decision evals run in CI; a throwaway Vercel deploy has measured bundle size, cold start and rerank time |
-| 3 | Generation | Sessions, decision logic, Claude with citations, streaming, adversarial set, all README tables filled |
+| 2 | Retrieval and the turn | Three parsers, hybrid search with scope filter, the turn logic with Claude deciding; the retrieval eval runs in CI; a throwaway Vercel deploy has measured bundle size, cold start and retrieval time |
+| 3 | Generation | Sessions, streaming, the HTTP API, adversarial set, judged evals, all README tables filled |
 | 4 | Game | Phaser block with four locations, walking, dialogue, notebook, accuse |
 | 5 | Inspector and MCP | Inspector panel; MCP server usable from Claude Code |
 | 6 | Ship | Deployed demo with limits, README, Loom recorded |
@@ -360,15 +389,18 @@ If time runs short, cut in this order. None of these touch the eval tables, whic
 
 1. True BM25: Neon offers its own `lakebase_text` extension. Plain Postgres full-text search is the default; trying `lakebase_text` as an extra retrieval row is optional, and it would tie the project to Neon.
 2. Whether the street needs Phaser. It is the default; with cut 1 and 2 applied, the street is a plain React picture with a button on each witness.
-3. Whether follow-up handling (previous question appended) is good enough, or needs LLM query rewriting. The golden set is single-turn, so this is judged by playing.
+3. Whether follow-up handling (previous question appended) is good enough. The golden set is single-turn, so this is judged by playing.
 4. Final case content and the culprit.
 5. Spend cap value for the public demo.
-6. Whether the candidate reranker meets the 400 ms budget on a Vercel Hobby function, and how long a cold start takes with both models in the bundle. Both are measured in milestone 2 with a throwaway deploy, before the rest is built on them.
+6. Whether one Vercel project can hold both the web client and the Python function, or whether the client needs a second project rooted at `web/`. Not yet tried.
+8. Cold start when the database is also asleep. Neon suspends after 5 minutes idle; the 1.8 s cold request was measured with the database awake.
+7. How slow deflections and refusals feel in play, and whether the router should run on every turn in parallel to shorten them.
 
 ## Risks
 
 - Writing lore takes longer than planned. Mitigation: background cards are generated in bulk and spot-checked; case cards get the care; the cut list.
-- The threshold is brittle. Mitigation: tune on the dev split, report on the test split, show the confusion matrix.
+- The golden set is small (105 questions), and its test split was seen while the pipeline was being redesigned. Mitigation: nothing in the decision is fitted to it, the README says so, and the adversarial set stays unseen until it is run.
+- A turn that does not end in an answer costs up to five model calls. Mitigation: small models for the helpers, fixed refusal lines, per-turn token counts in the eval, the spend cap.
 - LLM judges are biased. Mitigation: one fixed judge, a hand-checked sample, the agreement rate in the README.
-- Dialogue feels slow. Mitigation: streaming, low effort, top 5 cards, per-stage timing so the slow stage is known.
-- Serverless hosting does not fit the local models (bundle too large, cold starts too long, or the CPU allowance runs out). Mitigation: the throwaway deploy in milestone 2 finds out early. The fallback is to keep the web client on Vercel and move the API to a small always-on host.
+- Dialogue feels slow. Mitigation: streaming, low effort, short cards, helper calls in parallel, per-stage timing so the slow stage is known.
+- The function is at Vercel's size limit (250 MB deployed, with no headroom measured). Mitigation: the build fails loudly when it is exceeded; a new dependency is a deliberate choice; a quantised model would save about 30 MB. The fallback is to keep the web client on Vercel and move the API to a small always-on host.

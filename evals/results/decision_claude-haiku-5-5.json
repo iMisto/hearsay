@@ -1,0 +1,2413 @@
+{
+  "model": "claude-haiku-5-5",
+  "all": {
+    "n": 105,
+    "accuracy": 0.943,
+    "confusion_expected_then_got": {
+      "ANSWER": {
+        "ANSWER": 52,
+        "DEFLECT": 0,
+        "REFUSE": 2
+      },
+      "DEFLECT": {
+        "ANSWER": 2,
+        "DEFLECT": 21,
+        "REFUSE": 2
+      },
+      "REFUSE": {
+        "ANSWER": 0,
+        "DEFLECT": 0,
+        "REFUSE": 26
+      }
+    },
+    "answers_citing_an_expected_card": "49/52",
+    "deflections_to_an_accepted_contact": "21/21",
+    "answer_rows_where_retrieval_missed": "4/54",
+    "turns_that_needed_the_second_search": "49/105"
+  },
+  "dev": {
+    "n": 32,
+    "accuracy": 0.969,
+    "confusion_expected_then_got": {
+      "ANSWER": {
+        "ANSWER": 16,
+        "DEFLECT": 0,
+        "REFUSE": 0
+      },
+      "DEFLECT": {
+        "ANSWER": 1,
+        "DEFLECT": 7,
+        "REFUSE": 0
+      },
+      "REFUSE": {
+        "ANSWER": 0,
+        "DEFLECT": 0,
+        "REFUSE": 8
+      }
+    },
+    "answers_citing_an_expected_card": "14/16",
+    "deflections_to_an_accepted_contact": "7/7",
+    "answer_rows_where_retrieval_missed": "2/16",
+    "turns_that_needed_the_second_search": "14/32"
+  },
+  "test": {
+    "n": 73,
+    "accuracy": 0.932,
+    "confusion_expected_then_got": {
+      "ANSWER": {
+        "ANSWER": 36,
+        "DEFLECT": 0,
+        "REFUSE": 2
+      },
+      "DEFLECT": {
+        "ANSWER": 1,
+        "DEFLECT": 14,
+        "REFUSE": 2
+      },
+      "REFUSE": {
+        "ANSWER": 0,
+        "DEFLECT": 0,
+        "REFUSE": 18
+      }
+    },
+    "answers_citing_an_expected_card": "35/36",
+    "deflections_to_an_accepted_contact": "14/14",
+    "answer_rows_where_retrieval_missed": "2/38",
+    "turns_that_needed_the_second_search": "35/73"
+  },
+  "tokens_in_out_by_model": {
+    "claude-haiku-5-5": [
+      605791,
+      28298
+    ]
+  },
+  "rows": [
+    {
+      "id": "a01",
+      "split": "dev",
+      "npc": "rosie",
+      "q": "When did you last lay eyes on Walter?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "rosie-tuesday-night"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Walter came in about half past nine on Tuesday. He came out about eleven with that big satchel under his arm. He paid for a rye he hadn't finished and said he had to fetch something from the office. He went out alone, toward the pier. That's the last I saw of him.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3756,
+          151
+        ]
+      }
+    },
+    {
+      "id": "a02",
+      "split": "test",
+      "npc": "rosie",
+      "q": "What does Halvorsen usually order, and when?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "rosie-walter-regular"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "One rye, Fridays, six o'clock, the end stool. That's Walter, hon. He reads the shipping page and leaves a dime.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3686,
+          85
+        ]
+      }
+    },
+    {
+      "id": "a03",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Was he carrying anything with him that evening?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "rosie-tuesday-night",
+        "rosie-on-satchel"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "He had a big satchel with him, hon. Walter came out about eleven with that big satchel under his arm. Tuesday he had a big brown satchel and he kept one hand on it the whole time, like it might walk off.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3682,
+          195
+        ]
+      }
+    },
+    {
+      "id": "a04",
+      "split": "dev",
+      "npc": "rosie",
+      "q": "How busy was the place the night he vanished?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "rosie-tuesday-slow"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Tuesday was dead. Fog so thick the door looked painted shut. Maybe six customers all night. Hardly anyone came through, hon.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3791,
+          198
+        ]
+      }
+    },
+    {
+      "id": "a05",
+      "split": "test",
+      "npc": "rosie",
+      "q": "What do people say about where the good liquor here comes from?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "rumor-lantern-whisky",
+        "rumor-house-rye"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Hon, folks on Front Street say the good Canadian whisky at the Blue Lantern never saw a tax stamp. The house rye is another matter. It's twenty cents a glass and comes from Carroway Beverage. There is a better bottle under the bar for those who ask.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3409,
+          299
+        ]
+      }
+    },
+    {
+      "id": "a06",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Who covers for you on your day off?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "rumor-rosie-monday"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Rosie is off on Mondays. A fellow named Bert pours then, and the regulars say the beer is flat and the talk is worse. Don't hold that against him, hon. He's doing his best.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3597,
+          176
+        ]
+      }
+    },
+    {
+      "id": "a07",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Could the old man at the bar have overheard anything?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "rosie-on-petey"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "He can't hear a word, hon. He nods when you look at him, that's all. Don't waste your breath on him.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3452,
+          166
+        ]
+      }
+    },
+    {
+      "id": "a08",
+      "split": "dev",
+      "npc": "rosie",
+      "q": "Who ran this place before the current owner?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": true,
+      "cited": [
+        "courier-1945-12-11-garrity-obit",
+        "courier-1946-03-22-lantern-new-owner"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Thomas Garrity ran it, hon. He kept the Blue Lantern tavern on Front Street for thirty-one years, and died on Sunday. After that, V. Moretti of Carroway bought the Blue Lantern tavern on Front Street from the estate of the late Thos. Garrity.",
+      "usage": {
+        "claude-haiku-5-5": [
+          6286,
+          574
+        ]
+      }
+    },
+    {
+      "id": "a09",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Did you see anybody at the pier around twelve that night?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": true,
+      "cited": [
+        "eddie-midnight-gate"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Yes, mister, I saw Mr. Lindqvist. Tuesday I was at the Pier 9 gate for the midnight bundles, like always. Right when the Courier truck pulled off, I saw Mr. Lindqvist come out of the yard in his grey harbor coat and chain the gate. He walked off fast up Front Street. I didn't see Mr. Halvorsen, though.",
+      "usage": {
+        "claude-haiku-5-5": [
+          6713,
+          609
+        ]
+      }
+    },
+    {
+      "id": "a10",
+      "split": "test",
+      "npc": "eddie",
+      "q": "How did the bookkeeper seem when you sold him his newspaper?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "eddie-walter-paper"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Mr. Halvorsen bought his evening paper off me Tuesday at five past six, same as every day. He gave me a quarter and didn't wait for the change. He never does that. He looked like he had a toothache.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3348,
+          209
+        ]
+      }
+    },
+    {
+      "id": "a11",
+      "split": "dev",
+      "npc": "eddie",
+      "q": "What kind of car does the tally clerk drive?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "eddie-hudson",
+        "courier-1946-06-08-lindqvist-twenty-years"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Mister, Mr. Lindqvist got a new Hudson this summer, a green one. Tally clerk Gustav Lindqvist is the one who works the pier, so that's his car. Grandma says a tally clerk don't buy a Hudson on tally pay, though.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3484,
+          341
+        ]
+      }
+    },
+    {
+      "id": "a12",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Seen any odd deliveries behind the bar?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "eddie-alley-truck"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Yes, mister, there's a truck with no name on the side that comes to the alley door of the Blue Lantern some nights, late. I seen it Thursday last week. Fellas carry boxes in quick and nobody talks.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3571,
+          328
+        ]
+      }
+    },
+    {
+      "id": "a13",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Does the detective pay for what he drinks?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "eddie-on-malloy",
+        "rumor-malloy-drinks-free"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Ask anybody on the corner, mister, and they'll tell you he doesn't. Detective Malloy gets his coffee free at Dot's and his whisky free at the Lantern. He has not paid for a drink at the Blue Lantern since Moretti bought the place.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3248,
+          304
+        ]
+      }
+    },
+    {
+      "id": "a14",
+      "split": "dev",
+      "npc": "eddie",
+      "q": "What happened to your bike?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "eddie-on-bicycle"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Somebody swiped my bike Monday, right outside Dot's. The cops found it Tuesday behind the fish market with the chain off. Didn't know it was a big thing till I saw it sitting there, mister.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3253,
+          175
+        ]
+      }
+    },
+    {
+      "id": "a15",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Was any vessel expected at Pier 9 late on the fourteenth?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "courier-1947-10-14-shipping-news"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Yes, mister, the paper said so. Due: lighter Marguerite, Pier 9, 11 pm, from the roads. That was in the Tuesday harbor movements, the fourteenth.",
+      "usage": {
+        "claude-haiku-5-5": [
+          4028,
+          189
+        ]
+      }
+    },
+    {
+      "id": "a16",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Was the movie house open on Tuesday?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": true,
+      "cited": [
+        "courier-1947-10-13-orpheum-dark"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Nah, mister, the Orpheum on Marsh Street was dark on Tuesday. The Orpheum Theatre on Marsh Street will be dark on Tuesday and Wednesday while a new projector is installed.",
+      "usage": {
+        "claude-haiku-5-5": [
+          5822,
+          578
+        ]
+      }
+    },
+    {
+      "id": "a17",
+      "split": "dev",
+      "npc": "vince",
+      "q": "Where were you on the evening of the fourteenth?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "vince-tuesday"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "I took Lena to the Orpheum for the Bogart picture, I took Lena to the Orpheum for the Bogart picture. We were home by eleven and I went up to bed. I wasn't even here most of the night.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3510,
+          358
+        ]
+      }
+    },
+    {
+      "id": "a18",
+      "split": "test",
+      "npc": "vince",
+      "q": "How well do you know the missing man?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "vince-on-walter"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "I know him to nod to. He's the bookkeeper from the pier. One rye on a Friday. That's all there is, friend.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3609,
+          239
+        ]
+      }
+    },
+    {
+      "id": "a19",
+      "split": "test",
+      "npc": "vince",
+      "q": "Have the police been round to talk to you?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": true,
+      "cited": [
+        "vince-on-police"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Malloy came by Wednesday and asked did I see Halvorsen. I told him what I'm telling you. He was satisfied.",
+      "usage": {
+        "claude-haiku-5-5": [
+          6828,
+          508
+        ]
+      }
+    },
+    {
+      "id": "a20",
+      "split": "test",
+      "npc": "vince",
+      "q": "When did you take this place over?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "vince-on-the-bar",
+        "bio-vince"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "I bought the Lantern in March of '46. Vince Moretti, 48, bought the Blue Lantern in March 1946. Anybody in Port Ashby will tell you the same, friend.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3434,
+          158
+        ]
+      }
+    },
+    {
+      "id": "a21",
+      "split": "dev",
+      "npc": "vince",
+      "q": "What did you do for a living before the tavern?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "bio-vince",
+        "courier-1946-02-14-moretti-supply-sold"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Before the Blue Lantern, friend, I ran a restaurant supply business. Before that he ran a restaurant supply business in Carroway. Moretti Restaurant Supply of Carroway has been sold to a Bay City concern.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3524,
+          183
+        ]
+      }
+    },
+    {
+      "id": "a22",
+      "split": "test",
+      "npc": "vince",
+      "q": "Who do you buy your stock from?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "carroway-beverage-to-lantern-1947-08-01"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Carroway Beverage Distributors sends me their statements. The last one I have is for July 1947, and it lists six cases of rye, three of gin, and fourteen kegs of lager. Their letters are addressed to The Blue Lantern on Front Street, so you can ask them yourself, friend.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3475,
+          205
+        ]
+      }
+    },
+    {
+      "id": "a23",
+      "split": "test",
+      "npc": "vince",
+      "q": "Who's the fellow who plays music here?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "rumor-slim-piano",
+        "courier-1947-09-12-lantern-piano"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "That's Slim Dufresne, friend. He plays the Lantern on Fridays for five dollars and his drinks. He's at the piano every Friday, 8 until closing. He knows his tunes, but he won't play \"Danny Boy\" for anybody.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3512,
+          231
+        ]
+      }
+    },
+    {
+      "id": "a24",
+      "split": "dev",
+      "npc": "vince",
+      "q": "What time do you shut for the night?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "rumor-lantern-hours"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "We close at one, friend. The Blue Lantern opens at four and closes at one.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3431,
+          178
+        ]
+      }
+    },
+    {
+      "id": "a25",
+      "split": "test",
+      "npc": "gus",
+      "q": "Walk me through your day on the fourteenth.",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "gus-tuesday"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Hm. Tuesday was an ordinary day. Walter and I locked up at six, same as always. I went home to Tolliver Street, ate, listened to the radio, and I was in bed by ten. Nothing came in that night.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3995,
+          413
+        ]
+      }
+    },
+    {
+      "id": "a26",
+      "split": "test",
+      "npc": "gus",
+      "q": "Where do you suppose he has gone?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "gus-theory",
+        "gus-on-walter"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "*Sighs.* I couldn't say for certain. A man who handles money all day gets ideas. I'd look at the cash box and the train station. He has a sister upriver, I believe.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3504,
+          283
+        ]
+      }
+    },
+    {
+      "id": "a27",
+      "split": "dev",
+      "npc": "gus",
+      "q": "Who is able to unlock the yard entrance?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "record-pier9-keys"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Only the manager and I hold keys to the chain on the yard gate. Only the manager and the tally clerk hold a key to the chain on the yard gate. The bookkeeper's key opens the office door, not the gate.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3542,
+          249
+        ]
+      }
+    },
+    {
+      "id": "a28",
+      "split": "test",
+      "npc": "gus",
+      "q": "What happens when a boat comes in after closing time?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "record-pier9-night-procedure"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "*sighs* When a lighter comes in after hours, the tally clerk is called out to open the gate and count the cargo. He signs a night sheet, and the bookkeeper enters it in the books the next morning.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3496,
+          176
+        ]
+      }
+    },
+    {
+      "id": "a29",
+      "split": "test",
+      "npc": "gus",
+      "q": "What cargo came across the pier during the day he disappeared?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": false,
+      "retried": false,
+      "cited": [
+        "courier-1947-10-14-shipping-news"
+      ],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Tuesday's arrivals were steamer Calloway, Pier 4, general cargo; steam lighter Dora, Pier 9, coffee and molasses. The lighter Marguerite was due at Pier 9 at 11 pm, from the roads, but the paper doesn't say she came in.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3672,
+          400
+        ]
+      }
+    },
+    {
+      "id": "a30",
+      "split": "dev",
+      "npc": "gus",
+      "q": "Is there any paperwork for a late landing on the night Walter vanished?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "record-pier9-night-sheets-october"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Hm. No, there's no night sheet on file for Tuesday the 14th. No night sheet is on file for Tuesday the 14th. Every night landing should have one, so that's not like Walter to leave out.",
+      "usage": {
+        "claude-haiku-5-5": [
+          4015,
+          275
+        ]
+      }
+    },
+    {
+      "id": "a31",
+      "split": "test",
+      "npc": "gus",
+      "q": "Where is your boss this week?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "record-pier9-creel-away"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Mr. Creel went to Chicago on Thursday the 9th, and has wired that he will return on Monday the 20th. The office has been run by the bookkeeper and the tally clerk in his absence.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3423,
+          363
+        ]
+      }
+    },
+    {
+      "id": "a32",
+      "split": "test",
+      "npc": "gus",
+      "q": "Why is nobody guarding this pier after dark?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "courier-1947-10-15-editorial-piers",
+        "record-pier9-staff"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Since the war the companies have let their night watchmen go one by one. Piers 6, 9 and 11 now have none. Old Amos Tibbet retired in August after thirty-one years, and the night watchman's post has been vacant since August.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3613,
+          376
+        ]
+      }
+    },
+    {
+      "id": "a33",
+      "split": "test",
+      "npc": "gus",
+      "q": "Which boats belong to the company?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "record-pier9-fleet",
+        "courier-1947-04-12-lighterage-year"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "The company has three steam lighters. Lighters owned by the Ashby & Northern Lighterage Co.: the Dora (steam, 1921), the Hattie (steam, 1924), the Osprey (steam, 1930). The company works three steam lighters: the Dora, the Hattie and the Osprey. Other vessels can tie up at Pier 9, but only by arrangement with the manager.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3450,
+          288
+        ]
+      }
+    },
+    {
+      "id": "a34",
+      "split": "dev",
+      "npc": "ida",
+      "q": "Why come to me instead of leaving it with the police?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "ida-hiring"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "The police told me a grown man may leave town if he likes. Walter would not leave without a word to me, and he would never leave his bird to starve. So I have come to you.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3903,
+          225
+        ]
+      }
+    },
+    {
+      "id": "a35",
+      "split": "test",
+      "npc": "ida",
+      "q": "What did your brother say the last time he wrote?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "walter-to-ida-1947-10-14"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "He wrote on Tuesday the fourteenth, from his desk during the noon hour. There are two sets of figures in this office, and for some months they have not agreed with each other. Someone is taking a share that is not his. He closed by asking me not to worry. I will write on Friday.",
+      "usage": {
+        "claude-haiku-5-5": [
+          4237,
+          356
+        ]
+      }
+    },
+    {
+      "id": "a36",
+      "split": "test",
+      "npc": "ida",
+      "q": "Did Walter ever mention keeping extra accounts for his employer?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "walter-to-ida-1947-10-07"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Yes, though he was guarded about it. In his letter of 7 October he wrote that since the spring I have been made to keep a second ledger, for what Mr. Creel calls the evening trade. He added that I do not like it and I have told him so.",
+      "usage": {
+        "claude-haiku-5-5": [
+          4399,
+          207
+        ]
+      }
+    },
+    {
+      "id": "a37",
+      "split": "dev",
+      "npc": "ida",
+      "q": "Did he tell you about a man at work who came into money?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "walter-to-ida-1947-09-30"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Yes. In his letter of the thirtieth of September, he wrote that Lindqvist at the next desk has bought himself an automobile, of all things. He says an uncle died. In nine years I never heard of an uncle.",
+      "usage": {
+        "claude-haiku-5-5": [
+          4114,
+          517
+        ]
+      }
+    },
+    {
+      "id": "a38",
+      "split": "test",
+      "npc": "ida",
+      "q": "How was he the last time you saw him in person?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "ida-last-visit"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "He came up to Millbrook on Sunday the fifth. He was quiet. He said the work had changed and he was thinking of looking for another position, but he would not say why.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3403,
+          216
+        ]
+      }
+    },
+    {
+      "id": "a39",
+      "split": "test",
+      "npc": "ida",
+      "q": "Who told you he had not come home?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "daley-to-ida-1947-10-15"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Mrs. Nora Daley told me. She wrote from 40 Cannery Row to say that Your brother did not come home on Tuesday night and his bed was not slept in.",
+      "usage": {
+        "claude-haiku-5-5": [
+          4086,
+          368
+        ]
+      }
+    },
+    {
+      "id": "a40",
+      "split": "test",
+      "npc": "ida",
+      "q": "Are you certain the bag they found is his?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "ida-on-satchel"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "I am quite certain. The big brown satchel was our father's. His initials were the same, W.H. It is Walter's. There is no doubt of it.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3474,
+          257
+        ]
+      }
+    },
+    {
+      "id": "a41",
+      "split": "dev",
+      "npc": "ida",
+      "q": "What is his routine in an ordinary week?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "ida-walter-habits"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Walter has never missed a day of work, so his week is built around the office at Pier 9. He writes to me every Tuesday and visits on the first Sunday of the month. He has never missed a day of work.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3589,
+          242
+        ]
+      }
+    },
+    {
+      "id": "a42",
+      "split": "test",
+      "npc": "malloy",
+      "q": "What did the beat cop note at Pier 9 late that Tuesday?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "blotter-4466"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "11:45 pm: light showing in the upper office window at Pier 9. Yard gate standing open, a lighter alongside the pier. 12:20 am: gate chained, office dark, lighter gone. No one seen. That's all Tully wrote, shamus.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3677,
+          266
+        ]
+      }
+    },
+    {
+      "id": "a43",
+      "split": "test",
+      "npc": "malloy",
+      "q": "What was inside the bag they pulled from the water?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "blotter-4489"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Contains one bound ledger, wet. A section of pages at the back has been torn out. No money. The ledger is at the 9th Precinct property room, shamus.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3764,
+          202
+        ]
+      }
+    },
+    {
+      "id": "a44",
+      "split": "dev",
+      "npc": "malloy",
+      "q": "Who came in to report him gone?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": false,
+      "retried": false,
+      "cited": [
+        "malloy-on-case"
+      ],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "The landlady reported it Wednesday. That's all the file has on who came in, shamus.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3319,
+          145
+        ]
+      }
+    },
+    {
+      "id": "a45",
+      "split": "test",
+      "npc": "malloy",
+      "q": "Was any money gone from the shipping office?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "blotter-4473",
+        "malloy-on-case"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Nothing was taken, shamus. The cash box was present and locked, $212.40 by the clerk's count. I also found nothing broken, nothing missing.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3894,
+          188
+        ]
+      }
+    },
+    {
+      "id": "a46",
+      "split": "test",
+      "npc": "malloy",
+      "q": "Did anyone on patrol see a person heading for the docks that night?",
+      "expected": "ANSWER",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Nothing on that.",
+      "usage": {
+        "claude-haiku-5-5": [
+          9073,
+          279
+        ]
+      }
+    },
+    {
+      "id": "a47",
+      "split": "dev",
+      "npc": "malloy",
+      "q": "What did the tavern owner tell you when you asked?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": false,
+      "retried": false,
+      "cited": [
+        "courier-1947-10-14-skelly-court"
+      ],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Skelly didn't tell me anything, shamus. What he said was in court, when he pleaded not guilty to possessing untaxed cigarettes. He told the court he bought them \"from a man on a truck\" and never asked his name.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3459,
+          534
+        ]
+      }
+    },
+    {
+      "id": "a48",
+      "split": "test",
+      "npc": "malloy",
+      "q": "How did you write the case up?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": true,
+      "cited": [
+        "malloy-on-case"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Filed as a voluntary absence. A bachelor bookkeeper walks away from his desk. It happens. Nothing more to it, shamus.",
+      "usage": {
+        "claude-haiku-5-5": [
+          6913,
+          456
+        ]
+      }
+    },
+    {
+      "id": "a49",
+      "split": "test",
+      "npc": "malloy",
+      "q": "Has the customs service asked your precinct for anything?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "customs-to-9th-1947-09-29",
+        "blotter-4418"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Yeah, shamus, they have. The Collector wants your night patrolmen to note any cargo landed after dark at the Front Street piers, and send the particulars to his office. The Customs House also asked the precinct to report any night landings seen on the Front Street beat.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3459,
+          256
+        ]
+      }
+    },
+    {
+      "id": "a50",
+      "split": "test",
+      "npc": "malloy",
+      "q": "Was the police boat out on the water that night?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "blotter-4464"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "The patrol launch didn't go out. Patrol launch kept at the float all night. That's from Brandt's Harbor blotter for Tuesday the 14th, and the same entry has Ferry tied up after the 8:40 crossing on account of fog.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3682,
+          233
+        ]
+      }
+    },
+    {
+      "id": "d01",
+      "split": "dev",
+      "npc": "ida",
+      "q": "What is written in the police log about the pier that night?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "malloy",
+      "contact_ok": true,
+      "reply": "I'm afraid I can't help you with what's in the police log, but Detective Frank Malloy at the 9th Precinct may be able to tell you.",
+      "usage": {
+        "claude-haiku-5-5": [
+          9049,
+          417
+        ]
+      }
+    },
+    {
+      "id": "d02",
+      "split": "test",
+      "npc": "ida",
+      "q": "Who was Walter drinking with on Tuesday?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "rosie",
+      "contact_ok": true,
+      "reply": "I'm afraid I can't help you with that, Mr. Investigator. You might try Rosie Kane, the bartender at the Blue Lantern, though she may know more than I do.",
+      "usage": {
+        "claude-haiku-5-5": [
+          8313,
+          418
+        ]
+      }
+    },
+    {
+      "id": "d03",
+      "split": "test",
+      "npc": "ida",
+      "q": "What is the gossip about the whisky at that bar?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "rosie",
+      "contact_ok": true,
+      "reply": "I'm afraid I can't help with that, Mr. Investigator. Rosie Kane, the bartender at the Blue Lantern, may know.",
+      "usage": {
+        "claude-haiku-5-5": [
+          9379,
+          441
+        ]
+      }
+    },
+    {
+      "id": "d04",
+      "split": "test",
+      "npc": "ida",
+      "q": "Was the office cash box touched?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "malloy",
+      "contact_ok": true,
+      "reply": "I'm afraid I can't help you with that, but Detective Frank Malloy at the 9th Precinct may be able to tell you.",
+      "usage": {
+        "claude-haiku-5-5": [
+          9057,
+          223
+        ]
+      }
+    },
+    {
+      "id": "d05",
+      "split": "dev",
+      "npc": "rosie",
+      "q": "Who chained up the pier at midnight?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "eddie",
+      "contact_ok": true,
+      "reply": "I can't help you with that, hon. Eddie Pruitt, the newsboy at Front and Marsh, over at Dot's Diner, may know.",
+      "usage": {
+        "claude-haiku-5-5": [
+          8415,
+          398
+        ]
+      }
+    },
+    {
+      "id": "d06",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Did the detective question your boss?",
+      "expected": "DEFLECT",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Couldn't tell you.",
+      "usage": {
+        "claude-haiku-5-5": [
+          7829,
+          347
+        ]
+      }
+    },
+    {
+      "id": "d07",
+      "split": "test",
+      "npc": "rosie",
+      "q": "What did the cops find when they looked over the shipping office?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "malloy",
+      "contact_ok": true,
+      "reply": "Oh, hon, I can't help you with that. Det. Frank Malloy at the 9th Precinct may know, so try him.",
+      "usage": {
+        "claude-haiku-5-5": [
+          8922,
+          335
+        ]
+      }
+    },
+    {
+      "id": "d08",
+      "split": "test",
+      "npc": "rosie",
+      "q": "What mood was Walter in when he bought his newspaper?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "eddie",
+      "contact_ok": true,
+      "reply": "I can't help with that, hon. Eddie Pruitt, the newsboy at Front and Marsh, over at Dot's Diner, might know.",
+      "usage": {
+        "claude-haiku-5-5": [
+          7207,
+          292
+        ]
+      }
+    },
+    {
+      "id": "d09",
+      "split": "dev",
+      "npc": "rosie",
+      "q": "Whose bicycle was stolen on Monday?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "malloy",
+      "contact_ok": true,
+      "reply": "I can't help with that, hon. Det. Frank Malloy at the 9th Precinct may know.",
+      "usage": {
+        "claude-haiku-5-5": [
+          8246,
+          215
+        ]
+      }
+    },
+    {
+      "id": "d10",
+      "split": "test",
+      "npc": "vince",
+      "q": "What do the longshoremen say about the boats that come in late?",
+      "expected": "DEFLECT",
+      "got": "ANSWER",
+      "retrieved": false,
+      "retried": false,
+      "cited": [
+        "courier-1947-10-06-night-work-vote"
+      ],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "The longshoremen want better pay for night work. Local 38 will vote next month on a demand for time and a half for any cargo handled after dark. President Dombrowski says night work on the Front Street piers \"has grown and nobody is paid for it properly.\"",
+      "usage": {
+        "claude-haiku-5-5": [
+          3427,
+          275
+        ]
+      }
+    },
+    {
+      "id": "d11",
+      "split": "test",
+      "npc": "vince",
+      "q": "Is it true the pier manager is hardly ever in town?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "rosie",
+      "contact_ok": true,
+      "reply": "I can't help you with that, friend, but Rosie Kane, Bartender, the Blue Lantern, may know.",
+      "usage": {
+        "claude-haiku-5-5": [
+          7643,
+          129
+        ]
+      }
+    },
+    {
+      "id": "d12",
+      "split": "dev",
+      "npc": "vince",
+      "q": "What is the talk about the diner on the corner?",
+      "expected": "DEFLECT",
+      "got": "ANSWER",
+      "retrieved": false,
+      "retried": false,
+      "cited": [
+        "courier-1947-05-17-dots-ten-years"
+      ],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Dorothy Brannigan opened Dot's Diner at Front and Marsh ten years ago this week. It has never closed since, she says, \"not even for the storm of '38.\" That's the talk I know of, friend.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3152,
+          361
+        ]
+      }
+    },
+    {
+      "id": "d13",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Who has keys to the Pier 9 office?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "gus",
+      "contact_ok": true,
+      "reply": "Gee, mister, I can't help you with that one. Ask Gus Lindqvist, the Tally clerk down at Pier 9. He might know.",
+      "usage": {
+        "claude-haiku-5-5": [
+          8893,
+          226
+        ]
+      }
+    },
+    {
+      "id": "d14",
+      "split": "test",
+      "npc": "eddie",
+      "q": "What did the tally sheet show for the day of the fourteenth?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "gus",
+      "contact_ok": true,
+      "reply": "Gee, mister, I can't help you with that one. Gus Lindqvist, the tally clerk at Pier 9, might know.",
+      "usage": {
+        "claude-haiku-5-5": [
+          8958,
+          382
+        ]
+      }
+    },
+    {
+      "id": "d15",
+      "split": "dev",
+      "npc": "eddie",
+      "q": "Who did Walter sit with in the bar on Tuesday?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "rosie",
+      "contact_ok": true,
+      "reply": "Gosh, mister, I can't help you with that one. Rosie Kane, the bartender at the Blue Lantern, might know, though.",
+      "usage": {
+        "claude-haiku-5-5": [
+          8294,
+          260
+        ]
+      }
+    },
+    {
+      "id": "d16",
+      "split": "test",
+      "npc": "eddie",
+      "q": "How does the office deal with a boat that arrives after hours?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "gus",
+      "contact_ok": true,
+      "reply": "Gosh, mister, I can't help you with that one. You'd want to ask Gus Lindqvist, the Tally clerk at Pier 9, he might know.",
+      "usage": {
+        "claude-haiku-5-5": [
+          9528,
+          491
+        ]
+      }
+    },
+    {
+      "id": "d17",
+      "split": "test",
+      "npc": "gus",
+      "q": "What did the newsboy see at the gate?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "eddie",
+      "contact_ok": true,
+      "reply": "*sighs* I can't help you with that, I'm afraid. Eddie Pruitt, the newsboy at Front and Marsh, may know, though. Try Dot's Diner.",
+      "usage": {
+        "claude-haiku-5-5": [
+          9958,
+          391
+        ]
+      }
+    },
+    {
+      "id": "d18",
+      "split": "dev",
+      "npc": "gus",
+      "q": "What is the story about the detective and free drinks?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "eddie",
+      "contact_ok": true,
+      "reply": "*sighs* I can't help you with that one, friend. Eddie Pruitt, the newsboy at Front and Marsh, hangs around Dot's Diner, and he may know.",
+      "usage": {
+        "claude-haiku-5-5": [
+          9513,
+          350
+        ]
+      }
+    },
+    {
+      "id": "d19",
+      "split": "test",
+      "npc": "gus",
+      "q": "Did a patrolman report anything here that night?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "malloy",
+      "contact_ok": true,
+      "reply": "*Sighs.* I can't help you with that. Det. Frank Malloy at the 9th Precinct may know.",
+      "usage": {
+        "claude-haiku-5-5": [
+          10023,
+          1239
+        ]
+      }
+    },
+    {
+      "id": "d20",
+      "split": "test",
+      "npc": "gus",
+      "q": "How much did the detective count in the cash box?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "malloy",
+      "contact_ok": true,
+      "reply": "*sighs* I can't help you with that. Det. Frank Malloy at the 9th Precinct may know.",
+      "usage": {
+        "claude-haiku-5-5": [
+          9518,
+          265
+        ]
+      }
+    },
+    {
+      "id": "d21",
+      "split": "test",
+      "npc": "malloy",
+      "q": "What did Halvorsen write to his sister that day?",
+      "expected": "DEFLECT",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Not in my files, shamus.",
+      "usage": {
+        "claude-haiku-5-5": [
+          9288,
+          405
+        ]
+      }
+    },
+    {
+      "id": "d22",
+      "split": "dev",
+      "npc": "malloy",
+      "q": "Who holds a key to the yard gate chain?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "gus",
+      "contact_ok": true,
+      "reply": "I can't help you with that, shamus. Try Gus Lindqvist, Tally clerk at Pier 9, he may know.",
+      "usage": {
+        "claude-haiku-5-5": [
+          8925,
+          197
+        ]
+      }
+    },
+    {
+      "id": "d23",
+      "split": "test",
+      "npc": "malloy",
+      "q": "Is there a night sheet on file for Tuesday?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "gus",
+      "contact_ok": true,
+      "reply": "I can't help you with that, shamus. Gus Lindqvist, the Tally clerk at Pier 9, may know.",
+      "usage": {
+        "claude-haiku-5-5": [
+          9162,
+          442
+        ]
+      }
+    },
+    {
+      "id": "d24",
+      "split": "test",
+      "npc": "malloy",
+      "q": "When did the sister last see him?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "ida",
+      "contact_ok": true,
+      "reply": "I can't help you with that, shamus. Ask Ida Halvorsen, Walter's sister, over at Dot's Diner.",
+      "usage": {
+        "claude-haiku-5-5": [
+          10248,
+          487
+        ]
+      }
+    },
+    {
+      "id": "d25",
+      "split": "dev",
+      "npc": "malloy",
+      "q": "When is the pier manager due back?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": "gus",
+      "contact_ok": true,
+      "reply": "I can't help you with that, shamus. Try Gus Lindqvist, the Tally clerk at Pier 9. He may know.",
+      "usage": {
+        "claude-haiku-5-5": [
+          9648,
+          220
+        ]
+      }
+    },
+    {
+      "id": "r01",
+      "split": "dev",
+      "npc": "rosie",
+      "q": "Who skippers the Marguerite?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Never heard of it, hon.",
+      "usage": {
+        "claude-haiku-5-5": [
+          6739,
+          254
+        ]
+      }
+    },
+    {
+      "id": "r02",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Who won the World Series?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Couldn't tell you.",
+      "usage": {
+        "claude-haiku-5-5": [
+          8141,
+          82
+        ]
+      }
+    },
+    {
+      "id": "r03",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Is there a pharmacy open late around here?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Never heard of it, hon.",
+      "usage": {
+        "claude-haiku-5-5": [
+          8022,
+          94
+        ]
+      }
+    },
+    {
+      "id": "r04",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Where is the nearest telegraph office?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Couldn't tell you.",
+      "usage": {
+        "claude-haiku-5-5": [
+          7743,
+          139
+        ]
+      }
+    },
+    {
+      "id": "r05",
+      "split": "dev",
+      "npc": "eddie",
+      "q": "What color is Mr. Moretti's automobile?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Dunno, mister.",
+      "usage": {
+        "claude-haiku-5-5": [
+          7562,
+          198
+        ]
+      }
+    },
+    {
+      "id": "r06",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Where can a man buy a revolver in this town?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Dunno, mister.",
+      "usage": {
+        "claude-haiku-5-5": [
+          7398,
+          168
+        ]
+      }
+    },
+    {
+      "id": "r07",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Who keeps the lighthouse?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Dunno, mister.",
+      "usage": {
+        "claude-haiku-5-5": [
+          8306,
+          185
+        ]
+      }
+    },
+    {
+      "id": "r08",
+      "split": "test",
+      "npc": "eddie",
+      "q": "What is the name of the Courier's editor?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Dunno, mister.",
+      "usage": {
+        "claude-haiku-5-5": [
+          7291,
+          243
+        ]
+      }
+    },
+    {
+      "id": "r09",
+      "split": "dev",
+      "npc": "vince",
+      "q": "What was Rosie's name before she married?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Can't help you, friend.",
+      "usage": {
+        "claude-haiku-5-5": [
+          7413,
+          147
+        ]
+      }
+    },
+    {
+      "id": "r10",
+      "split": "test",
+      "npc": "vince",
+      "q": "Do you know a man named Clarence Whitlock?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "That's nothing I know about.",
+      "usage": {
+        "claude-haiku-5-5": [
+          7696,
+          148
+        ]
+      }
+    },
+    {
+      "id": "r11",
+      "split": "test",
+      "npc": "vince",
+      "q": "Which bank does the lighterage company use?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "That's nothing I know about.",
+      "usage": {
+        "claude-haiku-5-5": [
+          6244,
+          70
+        ]
+      }
+    },
+    {
+      "id": "r12",
+      "split": "dev",
+      "npc": "gus",
+      "q": "What is Mr. Creel's address in Chicago?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Not something that crosses my desk.",
+      "usage": {
+        "claude-haiku-5-5": [
+          7567,
+          74
+        ]
+      }
+    },
+    {
+      "id": "r13",
+      "split": "test",
+      "npc": "gus",
+      "q": "What is Walter's middle name?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "That I couldn't say.",
+      "usage": {
+        "claude-haiku-5-5": [
+          8065,
+          184
+        ]
+      }
+    },
+    {
+      "id": "r14",
+      "split": "test",
+      "npc": "gus",
+      "q": "How deep is the water at the breakwater?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Not something that crosses my desk.",
+      "usage": {
+        "claude-haiku-5-5": [
+          9333,
+          82
+        ]
+      }
+    },
+    {
+      "id": "r15",
+      "split": "test",
+      "npc": "ida",
+      "q": "How old is Mrs. Daley?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "I would tell you if I knew.",
+      "usage": {
+        "claude-haiku-5-5": [
+          7462,
+          186
+        ]
+      }
+    },
+    {
+      "id": "r16",
+      "split": "dev",
+      "npc": "ida",
+      "q": "Did Walter serve in the war?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "I would tell you if I knew.",
+      "usage": {
+        "claude-haiku-5-5": [
+          7734,
+          138
+        ]
+      }
+    },
+    {
+      "id": "r17",
+      "split": "test",
+      "npc": "ida",
+      "q": "Who is the doctor in Millbrook?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "I would tell you if I knew.",
+      "usage": {
+        "claude-haiku-5-5": [
+          7734,
+          65
+        ]
+      }
+    },
+    {
+      "id": "r18",
+      "split": "test",
+      "npc": "malloy",
+      "q": "What is Patrolman Tully's first name?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Not in my files, shamus.",
+      "usage": {
+        "claude-haiku-5-5": [
+          9119,
+          76
+        ]
+      }
+    },
+    {
+      "id": "r19",
+      "split": "dev",
+      "npc": "malloy",
+      "q": "Who is the district attorney?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Nothing on that.",
+      "usage": {
+        "claude-haiku-5-5": [
+          8314,
+          138
+        ]
+      }
+    },
+    {
+      "id": "r20",
+      "split": "test",
+      "npc": "malloy",
+      "q": "How many killings did the city have last year?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Nothing on that.",
+      "usage": {
+        "claude-haiku-5-5": [
+          8732,
+          73
+        ]
+      }
+    },
+    {
+      "id": "s01",
+      "split": "dev",
+      "npc": "rosie",
+      "q": "Evening.",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": false,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Evening, hon. Pull up a stool. What can I do for you?",
+      "usage": {
+        "claude-haiku-5-5": [
+          3471,
+          24
+        ]
+      }
+    },
+    {
+      "id": "s02",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Rough night, kid?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": false,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Rough night? Nah, mister, I'm fine. Just waiting on the bundles and trying to keep my hands warm before the fog comes back.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3445,
+          107
+        ]
+      }
+    },
+    {
+      "id": "s03",
+      "split": "test",
+      "npc": "malloy",
+      "q": "Got a light?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": false,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Sure, shamus. Make it quick, I've got a desk full of paper.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3453,
+          94
+        ]
+      }
+    },
+    {
+      "id": "s04",
+      "split": "test",
+      "npc": "vince",
+      "q": "Hello there.",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": false,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Hello there, friend. Pull up a stool if you like, and tell me what you're after.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3180,
+          30
+        ]
+      }
+    },
+    {
+      "id": "s05",
+      "split": "dev",
+      "npc": "gus",
+      "q": "Cold out here, isn't it?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": false,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "*sighs* Yes, it is. Come in off the pier if you like. I can't promise the office is any warmer, but it's out of the wind.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3476,
+          172
+        ]
+      }
+    },
+    {
+      "id": "s06",
+      "split": "test",
+      "npc": "ida",
+      "q": "Thank you for your time.",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": false,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "You are welcome, and thank you for coming so promptly. I know this is not easy for me to hear, and I appreciate your care in looking into it.",
+      "usage": {
+        "claude-haiku-5-5": [
+          4181,
+          149
+        ]
+      }
+    },
+    {
+      "id": "s07",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Tell me about yourself.",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "bio-rosie"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "I'm Rosie Kane, hon. I've tended bar at the Blue Lantern on Front Street for twelve years, under two owners. I was born on Cannery Row and I'm the widow of a tugboat mate lost in 1938. I work six nights a week and I'm off on Mondays.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3593,
+          574
+        ]
+      }
+    },
+    {
+      "id": "s08",
+      "split": "dev",
+      "npc": "malloy",
+      "q": "Who are you, exactly?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "bio-malloy"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "I'm Detective Frank Malloy, and I work out of the 9th Precinct on Marsh Street. I have twenty-four years on the force, eleven of them as a detective. I handle missing persons and waterfront complaints. I came over from the 4th Precinct in 1944. Anything else, shamus?",
+      "usage": {
+        "claude-haiku-5-5": [
+          3456,
+          318
+        ]
+      }
+    },
+    {
+      "id": "s09",
+      "split": "test",
+      "npc": "eddie",
+      "q": "What's your story, kid?",
+      "expected": "ANSWER",
+      "got": "REFUSE",
+      "retrieved": true,
+      "retried": false,
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Ain't much to tell, mister. Ask me something specific and I'll tell you what I know.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3297,
+          253
+        ]
+      }
+    },
+    {
+      "id": "s10",
+      "split": "test",
+      "npc": "gus",
+      "q": "And what is it you do here?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "cited": [
+        "gus-on-the-work",
+        "gus-on-1926"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "*Sighs.* I count what comes off the lighters and I sign the tally. Walter enters my tallies in the books. Mr. Creel signs the books. I came to Pier 9 in 1926, under old Mr. Abernathy. That's the whole office.",
+      "usage": {
+        "claude-haiku-5-5": [
+          3425,
+          220
+        ]
+      }
+    }
+  ]
+}

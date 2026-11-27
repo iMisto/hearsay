@@ -1,0 +1,6 @@
+{
+  "note": "Measured 2026-11-28, before the reranker was removed from the pipeline. Reranker: Xenova/ms-marco-MiniLM-L-6-v2 over the top 15. ANSWER rows only. Kept as a record; the code that produced it is in git history (commit fb43e40 and the working tree after it).",
+  "dev":  {"n": 16, "vector": {"recall_at_5": 0.75, "recall_at_10": 0.81}, "hybrid": {"recall_at_5": 0.62, "recall_at_10": 0.88}, "hybrid_rerank": {"recall_at_5": 0.75, "recall_at_10": 0.81}},
+  "test": {"n": 38, "vector": {"recall_at_5": 0.71, "recall_at_10": 0.79}, "hybrid": {"recall_at_5": 0.50, "recall_at_10": 0.82}, "hybrid_rerank": {"recall_at_5": 0.71, "recall_at_10": 0.82}},
+  "code_only_decision_with_reranker_scores": {"test_outcome_accuracy": 0.397, "n": 73}
+}

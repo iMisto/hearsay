@@ -7,7 +7,7 @@ Nothing in this guide has been built or run in this repository yet. The install 
 ## How it differs from an ordinary assistant chat
 
 - There are six conversations, one per witness, and each belongs to a place on the street.
-- The server decides how a turn goes before any text arrives: ANSWER, DEFLECT or REFUSE (`SPEC.md`, "Decision"). The client shows that outcome; it never chooses it.
+- A turn ends one of three ways: ANSWER, DEFLECT or REFUSE (`SPEC.md`, "Pipeline"). The server decides, and the client learns the outcome only at the end of the turn, in the `done` event. An answer starts streaming within a second or two. A deflection or a refusal arrives after several seconds of nothing, because the server searched twice first.
 - A reply may carry citations. Each cited card is filed in the notebook. That is the game's reward, so the moment a card is filed deserves to be seen.
 - The witness speaks in character, in plain prose. There are no thinking steps, no tool calls, no model picker, no attachments, no markdown.
 - The player's line is capped at 300 characters, and a session at 40 turns. Past a limit the witness answers with a canned refusal.
@@ -66,10 +66,10 @@ The pattern pages call `useChat` from `@ai-sdk/react`. Hearsay uses neither that
 
 | Event | Carries | The client does |
 | --- | --- | --- |
-| `meta` | The decision, stage timings, in-scope candidates with scores, the count of out-of-scope candidates | Stores it for the inspector; marks the turn as answer, deflection or refusal |
+| `meta` | In-scope candidates with their ranks, the count of out-of-scope candidates, retrieval time | Stores it for the inspector |
 | `delta` | A piece of text | Appends it to the witness's turn |
 | `citations` | Card ids and the cited text | Attaches them to the turn and files the cards in the notebook |
-| `done` | Nothing | Ends the turn |
+| `done` | The outcome, the contact for a deflection, which steps ran and their timings | Ends the turn; marks it as answer, deflection or refusal; completes the inspector |
 
 `SPEC.md` is the contract. If the event names or fields there change, change this table in the same commit.
 
@@ -99,7 +99,7 @@ The dialogue follows the tiers from guide 03.
 - An answer with one citation, and one with several.
 - An answer with no citation (it files nothing, and should not look like it did).
 - A deflection that names another witness and where to find them.
-- A refusal.
+- A refusal. Its text is a fixed line from the witness's sheet and arrives all at once, not streamed.
 - A canned refusal after a server error or a rate limit, with a way to try again.
 - The turn cap reached: the composer is disabled and says why.
 - A draft at the 300-character limit.
@@ -110,7 +110,7 @@ The dialogue follows the tiers from guide 03.
 
 Use loading.dev for every in-progress indicator (setup in guide 03), through the app's `ThinkingIndicator` atom.
 
-- **Waiting for the first token:** the indicator alone, where the reply will appear. `SPEC.md` aims for under 1.5 seconds warm; a cold server takes longer, so this state must look deliberate for several seconds.
+- **Waiting for the first token:** the indicator alone, where the reply will appear. `SPEC.md` aims for under 1.5 seconds warm for an answer. A deflection or a refusal takes several seconds, and so does a cold server, so this state must look deliberate for that long: a witness thinking it over, not a hung page.
 - **Once text streams,** the text is the progress signal and the indicator goes away. One indicator at a time.
 
 ## Behaviour to get right

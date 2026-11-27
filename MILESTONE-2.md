@@ -1,195 +1,133 @@
-# Milestone 2: retrieval
+# Milestone 2: retrieval and the turn
 
-Status: draft 1, 2026-11-27. For the owner's review. Nothing here is built.
-
-`SPEC.md` says what the pipeline does. This document says how milestone 2 builds the first three stages of it (retrieve, rerank, decide), how they are measured, and in what order.
+Status: draft 2, 2026-11-28. Draft 1 planned a reranker and a decision made in code. Both were built, measured and replaced; `SPEC.md` ("What the first measurements changed") has the reasons. This document says what is built, what the numbers are, and what is left.
 
 ## Done when
 
-1. `uv run python -m scripts.ingest` loads all 371 cards into a Neon database from the three source formats.
-2. `search()` returns scoped hybrid results, and `rerank()` and `decide()` work on them.
-3. The retrieval table and the decision confusion matrix are produced from the golden set by one command, with no API key.
-4. The 20 "not in the archive" questions have been checked against the full archive by hand.
-5. A throwaway Vercel deploy has measured bundle size, cold start and rerank time, and the hosting decision is made.
-6. CI runs the parsers, the consistency checks and the evals on every PR.
+| # | Item | State |
+|---|---|---|
+| 1 | `uv run python -m scripts.ingest` loads all 371 cards from the three source formats | Done |
+| 2 | `search()` returns scoped hybrid results | Done |
+| 3 | The turn logic ends each turn as ANSWER, DEFLECT or REFUSE | Done, as a function. Streaming and the HTTP route are milestone 3 |
+| 4 | One command produces the retrieval table with no API key | Done |
+| 5 | The 20 "not in the archive" questions are checked against the full archive by hand | Done: none is answered by a card |
+| 6 | A throwaway Vercel deploy has measured bundle size and cold start, and the hosting decision is made | Done: the API stays on Vercel. One project or two is still open |
+| 7 | CI runs the tests, the checks and the retrieval eval on every PR | Written, not yet run: it needs a push |
 
-Not in this milestone: Claude, sessions, the HTTP API beyond a benchmark route, the game client.
-
-## Decisions
-
-- **No Docker.** Development runs against a Neon branch. CI uses a Postgres service container. This follows `CLAUDE.md`; the two Docker Compose lines in `SPEC.md` are out of date and are corrected with this milestone.
-- **Models**, checked against the `fastembed` docs on 2026-11-27:
-  - Embeddings: `BAAI/bge-small-en-v1.5`, 384 dimensions. It is the library's default model.
-  - Reranker: `Xenova/ms-marco-MiniLM-L-6-v2`, listed at 0.08 GB. `TextCrossEncoder.rerank()` returns raw scores (the docs show values such as -11.5 and 5.5), so the sigmoid in `SPEC.md` is needed.
-- **Models ship in the repo's build, not at runtime.** A build script downloads both into `models/`. The code loads them with `specific_model_path` and `local_files_only=True`, so a function instance never tries to download.
-- **The withheld cards are in the database.** The out-of-scope search and the leak tests need them. Nothing serves them.
-- **No vector adapter package.** Vectors are passed to SQL as a text literal cast to `vector`. One dependency fewer.
-
-## Layout
+## What is built
 
 ```
 api/
-  cards.py       Card record, the three parsers, load_archive()
-  checks.py      consistency checks (also run by CI)
-  db.py          connection, schema
-  models.py      loads the embedder and the reranker once
-  search.py      search(), rerank(), decide()
-  app.py         FastAPI app: /health and /bench only, for now
+  cards.py       Card record, the three parsers, load_archive(), load_npcs()
+  checks.py      consistency checks over the archive, the sheets, the case and the golden set
+  db.py          connection, schema, .env loading
+  models.py      the embedding model, run with onnxruntime directly, loaded once
+  app.py         FastAPI app: /health and /bench
+  search.py      search(), deflect_candidates()
+  generate.py    take_turn(): answer, retry, route, line
+  tuned.json     settings chosen by the eval (the query prefix)
 scripts/
-  fetch_models.py   downloads both models into models/
-  ingest.py         archive -> database
-  eval_retrieval.py retrieval table, threshold tuning, confusion matrix
-  audit_refuse.py   top hits for each "not in the archive" question
-tests/           parsers, checks, decide()
-evals/results/   retrieval.json, decision.json
-pyproject.toml   uv, Python 3.12
+  fetch_models.py   downloads the embedding model into models/ (git-ignored)
+  ingest.py         archive -> database; refuses to run if a check fails
+  eval_retrieval.py retrieval table; --check fails under the floor in evals/floors.json
+  eval_decision.py  outcome accuracy per answering model; needs the API key
+  audit_refuse.py   top hits for each "not in the archive" question, for reading by hand
+main.py          entrypoint for Vercel
+vercel.json, .vercelignore, .github/workflows/ci.yml
+tests/           parsers, the archive checks, routing candidates
+evals/results/   retrieval.json, decision_<model>.json, reranker_ablation.json
 ```
 
-## Card record and parsers
+Notes on the parts that are easy to get wrong:
 
-```python
-@dataclass(frozen=True)
-class Card:
-    id: str
-    type: str            # clipping | police_report | letter | rumor | bio | statement | record | truth
-    title: str
-    date: date | None
-    scope: tuple[str, ...]
-    body: str
-    header: str          # built by the parser, see below
-```
+- **Header line.** Each parser builds one from type, source and date, with the weekday computed from the date: `Police blotter, 9th Precinct, Tuesday 14 October 1947, entry 4466, Ptl. Tully`. The header and the body are what is embedded and indexed.
+- **Checks never print card text.** CI logs are public and some cards are spoilers, so messages name card ids only.
+- **Scope filter.** In scope is `scope && holds`; out of scope is the negation, which includes the withheld cards because their scope is empty. The filter is inside both search legs, before ranking.
+- **OR query.** `plainto_tsquery` cleans the question, and its `&` operators are replaced with `|`.
+- **The pooler.** Connections set `prepare_threshold=None`, because Neon's pooler runs in transaction mode and cannot keep prepared statements.
+- **Vectors** are passed as a text literal cast to `vector`, so there is no adapter package.
+- **`take_turn()` takes a `retrieve(query, in_scope)` function,** not a connection. The caller binds the NPC's scope tags, so nothing in the turn logic can widen them.
 
-| Parser | Input | Notes |
-|---|---|---|
-| `parse_markdown` | `lore/**/*.md` | YAML frontmatter, then the body |
-| `parse_blotter` | `lore/blotter.csv` | One card per row. `type` is `police_report`. The title is "Blotter entry 4466, Ptl. Tully". The body is the summary |
-| `parse_letter` | `lore/letters/*.txt` | Header lines up to the first blank line. `type` is `letter`. The title is "Walter Halvorsen to Ida Halvorsen" |
+## Numbers so far
 
-The header line is what makes a question about "Tuesday night" match on the day. Each parser builds it from type, source and date:
+Retrieval, ANSWER rows, test split (38 questions), measured from the dev machine against Neon:
 
-- `Clipping, Port Ashby Courier, Tuesday 14 October 1947: Harbor movements`
-- `Police blotter, 9th Precinct, Tuesday 14 October 1947, entry 4466, Ptl. Tully`
-- `Letter, Tuesday 14 October 1947, from Walter Halvorsen to Ida Halvorsen`
-- `Statement: Rosie's account of Tuesday night` (the date is added when the card has one)
+| Variant | recall@10 | MRR | p50 |
+|---|---|---|---|
+| Vector only | 0.79 | 0.45 | 134 ms |
+| Keyword only | 0.45 | 0.18 | 129 ms |
+| Hybrid (shipped) | 0.84 | 0.36 | 134 ms |
 
-The weekday is computed from the date, never typed.
+Outcome accuracy, all 105 questions:
 
-## Consistency checks (`api/checks.py`)
+| Answering model | All | Test (73) | Dev (32) |
+|---|---|---|---|
+| `claude-haiku-5-5` | 0.94 | 0.93 | 0.97 |
+| `claude-sonnet-5-5` | 0.91 | 0.89 | 0.97 |
 
-These fail ingestion and CI:
+The gap between the two models is three questions, which is inside the noise of one run. Most of the remaining errors are in the router, which is Haiku in both rows.
 
-- Card ids are unique. Every type is known. Every scope tag is held by at least one NPC.
-- Every NPC has a bio card in its own scope, and its contacts are NPCs.
-- `case.yaml`: the culprit is an NPC. Every evidence card exists and at least one NPC can tell it (the solvability check). Every withheld card exists and has an empty scope.
-- `evals/golden.yaml`: every card exists. ANSWER cards are in the NPC's scope. DEFLECT cards are outside it, and each listed contact is a contact of the NPC and holds one of them.
+With Haiku: 49 of 52 correct answers cited an expected card, and all 21 deflections named an accepted contact. 49 of the 105 turns needed the second search.
 
-The golden-set check exists today as a throwaway Node script. It is rewritten here in Python.
+What these numbers do not show:
 
-## Database
+- **Faithfulness is not measured yet.** Whether a reply states only what its cards say is a judged eval in milestone 3. The first run showed generated refusals inventing facts, which is why refusals are now fixed lines.
+- **The test split is no longer unseen.** Its failures were read while the pipeline was redesigned. Nothing in the decision is fitted to the golden set, but the numbers are a description of this set, not a prediction for new questions.
+- **Latency of the full turn is not measured.** The eval runs the steps one after another.
+- **Cost.** One full run is about 600,000 input tokens and 28,000 output tokens on Haiku, which is far above the first estimate of 2,500 input tokens a turn, because half the turns make extra calls.
 
-One Neon project, `hearsay`, with two branches: `main` for the deployed demo and `dev` for development and tuning. Postgres 17.
+## Things tried that did not help
 
-```sql
-CREATE EXTENSION IF NOT EXISTS vector;
+Each was measured on the dev split only.
 
-CREATE TABLE cards (
-  id        text PRIMARY KEY,
-  type      text NOT NULL,
-  title     text NOT NULL,
-  date      date,
-  scope     text[] NOT NULL,
-  header    text NOT NULL,
-  body      text NOT NULL,
-  tsv       tsvector GENERATED ALWAYS AS (to_tsvector('english', header || ' ' || body)) STORED,
-  embedding vector(384) NOT NULL
-);
-CREATE INDEX cards_tsv ON cards USING gin (tsv);
-```
+- Four small rerankers, with a finer threshold and with a relative rule. Best outcome accuracy 0.72.
+- Adding the witness's name to the reranker query. It made every "who is" question match the witness's own bio.
+- Six embedding models from 384 to 1024 dimensions. All found 13 or 14 of the 16 dev answers.
+- Using a rewritten query for the first search. 10 of 16, against 14 for the plain question. It is kept only for the retry.
 
-There is no vector index: 371 rows are scanned exactly. Ingestion truncates and reloads the table in one transaction, so it can be rerun at any time. The embedded text is the header and the body.
+## Audit of the "not in the archive" questions
 
-## Search
-
-```python
-search(question: str, holds: list[str], *, in_scope: bool, k: int, mode: str = "hybrid") -> list[Hit]
-```
-
-`mode` is `vector`, `keyword` or `hybrid`, so the eval can run each row of the retrieval table through the same function.
-
-- **Scope filter.** In scope: `scope && %(holds)s`. Out of scope: `NOT (scope && %(holds)s)`, which includes the withheld cards because their scope is empty. The filter is inside both legs, before ranking.
-- **Keyword leg.** `plainto_tsquery('english', question)` cleans the input and drops stop words, and its `&` operators are replaced with `|` to get OR. Ranked with `ts_rank_cd`, top 30.
-- **Vector leg.** Cosine distance (`<=>`) to the question's embedding, top 30.
-- **Fusion.** Reciprocal rank fusion with k = 60 in the same SQL statement, then the top `k`.
-
-One statement per search, so one round trip. The pipeline calls it twice: in scope with k = 15, out of scope with k = 10.
-
-To settle on the dev split: `bge-small-en-v1.5` was trained with an instruction prefix on queries. The `fastembed` docs show that `query_embed` does not add one for this model. Both ways are measured, and the better one is kept.
-
-## Rerank and decide
-
-`rerank(question, hits)` scores the header and body of each hit with the cross-encoder and applies a sigmoid. Both lists go through in one batch of up to 25.
-
-`decide(in_hits, out_hits, npc, npcs, t_answer)` is a pure function with no database or model access, which makes it easy to test:
-
-1. ANSWER when any in-scope hit scores at or above `t_answer`. The top 5 are returned.
-2. Otherwise DEFLECT when an out-of-scope hit scores at or above `t_answer` and one of the NPC's contacts holds a tag in that card's scope. The first such contact in the sheet's order is named.
-3. Otherwise REFUSE.
-
-## Evals
-
-`scripts/eval_retrieval.py` writes `evals/results/retrieval.json` and `decision.json`.
-
-- **Retrieval table** (the 54 ANSWER rows; test split reported): recall@5, MRR and p50 time for vector only, keyword only, hybrid, and hybrid with the reranker.
-- **Threshold.** `t_answer` is swept from 0.05 to 0.95 in steps of 0.05 on the dev split. The value with the best outcome accuracy is kept and written to a config file.
-- **Decision** (all 105 rows; test split reported): outcome accuracy and the 3 × 3 confusion matrix.
-
-`scripts/audit_refuse.py` prints the three best unscoped hits for each of the 20 "not in the archive" questions. They are read by hand. A question that a card answers is rewritten or moved to another group.
-
-Expect some DEFLECT rows to fail honestly. For example, a witness may hold a public clipping that is close to the question but lacks the detail asked for. Those failures go in the README, not out of the golden set.
+`scripts/audit_refuse.py` prints the three best unscoped hits for each of the 20 questions. They were read by hand on 2026-11-28. No card answers any of them, so the group stands as written. The nearest misses are what they were meant to be: the card saying Creel is in Chicago for "what is his address in Chicago", and Rosie's bio for "what was her name before she married".
 
 ## Throwaway deploy
 
-This is the gate for the hosting decision, so it comes before the evals.
+Deployed to the Vercel project `hearsay` on 2026-11-28, with the `dev` database.
 
-A minimal Vercel project with `api/app.py`, both models in the bundle, and the dev database. `GET /bench` runs one in-scope and one out-of-scope search for a fixed question, reranks 25 cards, and returns the time of each stage and whether the instance was cold.
+| Measure | Pass mark | Result |
+|---|---|---|
+| Function size | Fits | 250 MB, deployed. The first attempt, at 401 MB with `fastembed`, was rejected |
+| The model loads from the read-only bundle | Loads, writes nothing | Yes |
+| Cold request | Under 10 s | 1.8 s from the client; 1.3 s in the function, of which 1.2 s is loading the model |
+| Warm retrieval, p50 of 20 calls | 200 ms or less | 57 ms: embedding 14, connecting 30, in-scope search 11, out-of-scope search 3 |
 
-| Measure | Pass |
-|---|---|
-| Uncompressed function size | Under 400 MB |
-| Warm retrieval and rerank, p50 of 20 calls | 400 ms or less |
-| Cold request, total | Recorded. Above 10 s is a fail |
-| Peak memory | Under 2 GB |
+What it took:
 
-If rerank time alone fails, rerank 15 cards instead of 25 and measure the recall cost. If size or cold start fails, the web client stays on Vercel and the API moves to a small always-on host, as `SPEC.md` already says.
+- **Vercel's real limit is lower than its docs say.** The build log reported a 225 MB cap after "optimizing dependencies", against a documented 500 MB. `fastembed` and its dependencies were replaced by direct `onnxruntime` and `tokenizers` calls. The vectors are identical to `fastembed`'s (largest difference 0.0 over 61 texts).
+- **The framework has to be named.** With no `vercel.json`, the preset was "Other" and every route returned 404. `"framework": "fastapi"` fixed it. The entrypoint is the root `main.py`.
+- **The build script works.** `[tool.vercel.scripts] build` downloads the model during the build, from a pinned revision.
+- **`.vercelignore` matters.** The Vercel CLI uploads the working tree, where the spoiler files are decrypted. The ignore file keeps them, the lore and the web client out.
 
-Unknowns that this deploy answers: how Vercel's Python build picks up dependencies from a `uv` project, and the installed size of `onnxruntime`.
+Not measured:
 
-## CI (GitHub Actions)
+- A cold request with the database asleep as well.
+- Whether the web client can live in the same Vercel project.
+- Memory. The function ran, which puts it under 2 GB, and nothing more precise was read.
 
-On every PR and on pushes to `main`:
+The deployment is live at the project's production URL and serves only `/health` and `/bench`. `/bench` returns timings and counts, never card text.
 
-1. Check out, then unlock git-crypt with the key from a repository secret (`GIT_CRYPT_KEY`, base64).
-2. `uv sync`, with the model directory cached between runs.
-3. Start a `pgvector/pgvector:pg17` service container.
-4. `pytest`, then ingest, then `eval_retrieval.py`.
-5. Fail when recall@5 or outcome accuracy on the test split falls below a floor. The floors are set two points under the first measured values.
+## CI
 
-Logs must not print card bodies from `lore/truth/` or the contents of `case.yaml`.
+`.github/workflows/ci.yml` has two jobs, on every PR and on pushes to `main`:
 
-## Order of work
+- **api:** unlock git-crypt with the `GIT_CRYPT_KEY` secret, `uv sync`, fetch the model (cached), start a `pgvector/pgvector:pg17` service container, then `pytest`, `scripts.ingest` and `scripts.eval_retrieval --check`.
+- **web:** `pnpm install --frozen-lockfile`, `pnpm build`, `pnpm check` in `web/`.
 
-1. `pyproject.toml`, the Neon project and both branches, the schema.
-2. Parsers, consistency checks, tests.
-3. Model download script, ingestion.
-4. `search()`.
-5. `rerank()` and `decide()`.
-6. Throwaway deploy and the hosting decision.
-7. Eval script, threshold tuning, results files.
-8. Audit of the "not in the archive" questions.
-9. CI.
+It has not run yet, because it is not pushed. Two things to watch on the first run: the recall floor (0.79, two questions under the measured 0.84, in case Linux ranks a tie differently), and the action versions, which were written from memory.
+
+The decision eval is not in CI, because it needs the API key and costs money on every run. Pull requests from forks cannot unlock the case files, so the api job fails for them by design.
 
 ## Needs the owner
 
-- Approval to create the Neon project and the throwaway Vercel project in your accounts.
-- Approval to add the git-crypt key as a GitHub repository secret.
-- The hosting decision after step 6, if a measure fails.
+- A new API key when this work is done, as planned, since the current one was pasted in chat.
+- Whether the web client gets a second Vercel project, when that is tried.
+- A commit and push, so that CI can run for the first time.

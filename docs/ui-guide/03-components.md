@@ -36,7 +36,7 @@ If the cut list in `SPEC.md` removes walking, `Street` becomes plain React: a pi
 | --- | --- | --- |
 | `DialogueScreen` | `useDialogueScreen()` | Guide 04 |
 | `NotebookScreen` | `useNotebookScreen()` | Entries grouped by witness; each opens its card. Only earned cards exist for the client |
-| `InspectorScreen` | `useInspectorScreen()` | The last turn's scope tags, candidates with keyword, vector and rerank scores, the count of cards scope hid, the decision, the threshold and stage timings. Tabular numbers, no charts needed |
+| `InspectorScreen` | `useInspectorScreen()` | The last turn's scope tags, candidates with keyword and vector ranks, the count of cards scope hid, the outcome, which steps ran (retry, routing) and stage timings. Tabular numbers, no charts needed |
 | `AccuseScreen` | `useAccuseScreen()` | One suspect, up to three notebook entries, then the verdict |
 
 The notebook and the inspector are panels over the street, not routes. The dialogue is a panel too. Accuse may be a route.

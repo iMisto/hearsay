@@ -1,0 +1,17 @@
+# The Python function needs only the code and the sheets. Everything else stays off Vercel,
+# the spoiler files above all: the working tree holds them decrypted.
+/CASE.md
+/case.yaml
+/lore
+/evals
+/tests
+/docs
+/web
+/models
+/.claude
+/.venv
+/.env*
+/skills-lock.json
+/MILESTONE-2.md
+/SPEC.md
+/CLAUDE.md

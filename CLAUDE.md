@@ -15,7 +15,8 @@ A noir detective game in the browser, built on permission-aware RAG. Read `SPEC.
 
 - Claude only, through the Anthropic Python SDK, with native citations (`document` blocks with `citations: {enabled: true}`). No provider-agnostic layer.
 - Hosting: Vercel Hobby (web client and the FastAPI function) and Neon Free (Postgres with pgvector). No Docker; develop against a Neon database.
-- Embeddings and reranker run locally as ONNX through `fastembed`. No PyTorch, because of Vercel's 500 MB Python bundle limit.
+- Embeddings run locally as ONNX with `onnxruntime` and `tokenizers` directly (`BAAI/bge-small-en-v1.5`). No PyTorch and no `fastembed`: the function is at Vercel's real size limit (about 250 MB, not the documented 500), so do not add a Python dependency without checking the build. There is no reranker: it was measured and removed (`SPEC.md`, "What the first measurements changed").
+- Claude decides whether the cards answer a question. Code decides which cards it sees, routes deflections through a call that can only return a number, and uses fixed lines for refusals. Withheld cards reach no model call.
 - Scope means "will tell", not "knows". Scope is enforced in the SQL `WHERE` clause, never in the prompt.
 - The keyword leg is plain Postgres full-text search with OR-ed terms. Neon has no `pg_search`.
 - The server holds all game state in sessions. The client never supplies history or evidence.
@@ -24,11 +25,11 @@ A noir detective game in the browser, built on permission-aware RAG. Read `SPEC.
 
 - Done: spec, case solution, public repo (github.com/iMisto/hearsay), spoiler encryption.
 - Drafted, waiting for the owner's review: `npcs.yaml`, `case.yaml`, 371 cards under `lore/` (79 case cards, 292 background), and `evals/golden.yaml` (105 questions).
-- Next: milestone 2 in `SPEC.md` (parsers, retrieval, the throwaway Vercel deploy). The "not in the archive" golden questions must be run through retrieval once it exists.
 - Set up for milestone 2 (plan in `MILESTONE-2.md`): `pyproject.toml` with `uv`; Neon project `hearsay` (`dry-heart-04530667`, aws-us-east-1, Postgres 17, pgvector enabled) with branches `main` and `dev`; Vercel project `hearsay` linked (region iad1, Git not connected, on purpose); GitHub secret `GIT_CRYPT_KEY` (base64 of the key).
 - `.env` holds the `dev` branch's `DATABASE_URL` (pooled) and `DATABASE_URL_DIRECT`. The `main` branch's are in `C:\Users\Issam\.hearsay\neon-main.env`.
-- Not yet created: the schema, any code, CI.
-- `ANTHROPIC_API_KEY` is not set on the dev machine. It is needed from milestone 3. The owner sets it; never ask for it in chat.
+- Built for milestone 2: parsers and checks (`api/cards.py`, `api/checks.py`), retrieval (`api/search.py`), the turn logic (`api/generate.py`), ingestion and two evals under `scripts/`. The `dev` database holds all 371 cards. Results are in `evals/results/`.
+- Milestone 2 is done except for the first CI run, which needs a push. The API is deployed at the Vercel project's production URL with `/health` and `/bench` only, against the `dev` database. Deploy with `vercel deploy --prod` from the repository root; `.vercelignore` keeps the spoiler files out of the upload and must keep doing so.
+- `ANTHROPIC_API_KEY` is in `.env` (git-ignored). The owner sets it; never ask for it in chat, and never print it.
 
 ## Tools on the dev machine (Windows)
 
@@ -39,7 +40,7 @@ A noir detective game in the browser, built on permission-aware RAG. Read `SPEC.
 
 - Commit and push only when the owner asks.
 - Third-party art must be CC0 and logged in `CREDITS.md`.
-- Facts about Vercel and Neon limits in `SPEC.md` were checked against their docs on 2026-11-27. Model names for `fastembed` are candidates and still need checking.
+- Facts about Vercel and Neon limits in `SPEC.md` were checked against their docs on 2026-11-27. The `fastembed` model name was checked against its docs on 2026-11-27.
 
 @web/AGENTS.md
 
