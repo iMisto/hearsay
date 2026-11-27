@@ -207,7 +207,8 @@ The server holds all game state. `POST /sessions` returns an opaque id that the 
 
 ## Web client
 
-- Phaser 3 (exact version pinned), top-down, one screen per location.
+- A TanStack Start (React 19) app in `web/`, built by the guides in `docs/ui-guide/`. The dialogue, notebook, inspector and accuse screen are React.
+- The street is a Phaser 3 canvas (exact version pinned) mounted inside that app: top-down, one screen per location.
 - Art: CC0 assets only (Kenney or similar), logged in `CREDITS.md`.
 - Dialogue box with streaming text and typed input.
 - Notebook (N): entries grouped by witness, each linked to its card.
@@ -297,8 +298,8 @@ Models (shipped pipeline, test split):
 - Python 3.12, FastAPI, uvicorn, psycopg, Postgres 16 or later with pgvector.
 - Local embedding and reranker models as ONNX through `fastembed` (`onnxruntime`, no PyTorch), loaded once per function instance.
 - Anthropic Python SDK.
-- Phaser 3, built with Vite.
-- Docker Compose for local dev (Postgres + API + web).
+- TanStack Start, React 19, Tailwind CSS v4 and Phaser 3, built with Vite, with pnpm and Biome.
+- No Docker. Local dev runs against a Neon branch; CI uses a Postgres service container.
 
 ```
 hearsay/
@@ -307,7 +308,8 @@ hearsay/
   case.yaml        culprit and evidence cards, used by /accuse and CI
   api/             ingestion, retrieval, decision, generation, sessions, routes
   mcp/             MCP server
-  web/             Phaser client
+  web/             web client (React app with the Phaser street)
+  docs/ui-guide/   how the web client is built
   evals/           golden.yaml, adversarial.yaml, runners, judges, results/
   scripts/         ingest, eval, readme tables
   SPEC.md  README.md  CREDITS.md
@@ -331,7 +333,7 @@ Neon:
 - The API connects through the pooled connection string (the `-pooler` hostname). The pooler runs in transaction mode, so the API must not depend on session state such as `SET`.
 - Ingestion and migrations run from a developer machine or CI over the direct connection string.
 
-Local development stays on Docker Compose with the same Postgres major version.
+Local development uses a separate `dev` branch of the same Neon project.
 
 ## Milestones
 
@@ -357,7 +359,7 @@ If time runs short, cut in this order. None of these touch the eval tables, whic
 ## Open questions
 
 1. True BM25: Neon offers its own `lakebase_text` extension. Plain Postgres full-text search is the default; trying `lakebase_text` as an extra retrieval row is optional, and it would tie the project to Neon.
-2. Phaser or a plain canvas client. Phaser is the default; with cut 1 and 2 applied, plain HTML is enough.
+2. Whether the street needs Phaser. It is the default; with cut 1 and 2 applied, the street is a plain React picture with a button on each witness.
 3. Whether follow-up handling (previous question appended) is good enough, or needs LLM query rewriting. The golden set is single-turn, so this is judged by playing.
 4. Final case content and the culprit.
 5. Spend cap value for the public demo.

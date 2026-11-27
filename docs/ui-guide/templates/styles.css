@@ -1,0 +1,17 @@
+/* The app's one global stylesheet (src/styles.css).
+   The order of these lines matters; see docs/ui-guide/02-tokens-and-theme.md. */
+@layer ui-sdk;
+
+@import "tailwindcss";
+@import "@ui-sdk/core/web.css" layer(components);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./styles/tokens.css";
+
+@layer base {
+  html,
+  body,
+  #app {
+    min-height: 100%;
+  }
+}

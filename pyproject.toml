@@ -1,0 +1,21 @@
+[project]
+name = "hearsay"
+version = "0.1.0"
+description = "Noir detective game on permission-scoped RAG"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi",
+    "fastembed",
+    "psycopg[binary]",
+    "pyyaml",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,145 @@
+{
+  "version": 2,
+  "skills": {
+    "animate": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/animate/SKILL.md",
+      "computedHash": "c622e29fa956aea703dc4e2b8726d9a017d438beb284a60bc3fdb2540c602102"
+    },
+    "animation-performance": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/animation-performance/SKILL.md",
+      "computedHash": "1ff92f577fc2b7781ed622fd4eb5e514c252cf5cb95c3661743cd127ee01290a"
+    },
+    "break-ui": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/break-ui/SKILL.md",
+      "computedHash": "f089f3663e197fb4e106249df70e815a96e3236520a2e1c0919d1694816baca8"
+    },
+    "choreograph": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/choreograph/SKILL.md",
+      "computedHash": "a33a7cf57eacff502f833778eed62244fb5a890bb25124dacde73bcf8716218c"
+    },
+    "emil-design-eng": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "computedHash": "e1b377ccde1d32743d1d3f7d8626629deb8055c9114d180c184697928cc66cc6"
+    },
+    "gestures": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/gestures/SKILL.md",
+      "computedHash": "f17aa90d244bed37d09a608f9b8f58cd7a8dd6b9ff1a06fe2217f6f242c624f7"
+    },
+    "learn-taste": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/learn-taste/SKILL.md",
+      "computedHash": "edaec540d02abdad48727b7d769574d0ee42e79304826c899a7aba90ef0197c1"
+    },
+    "mobile-native": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/mobile-native/SKILL.md",
+      "computedHash": "2f55a258f185314d585cb6a3514a66c15e9cfc8cd45c936284c4fb7374603d7e"
+    },
+    "molecularize-react": {
+      "source": "lmist/app-ui-guide",
+      "commit": "c6f3a64c2f26dbf9c6d65d32fe8c516c8e86081b",
+      "sourceType": "github",
+      "skillPath": "skills/molecularize-react/SKILL.md",
+      "computedHash": "75d0c2903cf453c978c0f30319653009c6016c2f8a7a7855bb8e55d5843b8926"
+    },
+    "molecularize-react-retrofit": {
+      "source": "lmist/app-ui-guide",
+      "commit": "c6f3a64c2f26dbf9c6d65d32fe8c516c8e86081b",
+      "sourceType": "github",
+      "skillPath": "skills/molecularize-react-retrofit/SKILL.md",
+      "computedHash": "74ee404d3da0a02977a78d1b15fc2d917819e122d8d2642ef145830363c9a597"
+    },
+    "oklch-skill": {
+      "source": "jakubkrehel/oklch-skill",
+      "commit": "0e81f040e16d48fcc61d3e1b7ea548542371321f",
+      "sourceType": "github",
+      "skillPath": "skills/oklch-skill/SKILL.md",
+      "computedHash": "b182e7e02a3411268cdd8fb9cea6839062c6673ef6ec1adcdd3e5e66554a63ef"
+    },
+    "pick-ui-library": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/pick-ui-library/SKILL.md",
+      "computedHash": "3bc44e7faccb949583f4af6c8a15b5a50acc04a5e656f5168a96e5aa43e9f3cd"
+    },
+    "prototype": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/prototype/SKILL.md",
+      "computedHash": "00fb13a91dbb746e2be91ae4dd67c4cc1f9907351f2d404a0cc6c849be1ebd95"
+    },
+    "refactoring-ui-color": {
+      "source": "lmist/app-ui-guide",
+      "commit": "c6f3a64c2f26dbf9c6d65d32fe8c516c8e86081b",
+      "sourceType": "github",
+      "skillPath": "skills/refactoring-ui-color/SKILL.md",
+      "computedHash": "8a1d30d5d3d1094bcf544c6c38eb4974627a44e940ab522c69132032e3c69eaf"
+    },
+    "refactoring-ui-layout": {
+      "source": "lmist/app-ui-guide",
+      "commit": "c6f3a64c2f26dbf9c6d65d32fe8c516c8e86081b",
+      "sourceType": "github",
+      "skillPath": "skills/refactoring-ui-layout/SKILL.md",
+      "computedHash": "14e5c1d1eb87c828ab1d8a9c605084c77e62ed09b28b6380a9396bf0a311fd9f"
+    },
+    "refactoring-ui-polish": {
+      "source": "lmist/app-ui-guide",
+      "commit": "c6f3a64c2f26dbf9c6d65d32fe8c516c8e86081b",
+      "sourceType": "github",
+      "skillPath": "skills/refactoring-ui-polish/SKILL.md",
+      "computedHash": "5568bcd841bd70b63fa02e2438eefce13be0413ec0841b88ac9857206c0f116d"
+    },
+    "refactoring-ui-typography": {
+      "source": "lmist/app-ui-guide",
+      "commit": "c6f3a64c2f26dbf9c6d65d32fe8c516c8e86081b",
+      "sourceType": "github",
+      "skillPath": "skills/refactoring-ui-typography/SKILL.md",
+      "computedHash": "58354948106af7272ed3b74fb29c3a5e5e02da18caef452d03c8b41fb7e16769"
+    },
+    "refactoring-ui-workflow": {
+      "source": "lmist/app-ui-guide",
+      "commit": "c6f3a64c2f26dbf9c6d65d32fe8c516c8e86081b",
+      "sourceType": "github",
+      "skillPath": "skills/refactoring-ui-workflow/SKILL.md",
+      "computedHash": "e35bbccbd20b6f813dcbaab713af720397577e495aa83677d37becd4a3dd9bdd"
+    },
+    "review-animations": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/review-animations/SKILL.md",
+      "computedHash": "50f1de2394b88bb3433eca1e30da6866a4e310963d872a66af20ca77fd77f07d"
+    },
+    "ui-sdk": {
+      "source": "vercel-labs/ui",
+      "commit": "e157932327c0da47cd9ea4e2da6b20bce10c78ac",
+      "sourceType": "github",
+      "skillPath": "packages/core/skills/ui-sdk/SKILL.md",
+      "computedHash": "780dfb7ccc0917df009a10faee5dc13118d67b168d90b5befba9b86340688587"
+    }
+  }
+}
