@@ -1,0 +1,65 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Anatomy" />
+
+# UI anatomy
+
+Five tiers. Everything below **Views** is a pure function of its props. The street is a Phaser canvas in `src/game`, outside the tiers, with no React in it.
+
+| Tier | Folder | What lives there | Owns state? |
+|---|---|---|---|
+| **Atoms** | `src/atoms/` | `Button`, `Kbd`, `Spinner`, `ThinkingIndicator`, `CitationChip`, `CardSheet` | No |
+| **Molecules** | `src/molecules/` | `PanelHeader`, `TurnRow`, `Composer`, `NotebookEntry`, `ActionPrompt`, `IntroCard` | No |
+| **Organisms** | `src/organisms/` | `Panel` (the dialog every panel sits in), `Thread`, `NotebookList`, `Hud`, `Street` | No |
+| **Screens** | `src/screens/` | `GameScreen`, `DialogueScreen`, `NotebookScreen`, `AccuseScreen` | No |
+| **Views** | `src/views/` | `GameView` | Via hooks |
+
+| Screen | Engine | Model type |
+|---|---|---|
+| `GameScreen` | `useGameScreen()` | `GameScreenModel` |
+| `DialogueScreen` | `useDialogueScreen()` | `DialogueScreenModel` |
+| `NotebookScreen` | `useNotebookScreen()` | `NotebookScreenModel` |
+| `AccuseScreen` | `useAccuseScreen()` | `AccuseScreenModel` |
+
+The three panels are not views of their own. `useGameScreen()` calls their hooks and hands each model to `GameScreen`, which renders all three; a panel is closed when its model says so.
+
+## Composition tree
+
+```
+GameView ── useGameScreen ── useStreet · useDialogueScreen · useNotebookScreen · useAccuseScreen
+└─ GameScreen
+   ├─ IntroCard                      before the game starts, and when the server is down
+   ├─ Street                         a <div>; useStreet puts the Phaser canvas in it
+   ├─ Hud ── ActionPrompt · Button · Kbd
+   ├─ DialogueScreen ── Panel ── PanelHeader
+   │  ├─ Thread ── TurnRow* ── ThinkingIndicator · CitationChip* · Button
+   │  └─ Composer
+   ├─ NotebookScreen ── Panel
+   │  ├─ NotebookList ── NotebookEntry*
+   │  └─ CardSheet
+   └─ AccuseScreen ── Panel ── Button · Spinner
+```
+
+## Where state lives
+
+| Engine | Holds | Read by |
+|---|---|---|
+| `stores/game.ts` (`createGame`) | The session id, the witnesses, each witness's turns and draft, the notebook, which panel is open, who is in reach, the accusation | Every hook, through `stores/GameContext.ts` |
+| `hooks/useStreet.ts` | The Phaser game: mounts it, pauses it while a panel is open, destroys it | `useGameScreen` |
+| `api.ts` | Nothing. It is the only file that calls the FastAPI service, and only `stores/game.ts` calls it | |
+
+The server is the authority. The store mirrors what the session has been told: a card exists for the client only after a reply cited it.
+
+## Rules
+
+- Below Views, no hooks and no state library.
+- The model type is exported by the hook, not the screen.
+- A new state starts as a Screen story.
+- Rows are `<li>`; their stories wrap them the same way.
+- Every component has a sibling `*.stories.tsx` titled `"<Tier>/<Name>"`.
+- Story data comes from `.storybook/fixtures.ts`, and its card text only from cards any player can be told.
+- `src/game` has no `.tsx`, imports no React, reads no store and never fetches. It talks through `src/game/types.ts`.
+
+## Talking about it
+
+Name the tier and the piece: *"the `TurnRow` molecule"*, *"the `DialogueScreen` › `DeadLine` story"*.

@@ -22,6 +22,43 @@ CREATE TABLE IF NOT EXISTS cards (
   embedding vector({EMBED_DIM}) NOT NULL
 );
 CREATE INDEX IF NOT EXISTS cards_tsv ON cards USING gin (tsv);
+
+-- The answer to the case. Ingestion copies it from case.yaml, which is not deployed.
+CREATE TABLE IF NOT EXISTS solution (
+  one             boolean PRIMARY KEY DEFAULT true CHECK (one),
+  culprit         text NOT NULL,
+  evidence        text[] NOT NULL,
+  evidence_needed int NOT NULL,
+  epilogue        text NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  created     timestamptz NOT NULL DEFAULT now(),
+  turns       int NOT NULL DEFAULT 0,
+  accusations int NOT NULL DEFAULT 0,
+  solved      boolean NOT NULL DEFAULT false
+);
+
+CREATE TABLE IF NOT EXISTS turns (
+  id       bigserial PRIMARY KEY,
+  session  uuid NOT NULL REFERENCES sessions ON DELETE CASCADE,
+  npc      text NOT NULL,
+  question text NOT NULL,
+  reply    text NOT NULL,
+  outcome  text NOT NULL
+);
+CREATE INDEX IF NOT EXISTS turns_session ON turns (session, npc, id);
+
+-- Cards the player has been told. Only these may leave the server or back an accusation.
+CREATE TABLE IF NOT EXISTS earned (
+  session uuid NOT NULL REFERENCES sessions ON DELETE CASCADE,
+  card    text NOT NULL,
+  npc     text NOT NULL,
+  quote   text NOT NULL,
+  at      timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (session, card)
+);
 """
 
 

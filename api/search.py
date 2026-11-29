@@ -48,16 +48,20 @@ class Hit:
     rrf: float
 
 
-def search(conn, question: str, holds: list[str], *, in_scope: bool, k: int, mode: str = "hybrid",
+def search(conn, question: str, holds: list[str], *, in_scope: bool | None, k: int, mode: str = "hybrid",
            vector: list[float] | None = None, prefix: bool = False, bio: str | None = None) -> list[Hit]:
     """Hybrid search over the cards an NPC will tell, or over the ones it will not.
+
+    `in_scope=None` searches every card, withheld ones included. Only the scope ablation in the
+    evals and the audit use it; the game never does.
 
     `bio` is the id of a card added to the result when the search missed it: an NPC can
     always say who it is.
     """
     if vector is None and mode != "keyword":
         vector = models.embed_query(question, prefix)
-    sql = _SQL.format(scope=_IN_SCOPE if in_scope else f"NOT ({_IN_SCOPE})", leg=LEG_LIMIT, k=RRF_K)
+    scope = "%(holds)s::text[] IS NOT NULL" if in_scope is None else _IN_SCOPE if in_scope else f"NOT ({_IN_SCOPE})"
+    sql = _SQL.format(scope=scope, leg=LEG_LIMIT, k=RRF_K)
     rows = conn.execute(sql, {
         "question": question, "holds": holds, "limit": k,
         "vector": vector_literal(vector) if vector else None,

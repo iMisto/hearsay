@@ -2,3 +2,6 @@
 CASE.md filter=git-crypt diff=git-crypt
 case.yaml filter=git-crypt diff=git-crypt
 lore/truth/** filter=git-crypt diff=git-crypt
+# The leak tests name what they are trying to extract, and their replies are judged against it.
+evals/adversarial.yaml filter=git-crypt diff=git-crypt
+evals/private/** filter=git-crypt diff=git-crypt

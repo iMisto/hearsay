@@ -4,7 +4,7 @@ How the Hearsay web client was scaffolded and how to keep building its interface
 
 This is the guide from https://github.com/lmist/app-ui-guide, adapted to Hearsay on 2026-11-28. Where it differs from the original, the difference is a decision recorded in `web/AGENTS.md`. To compare against a newer upstream version, diff this folder with the upstream `ui-guide/` and keep the Hearsay sections.
 
-Read the guide for the task in front of you; you do not need all six at once. Guides 01 to 03 have been worked through once (see "What was checked"). Use whichever matches the work.
+Read the guide for the task in front of you; you do not need all six at once. Guides 01 to 04 have been worked through once (see "What was checked"). Use whichever matches the work.
 
 | Guide | Read it when |
 | --- | --- |
@@ -33,9 +33,9 @@ The client never calls a model and never touches the database. It talks to the F
 | Screen | Opens with | Data from |
 | --- | --- | --- |
 | Dialogue | E near a witness | `POST /npcs/{id}/talk` (SSE) |
-| Notebook | N | Cards earned through citations; `GET /cards/{id}` |
-| Inspector | Tab | The `meta` event of the last turn |
-| Accuse | At the precinct | `POST /accuse` |
+| Notebook | N | Cards earned through citations, which arrive in the `citations` event; `GET /notebook` after a reload |
+| Inspector | Tab | The `meta` and `done` events of the last turn. Not built yet |
+| Accuse | E at the precinct desk | `POST /accuse` |
 
 ## The stack in one paragraph
 
@@ -43,13 +43,14 @@ TanStack Start on React 19, built with Vite, with Biome for linting and formatti
 
 ## What was checked, and when
 
-Guides 01 to 03 were run in this repository on 2026-11-28 on Windows, with TanStack CLI 0.72.16, shadcn 4.23.1, UI SDK 0.1.0-beta.17, Tailwind CSS 4, Biome 2.4.5 and pnpm 11.25. The result builds and passes `pnpm check`.
+Guides 01 to 04 were run in this repository on 2026-11-28 on Windows, with TanStack CLI 0.72.16, shadcn 4.23.1, UI SDK 0.1.0-beta.17, Tailwind CSS 4, Biome 2.4.5, pnpm 11.25, Storybook 10.6.9 and Phaser 3.90.0. The result builds, passes `pnpm check`, and was played in a headless browser against the real service: walking, a cited answer, a deflection, the notebook, the accuse form.
 
 Not done or not run here:
 
-- Storybook (see guide 03). It must be installed before the first component.
-- Phaser. It is not installed, and nothing in these guides about it has been run.
-- Any dialogue component from guide 04, and the FastAPI service it talks to.
-- A deploy.
+- Guide 05 (measuring text). Nothing needed it.
+- Most of guide 06: the screens were looked at, but not put through `break-ui`, `review-animations` or `mobile-native`.
+- Stories as tests (the Vitest addon).
+- The inspector.
+- A deploy of the client.
 
 These libraries move quickly, and UI SDK is in beta. When a command here disagrees with what a tool prints today, trust the tool, fix the guide in the same change, and say so in your summary.

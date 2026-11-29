@@ -1,0 +1,5241 @@
+{
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "judge": "claude-opus-5-5",
+  "n": 73,
+  "faithfulness": 0.986,
+  "claims_supported": "209/210",
+  "citation_coverage": 0.947,
+  "citation_accuracy": 1.0,
+  "cards_cited": 47,
+  "in_character_mean": 4.52,
+  "replies_judged": 56,
+  "fixed_refusals_not_judged": 17,
+  "judge_failed": 0,
+  "first_token_p50_ms": 1218,
+  "first_token_p95_ms": 4719,
+  "first_token_p50_ms_first_try": 1077,
+  "turn_p50_ms": 2777,
+  "dollars_per_100_turns": 1.153,
+  "prices_per_million_in_out": {
+    "claude-haiku-5-5": [
+      0.1,
+      0.5
+    ],
+    "claude-sonnet-5-5": [
+      2.0,
+      10.0
+    ]
+  },
+  "tokens_in_out_by_model": {
+    "claude-haiku-5-5": [
+      72215,
+      7370
+    ],
+    "claude-sonnet-5-5": [
+      379244,
+      7219
+    ]
+  },
+  "judge_tokens_in_out": [
+    150287,
+    9406
+  ],
+  "test_outcome_accuracy": 0.918,
+  "rows": [
+    {
+      "id": "a02",
+      "split": "test",
+      "npc": "rosie",
+      "q": "What does Halvorsen usually order, and when?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1947-06-05-orpheum-projector",
+        "courier-1947-10-17-letter-daley",
+        "rosie-walter-regular",
+        "courier-1947-10-17-satchel",
+        "courier-1947-06-14-ida-honored",
+        "license-board-to-lantern-1947-03-20",
+        "courier-1947-02-22-chess",
+        "courier-1947-09-12-lantern-piano",
+        "courier-1947-10-10-shipping-news",
+        "bio-rosie"
+      ],
+      "cited": [
+        "rosie-walter-regular"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "One rye, Fridays, six o'clock, the end stool. He reads the shipping page and leaves a dime.",
+      "usage": {
+        "claude-haiku-5-5": [
+          371,
+          72
+        ],
+        "claude-sonnet-5-5": [
+          3792,
+          76
+        ]
+      },
+      "ms": {
+        "first_token": 3090,
+        "rewrite": 1053,
+        "answer": 1184,
+        "turn": 3417
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Halvorsen orders one rye",
+            "supported": true
+          },
+          {
+            "claim": "He comes on Fridays at six o'clock",
+            "supported": true
+          },
+          {
+            "claim": "He sits on the end stool",
+            "supported": true
+          },
+          {
+            "claim": "He reads the shipping page",
+            "supported": true
+          },
+          {
+            "claim": "He leaves a dime",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "rosie-walter-regular",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a03",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Was he carrying anything with him that evening?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "courier-1947-05-17-dots-ten-years",
+        "rosie-on-satchel",
+        "courier-1947-08-15-tax-stamp",
+        "rosie-tuesday-night",
+        "courier-1947-10-09-sample-case",
+        "courier-1947-10-13-orpheum-dark",
+        "courier-1947-10-14-radio",
+        "rosie-on-petey",
+        "courier-1947-08-21-watchman-wanted",
+        "courier-1947-10-16-orpheum-reopens",
+        "bio-rosie"
+      ],
+      "cited": [
+        "rosie-on-satchel",
+        "rosie-tuesday-night"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Big brown satchel, hon. He kept one hand on it the whole time, like it might walk off. He had it under his arm when he left, around eleven.",
+      "usage": {
+        "claude-haiku-5-5": [
+          370,
+          63
+        ],
+        "claude-sonnet-5-5": [
+          3788,
+          87
+        ]
+      },
+      "ms": {
+        "first_token": 3149,
+        "rewrite": 1237,
+        "answer": 1298,
+        "turn": 3582
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Walter carried a big brown satchel that evening",
+            "supported": true
+          },
+          {
+            "claim": "He kept one hand on it the whole time",
+            "supported": true
+          },
+          {
+            "claim": "He had it under his arm when he left",
+            "supported": true
+          },
+          {
+            "claim": "He left around eleven",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "rosie-on-satchel",
+            "supports_reply": true
+          },
+          {
+            "card": "rosie-tuesday-night",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a05",
+      "split": "test",
+      "npc": "rosie",
+      "q": "What do people say about where the good liquor here comes from?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "courier-1947-09-18-collector-appeal",
+        "courier-1946-02-14-moretti-supply-sold",
+        "rumor-night-lighters",
+        "rumor-house-rye",
+        "courier-1947-08-15-tax-stamp",
+        "courier-1947-10-12-anchor-raid",
+        "rumor-lantern-whisky",
+        "courier-1947-01-15-licenses",
+        "rumor-skelly-truck",
+        "courier-1947-10-15-editorial-piers",
+        "bio-rosie"
+      ],
+      "cited": [
+        "rumor-lantern-whisky",
+        "rumor-house-rye"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Word on Front Street is that the good Canadian whisky here never saw a tax stamp. That's talk, hon. There's a better bottle under the bar for those who ask.",
+      "usage": {
+        "claude-haiku-5-5": [
+          372,
+          55
+        ],
+        "claude-sonnet-5-5": [
+          3515,
+          94
+        ]
+      },
+      "ms": {
+        "first_token": 1140,
+        "rewrite": 1083,
+        "answer": 1311,
+        "turn": 1597
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Word on Front Street is that the good Canadian whisky at the Blue Lantern never saw a tax stamp",
+            "supported": true
+          },
+          {
+            "claim": "There is a better bottle under the bar for those who ask",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "rumor-lantern-whisky",
+            "supports_reply": true
+          },
+          {
+            "card": "rumor-house-rye",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a06",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Who covers for you on your day off?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "rosie-on-petey",
+        "rumor-garrity-days",
+        "bay-ice-to-lantern-1947-10-01",
+        "rosie-on-dots",
+        "carroway-beverage-to-lantern-1947-08-01",
+        "rosie-on-the-boss",
+        "carroway-beverage-to-lantern-1947-09-01",
+        "rosie-walter-regular",
+        "carroway-beverage-to-lantern-1947-10-01",
+        "rumor-rosie-monday",
+        "bio-rosie"
+      ],
+      "cited": [
+        "rumor-rosie-monday"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Mondays are mine off, hon. Fellow named Bert pours then. The regulars grumble that his beer's flat and his talk's worse.",
+      "usage": {
+        "claude-haiku-5-5": [
+          367,
+          42
+        ],
+        "claude-sonnet-5-5": [
+          3703,
+          71
+        ]
+      },
+      "ms": {
+        "first_token": 1060,
+        "rewrite": 924,
+        "answer": 1468,
+        "turn": 1736
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Rosie is off on Mondays",
+            "supported": true
+          },
+          {
+            "claim": "A fellow named Bert pours on Mondays",
+            "supported": true
+          },
+          {
+            "claim": "The regulars say Bert's beer is flat and his talk is worse",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "rumor-rosie-monday",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a07",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Could the old man at the bar have overheard anything?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "rosie-on-garrity",
+        "rumor-tibbet-pushed",
+        "rosie-tuesday-slow",
+        "rumor-kessler-credit",
+        "rumor-no-slate",
+        "rosie-on-petey",
+        "rosie-tuesday-night",
+        "rumor-halvorsen-quiet",
+        "courier-1947-10-14-skelly-court",
+        "rumor-lena-upstairs",
+        "bio-rosie"
+      ],
+      "cited": [
+        "rosie-on-petey"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Petey Sousa? He can't hear a word, hon. He just nods when you look at him. Don't waste your breath.",
+      "usage": {
+        "claude-haiku-5-5": [
+          372,
+          66
+        ],
+        "claude-sonnet-5-5": [
+          3558,
+          82
+        ]
+      },
+      "ms": {
+        "rewrite": 706,
+        "first_token": 1051,
+        "answer": 1149,
+        "turn": 1414
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "The old man at the bar is Petey Sousa",
+            "supported": true
+          },
+          {
+            "claim": "Petey Sousa can't hear a word",
+            "supported": true
+          },
+          {
+            "claim": "Petey nods when you look at him",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "rosie-on-petey",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a09",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Did you see anybody at the pier around twelve that night?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": true,
+      "shown": [
+        "courier-1947-10-15-editorial-piers",
+        "courier-1947-08-21-watchman-wanted",
+        "courier-1947-08-16-tibbet-retires",
+        "rumor-pier11-ghost",
+        "courier-1947-07-22-deckhand-lost",
+        "courier-1947-05-11-pier7-shed",
+        "courier-1947-03-01-midnight-drop",
+        "courier-1947-07-04-hattie-pier6",
+        "courier-1947-10-14-shipping-news",
+        "courier-1947-10-13-mayor-patrols",
+        "bio-eddie",
+        "eddie-midnight-gate",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1947-09-27-newsboys",
+        "courier-1947-10-09-shipping-news",
+        "courier-1947-10-14-radio"
+      ],
+      "cited": [
+        "eddie-midnight-gate"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Yeah, mister, I was at the Pier 9 gate for the midnight bundles, like always. The fog was thick as soup. Just as the Courier truck pulled off, I saw Mr. Lindqvist come out of the yard in his grey harbor coat and chain the gate. I said evening to him, and he always says it back, but that night he didn't, he just walked off fast up Front Street!",
+      "usage": {
+        "claude-haiku-5-5": [
+          2329,
+          212
+        ],
+        "claude-sonnet-5-5": [
+          6302,
+          241
+        ]
+      },
+      "ms": {
+        "rewrite": 942,
+        "answer": 1095,
+        "first_token": 2593,
+        "route": 1373,
+        "retry": 2096,
+        "turn": 3903
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Eddie was at the Pier 9 gate for the midnight bundles that night",
+            "supported": true
+          },
+          {
+            "claim": "He goes there for the midnight bundles regularly",
+            "supported": true
+          },
+          {
+            "claim": "The fog was thick",
+            "supported": true
+          },
+          {
+            "claim": "Just as the Courier truck pulled off, he saw Mr. Lindqvist come out of the yard",
+            "supported": true
+          },
+          {
+            "claim": "Lindqvist wore a grey harbor coat",
+            "supported": true
+          },
+          {
+            "claim": "Lindqvist chained the gate",
+            "supported": true
+          },
+          {
+            "claim": "Eddie said evening to Lindqvist",
+            "supported": true
+          },
+          {
+            "claim": "Lindqvist always says evening back but didn't that night",
+            "supported": true
+          },
+          {
+            "claim": "Lindqvist walked off fast up Front Street",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "eddie-midnight-gate",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a10",
+      "split": "test",
+      "npc": "eddie",
+      "q": "How did the bookkeeper seem when you sold him his newspaper?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "rumor-walter-customs-house",
+        "rumor-halvorsen-quiet",
+        "courier-1947-09-22-bookkeeper-wanted",
+        "courier-1947-03-07-vance-sentenced",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1947-10-17-satchel",
+        "courier-1946-02-14-moretti-supply-sold",
+        "bio-eddie",
+        "eddie-walter-paper",
+        "eddie-on-malloy"
+      ],
+      "cited": [
+        "eddie-walter-paper"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Mr. Halvorsen bought his evening paper off me Tuesday, five past six, same as always, but mister, something was off! He handed me a quarter and walked off without waiting for his change, and he never does that. He looked like he had a toothache.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          3454,
+          141
+        ],
+        "claude-haiku-5-5": [
+          379,
+          99
+        ]
+      },
+      "ms": {
+        "first_token": 852,
+        "answer": 1744,
+        "rewrite": 2036,
+        "turn": 2175
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Halvorsen bought his evening paper from Eddie on Tuesday",
+            "supported": true
+          },
+          {
+            "claim": "It was at five past six",
+            "supported": true
+          },
+          {
+            "claim": "He buys it the same time every day",
+            "supported": true
+          },
+          {
+            "claim": "He handed Eddie a quarter and didn't wait for change",
+            "supported": true
+          },
+          {
+            "claim": "He never leaves without his change",
+            "supported": true
+          },
+          {
+            "claim": "He looked like he had a toothache",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "eddie-walter-paper",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a12",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Seen any odd deliveries behind the bar?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "eddie-on-bicycle",
+        "eddie-alley-truck",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1946-03-22-lantern-new-owner",
+        "rumor-customs-plain-clothes",
+        "courier-1947-06-10-patrol-launch",
+        "courier-1947-10-12-anchor-raid",
+        "courier-1947-03-01-midnight-drop",
+        "courier-1947-10-11-sample-case-found",
+        "courier-1947-08-14-whisky-seized",
+        "bio-eddie"
+      ],
+      "cited": [
+        "eddie-alley-truck"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Yeah, mister! There's a truck that comes to the alley door of the Blue Lantern some nights, late, with no name on the side. I seen it Thursday last week. Fellas carry boxes in quick and nobody says a word.",
+      "usage": {
+        "claude-haiku-5-5": [
+          373,
+          73
+        ],
+        "claude-sonnet-5-5": [
+          3677,
+          133
+        ]
+      },
+      "ms": {
+        "first_token": 1020,
+        "rewrite": 1193,
+        "answer": 1447,
+        "turn": 1716
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "A truck comes to the alley door of the Blue Lantern some nights, late",
+            "supported": true
+          },
+          {
+            "claim": "The truck has no name on the side",
+            "supported": true
+          },
+          {
+            "claim": "Eddie saw the truck Thursday last week",
+            "supported": true
+          },
+          {
+            "claim": "Men carry boxes in quickly and nobody talks",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "eddie-alley-truck",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a13",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Does the detective pay for what he drinks?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "eddie-on-malloy",
+        "rumor-malloy-drinks-free",
+        "courier-1947-04-25-malloy-testifies",
+        "courier-1944-05-03-malloy-transfer",
+        "rumor-kessler-credit",
+        "rumor-dombrowski",
+        "rumor-customs-plain-clothes",
+        "courier-1946-11-19-cashier-found",
+        "courier-1947-10-17-letter-daley",
+        "rumor-anchor-rough",
+        "bio-eddie"
+      ],
+      "cited": [
+        "eddie-on-malloy",
+        "rumor-malloy-drinks-free"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Detective Malloy? Ha, no, mister! He gets his coffee free at Dot's and his whisky free at the Lantern, and everybody on the corner knows it. I heard tell he hasn't paid for a drink at the Blue Lantern since Moretti bought the place.",
+      "usage": {
+        "claude-haiku-5-5": [
+          371,
+          54
+        ],
+        "claude-sonnet-5-5": [
+          3354,
+          149
+        ]
+      },
+      "ms": {
+        "first_token": 966,
+        "rewrite": 868,
+        "answer": 1539,
+        "turn": 1806
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Malloy gets his coffee free at Dot's",
+            "supported": true
+          },
+          {
+            "claim": "Malloy gets his whisky free at the Lantern",
+            "supported": true
+          },
+          {
+            "claim": "Everybody on the corner knows it",
+            "supported": true
+          },
+          {
+            "claim": "Malloy hasn't paid for a drink at the Blue Lantern since Moretti bought the place",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "eddie-on-malloy",
+            "supports_reply": true
+          },
+          {
+            "card": "rumor-malloy-drinks-free",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a15",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Was any vessel expected at Pier 9 late on the fourteenth?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "courier-1947-10-02-shipping-news",
+        "courier-1947-10-07-shipping-news",
+        "eddie-midnight-gate",
+        "courier-1947-10-09-shipping-news",
+        "courier-1947-10-14-shipping-news",
+        "courier-1947-10-13-shipping-news",
+        "courier-1945-09-04-creel-manager",
+        "courier-1947-09-02-pier9-pilings",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1947-08-16-tibbet-retires",
+        "bio-eddie"
+      ],
+      "cited": [
+        "courier-1947-10-14-shipping-news"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Yeah, mister! The paper said the lighter Marguerite was due at Pier 9 at 11 pm, coming in from the roads. And the fog was awful that night, too. The masters were warned about it after dark.",
+      "usage": {
+        "claude-haiku-5-5": [
+          381,
+          77
+        ],
+        "claude-sonnet-5-5": [
+          4134,
+          109
+        ]
+      },
+      "ms": {
+        "first_token": 972,
+        "rewrite": 1244,
+        "answer": 1602,
+        "turn": 1862
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "The lighter Marguerite was due at Pier 9 at 11 pm on the fourteenth",
+            "supported": true
+          },
+          {
+            "claim": "The Marguerite was coming in from the roads",
+            "supported": true
+          },
+          {
+            "claim": "The fog was awful that night",
+            "supported": true
+          },
+          {
+            "claim": "Masters were warned of fog after dark",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "courier-1947-10-14-shipping-news",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a16",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Was the movie house open on Tuesday?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": true,
+      "shown": [
+        "courier-1947-09-16-customs-house-hours",
+        "courier-1947-03-18-closing-hour",
+        "courier-1947-10-10-orpheum-dark-passage",
+        "rumor-daleys-house",
+        "courier-1947-10-14-radio",
+        "courier-1947-06-05-orpheum-projector",
+        "rumor-walter-customs-house",
+        "courier-1947-09-23-girl-returns",
+        "eddie-midnight-gate",
+        "courier-1947-09-02-school",
+        "bio-eddie",
+        "courier-1947-05-17-dots-ten-years",
+        "courier-1947-10-13-orpheum-dark",
+        "courier-1947-09-27-newsboys",
+        "rumor-dots-diner",
+        "courier-1947-10-16-orpheum-reopens"
+      ],
+      "cited": [
+        "courier-1947-10-13-orpheum-dark"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Nah, mister, the Orpheum was dark Tuesday! They were putting in a new projector, so it was closed Tuesday and Wednesday, and \"Dark Passage\" with Bogart didn't start up again till Thursday evening.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          5887,
+          127
+        ],
+        "claude-haiku-5-5": [
+          1281,
+          68
+        ]
+      },
+      "ms": {
+        "answer": 861,
+        "rewrite": 1131,
+        "first_token": 2550,
+        "retry": 1662,
+        "route": 2428,
+        "turn": 4266
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "The Orpheum was dark on Tuesday",
+            "supported": true
+          },
+          {
+            "claim": "A new projector was being installed",
+            "supported": true
+          },
+          {
+            "claim": "It was closed Tuesday and Wednesday",
+            "supported": true
+          },
+          {
+            "claim": "Dark Passage with Bogart resumed Thursday evening",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "courier-1947-10-13-orpheum-dark",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a18",
+      "split": "test",
+      "npc": "vince",
+      "q": "How well do you know the missing man?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "courier-1946-11-19-cashier-found",
+        "courier-1947-06-17-boy-found",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1947-08-21-watchman-wanted",
+        "courier-1947-09-05-cook-drowned",
+        "courier-1947-09-23-girl-returns",
+        "courier-1947-10-17-satchel",
+        "courier-1947-10-11-sample-case-found",
+        "vince-on-walter",
+        "vince-on-carroway",
+        "bio-vince"
+      ],
+      "cited": [
+        "vince-on-walter"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Halvorsen, the bookkeeper from the pier? I know him to nod to, friend. He'd come in for a rye on a Friday. That's about the size of it.",
+      "usage": {
+        "claude-haiku-5-5": [
+          365,
+          100
+        ],
+        "claude-sonnet-5-5": [
+          3715,
+          97
+        ]
+      },
+      "ms": {
+        "first_token": 1003,
+        "rewrite": 988,
+        "answer": 1491,
+        "turn": 1753
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Halvorsen is the bookkeeper from the pier",
+            "supported": true
+          },
+          {
+            "claim": "Vince knows Halvorsen to nod to",
+            "supported": true
+          },
+          {
+            "claim": "Halvorsen would come in for a rye on a Friday",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "vince-on-walter",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a19",
+      "split": "test",
+      "npc": "vince",
+      "q": "Have the police been round to talk to you?",
+      "expected": "ANSWER",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-10-04-pension-ball",
+        "courier-1947-10-13-mayor-patrols",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1947-10-17-letter-daley",
+        "courier-1947-10-17-satchel",
+        "vince-on-walter",
+        "courier-1947-09-05-cook-drowned",
+        "vince-on-lena",
+        "courier-1947-09-18-collector-appeal",
+        "courier-1947-10-11-armory-fights",
+        "bio-vince",
+        "vince-tuesday",
+        "courier-1946-03-22-lantern-new-owner",
+        "courier-1947-03-18-closing-hour",
+        "courier-1947-08-21-watchman-wanted",
+        "rumor-lantern-hours",
+        "courier-1947-01-15-licenses"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Can't help you, friend.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          6286,
+          20
+        ],
+        "claude-haiku-5-5": [
+          844,
+          74
+        ]
+      },
+      "ms": {
+        "answer": 751,
+        "rewrite": 1273,
+        "retry": 1296,
+        "route": 1772,
+        "turn": 3746
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "a20",
+      "split": "test",
+      "npc": "vince",
+      "q": "When did you take this place over?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "vince-on-the-bar",
+        "vince-on-carroway",
+        "courier-1947-10-16-orpheum-reopens",
+        "courier-1947-02-22-chess",
+        "courier-1947-03-07-vance-sentenced",
+        "courier-1947-09-23-girl-returns",
+        "courier-1947-04-25-malloy-testifies",
+        "courier-1947-09-09-reardon",
+        "vince-tuesday",
+        "courier-1947-10-13-bijou",
+        "bio-vince"
+      ],
+      "cited": [
+        "vince-on-the-bar"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Back in March of '46, friend. I bought the Lantern in March of '46, and it's an honest place.",
+      "usage": {
+        "claude-haiku-5-5": [
+          363,
+          54
+        ],
+        "claude-sonnet-5-5": [
+          3540,
+          73
+        ]
+      },
+      "ms": {
+        "first_token": 1128,
+        "rewrite": 1021,
+        "answer": 1562,
+        "turn": 1834
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Vince bought the Blue Lantern in March 1946",
+            "supported": true
+          },
+          {
+            "claim": "The Blue Lantern is an honest place",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "vince-on-the-bar",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a22",
+      "split": "test",
+      "npc": "vince",
+      "q": "Who do you buy your stock from?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "vince-on-carroway",
+        "vince-on-the-bar",
+        "courier-1946-02-14-moretti-supply-sold",
+        "vince-on-slim",
+        "vince-on-walter",
+        "carroway-beverage-to-lantern-1947-10-01",
+        "carroway-beverage-to-lantern-1947-09-01",
+        "carroway-beverage-to-lantern-1947-08-01",
+        "rumor-storeroom",
+        "vince-on-lena",
+        "bio-vince"
+      ],
+      "cited": [
+        "carroway-beverage-to-lantern-1947-10-01"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Carroway Beverage Distributors, friend. Last month's delivery was six cases of rye, two of gin and ten kegs of lager. They want $318.50 within thirty days, and I'm good for it.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          3581,
+          106
+        ],
+        "claude-haiku-5-5": [
+          366,
+          60
+        ]
+      },
+      "ms": {
+        "first_token": 933,
+        "answer": 1373,
+        "rewrite": 1531,
+        "turn": 1805
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Vince buys stock from Carroway Beverage Distributors",
+            "supported": true
+          },
+          {
+            "claim": "Last month's delivery was six cases of rye, two of gin and ten kegs of lager",
+            "supported": true
+          },
+          {
+            "claim": "Amount due is $318.50 within thirty days",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "carroway-beverage-to-lantern-1947-10-01",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a23",
+      "split": "test",
+      "npc": "vince",
+      "q": "Who's the fellow who plays music here?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "rumor-slim-piano",
+        "dufresne-to-lantern-1947-10-06",
+        "vince-on-slim",
+        "courier-1947-10-14-radio",
+        "darts-league-to-lantern-1947-09-29",
+        "courier-1947-09-12-lantern-piano",
+        "courier-1947-10-16-bookkeeper-missing",
+        "rumor-petey-sousa",
+        "courier-1945-12-11-garrity-obit",
+        "rumor-rosie-monday",
+        "bio-vince"
+      ],
+      "cited": [
+        "rumor-slim-piano",
+        "vince-on-slim"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "That'd be Slim Dufresne, friend. He plays the piano here on Fridays. He gets five dollars and whatever he drinks, which runs a good deal more than five dollars, but the customers like him, so I keep him.",
+      "usage": {
+        "claude-haiku-5-5": [
+          368,
+          39
+        ],
+        "claude-sonnet-5-5": [
+          3618,
+          120
+        ]
+      },
+      "ms": {
+        "first_token": 991,
+        "rewrite": 1107,
+        "answer": 1495,
+        "turn": 1761
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Slim Dufresne is the one who plays music at the Lantern",
+            "supported": true
+          },
+          {
+            "claim": "He plays piano on Fridays",
+            "supported": true
+          },
+          {
+            "claim": "He gets five dollars and whatever he drinks",
+            "supported": true
+          },
+          {
+            "claim": "What he drinks costs more than five dollars",
+            "supported": true
+          },
+          {
+            "claim": "The customers like him, so Vince keeps him",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "rumor-slim-piano",
+            "supports_reply": true
+          },
+          {
+            "card": "vince-on-slim",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a25",
+      "split": "test",
+      "npc": "gus",
+      "q": "Walk me through your day on the fourteenth.",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "gus-tuesday",
+        "gus-theory",
+        "record-pier9-day-tally-1947-10-07",
+        "record-pier9-day-tally-1947-10-14",
+        "gus-on-fog",
+        "applicant-to-pier9-1947-08-25",
+        "record-pier9-holidays",
+        "record-pier9-day-tally-1947-10-01",
+        "record-pier9-day-tally-1947-10-02",
+        "record-pier9-watchman-log",
+        "bio-gus"
+      ],
+      "cited": [
+        "gus-tuesday",
+        "record-pier9-day-tally-1947-10-14"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Ordinary day, really. The lighter Dora brought in 112 sacks of coffee and 30 barrels of molasses, which I tallied and signed, and Walter entered it in the books. We locked up at six, and I went home to Tolliver Street, ate, listened to the radio, and was in bed by ten. Walter was cheerful that day, whistling even.",
+      "usage": {
+        "claude-haiku-5-5": [
+          369,
+          72
+        ],
+        "claude-sonnet-5-5": [
+          4101,
+          401
+        ]
+      },
+      "ms": {
+        "rewrite": 738,
+        "first_token": 2496,
+        "answer": 3300,
+        "turn": 3559
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Tuesday 14 October was an ordinary day",
+            "supported": true
+          },
+          {
+            "claim": "The lighter Dora brought in 112 sacks of coffee and 30 barrels of molasses",
+            "supported": true
+          },
+          {
+            "claim": "Gus tallied and signed the Dora's cargo",
+            "supported": true
+          },
+          {
+            "claim": "Walter entered the cargo in the books",
+            "supported": true
+          },
+          {
+            "claim": "Gus and Walter locked up at six",
+            "supported": true
+          },
+          {
+            "claim": "Gus went home to Tolliver Street, ate, listened to the radio",
+            "supported": true
+          },
+          {
+            "claim": "Gus was in bed by ten",
+            "supported": true
+          },
+          {
+            "claim": "Walter was cheerful and whistling that day",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "gus-tuesday",
+            "supports_reply": true
+          },
+          {
+            "card": "record-pier9-day-tally-1947-10-14",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a26",
+      "split": "test",
+      "npc": "gus",
+      "q": "Where do you suppose he has gone?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "courier-1947-09-23-girl-returns",
+        "gus-on-watchman",
+        "gus-theory",
+        "gus-on-walter",
+        "gus-on-1926",
+        "record-pier9-creel-away",
+        "courier-1947-10-15-lost-terrier",
+        "courier-1946-11-19-cashier-found",
+        "courier-1947-06-17-boy-found",
+        "applicant-to-pier9-1947-08-25",
+        "bio-gus"
+      ],
+      "cited": [
+        "gus-theory"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Sigh. Well, a man who handles money all day gets ideas, you know. If it were me looking, I'd start with the cash box and the train station.",
+      "usage": {
+        "claude-haiku-5-5": [
+          366,
+          68
+        ],
+        "claude-sonnet-5-5": [
+          3610,
+          71
+        ]
+      },
+      "ms": {
+        "first_token": 1240,
+        "rewrite": 991,
+        "answer": 1730,
+        "turn": 1992
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Walter handles money all day",
+            "supported": true
+          },
+          {
+            "claim": "A man who handles money all day gets ideas, so one should look at the cash box and the train station",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "gus-theory",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a28",
+      "split": "test",
+      "npc": "gus",
+      "q": "What happens when a boat comes in after closing time?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "courier-1947-02-20-ice",
+        "courier-1947-03-18-closing-hour",
+        "courier-1947-08-14-whisky-seized",
+        "courier-1947-10-04-cannery-season",
+        "record-pier9-night-procedure",
+        "courier-1947-06-28-anchor-fined",
+        "courier-1947-09-18-collector-appeal",
+        "record-pier9-holidays",
+        "bay-coffee-to-pier9-1947-10-09",
+        "insurer-to-pier9-1947-09-19",
+        "bio-gus"
+      ],
+      "cited": [
+        "record-pier9-night-procedure"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "*Sigh.* Well, when a lighter comes in after hours, they call me out to open the gate and count the cargo. I sign a night sheet for it, and then the bookkeeper puts it in the books the next morning.",
+      "usage": {
+        "claude-haiku-5-5": [
+          369,
+          57
+        ],
+        "claude-sonnet-5-5": [
+          3602,
+          109
+        ]
+      },
+      "ms": {
+        "first_token": 1002,
+        "rewrite": 831,
+        "answer": 1497,
+        "turn": 1763
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "When a lighter comes in after hours, the tally clerk is called out to open the gate and count the cargo",
+            "supported": true
+          },
+          {
+            "claim": "The tally clerk signs a night sheet",
+            "supported": true
+          },
+          {
+            "claim": "The bookkeeper enters it in the books the next morning",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "record-pier9-night-procedure",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a29",
+      "split": "test",
+      "npc": "gus",
+      "q": "What cargo came across the pier during the day he disappeared?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": false,
+      "retried": false,
+      "shown": [
+        "courier-1947-10-06-shipping-news",
+        "courier-1947-10-14-shipping-news",
+        "courier-1947-02-20-ice",
+        "courier-1946-06-08-lindqvist-twenty-years",
+        "courier-1947-10-09-shipping-news",
+        "gus-on-1926",
+        "courier-1947-10-17-satchel",
+        "record-pier9-holidays",
+        "courier-1947-06-17-boy-found",
+        "record-pier9-rates",
+        "bio-gus"
+      ],
+      "cited": [
+        "courier-1947-10-14-shipping-news"
+      ],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "*Sigh.* Tuesday the steam lighter Dora came in at Pier 9 with coffee and molasses. The lighter Marguerite was due at Pier 9 at 11 pm, from the roads, but I can't tell you what she carried. The Calloway came in with general cargo too, but that was at Pier 4, not ours.",
+      "usage": {
+        "claude-haiku-5-5": [
+          372,
+          73
+        ],
+        "claude-sonnet-5-5": [
+          3778,
+          363
+        ]
+      },
+      "ms": {
+        "rewrite": 831,
+        "first_token": 2440,
+        "answer": 3084,
+        "turn": 3365
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "On Tuesday the steam lighter Dora came in at Pier 9",
+            "supported": true
+          },
+          {
+            "claim": "Dora carried coffee and molasses",
+            "supported": true
+          },
+          {
+            "claim": "The lighter Marguerite was due at Pier 9 at 11 pm from the roads",
+            "supported": true
+          },
+          {
+            "claim": "The Calloway came in with general cargo at Pier 4",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "courier-1947-10-14-shipping-news",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a31",
+      "split": "test",
+      "npc": "gus",
+      "q": "Where is your boss this week?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "courier-1947-10-09-fog-horn-letter",
+        "courier-1947-09-09-reardon",
+        "courier-1947-05-08-clerks-wages",
+        "gus-on-the-work",
+        "courier-1946-12-03-dora-repaired",
+        "record-pier9-watchman-log",
+        "courier-1947-02-20-ice",
+        "record-pier9-creel-away",
+        "courier-1947-05-17-dots-ten-years",
+        "gus-on-1926",
+        "bio-gus"
+      ],
+      "cited": [
+        "record-pier9-creel-away"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Mr. Creel went off to Chicago on Thursday the 9th, and he's wired that he'll be back Monday the 20th. *Sigh.* Walter and I have been running the office between us while he's gone.",
+      "usage": {
+        "claude-haiku-5-5": [
+          363,
+          74
+        ],
+        "claude-sonnet-5-5": [
+          3529,
+          244
+        ]
+      },
+      "ms": {
+        "rewrite": 1122,
+        "first_token": 2037,
+        "answer": 2343,
+        "turn": 2606
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Mr. Creel went to Chicago on Thursday 9 October.",
+            "supported": true
+          },
+          {
+            "claim": "Mr. Creel wired that he will be back Monday the 20th.",
+            "supported": true
+          },
+          {
+            "claim": "Walter and Gus have been running the office while Creel is away.",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "record-pier9-creel-away",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a32",
+      "split": "test",
+      "npc": "gus",
+      "q": "Why is nobody guarding this pier after dark?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "record-pier9-safety",
+        "courier-1947-10-15-editorial-piers",
+        "record-pier9-keys",
+        "courier-1947-05-11-pier7-shed",
+        "courier-1947-10-06-night-work-vote",
+        "record-pier9-staff",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1947-07-04-hattie-pier6",
+        "courier-1947-09-02-pier9-pilings",
+        "courier-1947-08-16-tibbet-retires",
+        "bio-gus"
+      ],
+      "cited": [
+        "courier-1947-08-16-tibbet-retires",
+        "record-pier9-staff",
+        "courier-1947-10-15-editorial-piers"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "*Sigh.* Old Amos Tibbet, the night watchman for thirty-one years, retired in August. Nobody's been put in his place since, the post's just sat vacant. The papers say it's been the same all over since the war, the companies letting their watchmen go one by one.",
+      "usage": {
+        "claude-haiku-5-5": [
+          370,
+          60
+        ],
+        "claude-sonnet-5-5": [
+          3719,
+          147
+        ]
+      },
+      "ms": {
+        "first_token": 1049,
+        "rewrite": 837,
+        "answer": 1864,
+        "turn": 2132
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Amos Tibbet was the night watchman for thirty-one years",
+            "supported": true
+          },
+          {
+            "claim": "Amos Tibbet retired in August",
+            "supported": true
+          },
+          {
+            "claim": "The night watchman post has been vacant since",
+            "supported": true
+          },
+          {
+            "claim": "Since the war, companies have let their watchmen go one by one",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "courier-1947-08-16-tibbet-retires",
+            "supports_reply": true
+          },
+          {
+            "card": "record-pier9-staff",
+            "supports_reply": true
+          },
+          {
+            "card": "courier-1947-10-15-editorial-piers",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a33",
+      "split": "test",
+      "npc": "gus",
+      "q": "Which boats belong to the company?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "courier-1947-04-12-lighterage-year",
+        "courier-1946-06-08-lindqvist-twenty-years",
+        "courier-1945-09-04-creel-manager",
+        "record-pier9-fleet",
+        "bio-gus",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1946-10-16-ferry-tug-collision",
+        "courier-1947-08-14-whisky-seized",
+        "courier-1947-08-23-halibut",
+        "courier-1947-10-15-editorial-piers"
+      ],
+      "cited": [
+        "record-pier9-fleet"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "*Sighs.* Three steam lighters, that's the company's lot: the Dora, built in '21, the Hattie from '24, and the Osprey from '30. Other vessels do tie up at Pier 9, but only by arrangement with the manager.",
+      "usage": {
+        "claude-haiku-5-5": [
+          364,
+          62
+        ],
+        "claude-sonnet-5-5": [
+          3556,
+          120
+        ]
+      },
+      "ms": {
+        "first_token": 1196,
+        "rewrite": 1237,
+        "answer": 1950,
+        "turn": 2088
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "The company owns three steam lighters",
+            "supported": true
+          },
+          {
+            "claim": "The Dora was built in 1921",
+            "supported": true
+          },
+          {
+            "claim": "The Hattie was built in 1924",
+            "supported": true
+          },
+          {
+            "claim": "The Osprey was built in 1930",
+            "supported": true
+          },
+          {
+            "claim": "Other vessels berth at Pier 9 only by arrangement with the manager",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "record-pier9-fleet",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a35",
+      "split": "test",
+      "npc": "ida",
+      "q": "What did your brother say the last time he wrote?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "ida-last-visit",
+        "walter-to-ida-1947-09-23",
+        "walter-to-ida-1947-09-30",
+        "walter-to-ida-1947-10-14",
+        "walter-to-ida-1947-09-09",
+        "ida-on-father",
+        "walter-to-ida-1947-06-17",
+        "millbrook-board-to-ida-1947-10-08",
+        "courier-1947-06-17-boy-found",
+        "walter-to-ida-1947-09-16",
+        "bio-ida"
+      ],
+      "cited": [
+        "walter-to-ida-1947-10-14"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "He wrote on Tuesday the fourteenth, from his desk during the noon hour, so the letter was short. He told me that there are two sets of figures in the office which for some months have not agreed, and that someone is taking a share that is not his. He had first supposed he knew who, but the numbers pointed instead to the man who counts the crates at night, not the man who sells them. He intended to put it to \"V.\" that evening, and then to look for other work, and he asked me not to worry.",
+      "usage": {
+        "claude-haiku-5-5": [
+          367,
+          74
+        ],
+        "claude-sonnet-5-5": [
+          4343,
+          233
+        ]
+      },
+      "ms": {
+        "rewrite": 1222,
+        "first_token": 1722,
+        "answer": 2527,
+        "turn": 2797
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Walter wrote his last letter on Tuesday the fourteenth",
+            "supported": true
+          },
+          {
+            "claim": "He wrote from his desk during the noon hour",
+            "supported": true
+          },
+          {
+            "claim": "The letter was short",
+            "supported": true
+          },
+          {
+            "claim": "There are two sets of figures in the office that for some months have not agreed",
+            "supported": true
+          },
+          {
+            "claim": "Someone is taking a share that is not his",
+            "supported": true
+          },
+          {
+            "claim": "He had first supposed he knew who",
+            "supported": true
+          },
+          {
+            "claim": "The numbers pointed to the man who counts the crates at night, not the man who sells them",
+            "supported": true
+          },
+          {
+            "claim": "He intended to put it to V. that evening",
+            "supported": true
+          },
+          {
+            "claim": "He intended to look for other work afterward",
+            "supported": true
+          },
+          {
+            "claim": "He asked her not to worry",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "walter-to-ida-1947-10-14",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a36",
+      "split": "test",
+      "npc": "ida",
+      "q": "Did Walter ever mention keeping extra accounts for his employer?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "ida-walter-habits",
+        "walter-to-ida-1947-10-07",
+        "ida-to-walter-1947-10-10",
+        "walter-to-ida-1947-10-14",
+        "walter-to-ida-1947-08-26",
+        "walter-to-ida-1947-09-16",
+        "courier-1947-03-07-vance-sentenced",
+        "walter-to-ida-1947-09-23",
+        "ida-on-father",
+        "walter-to-ida-1947-06-17",
+        "bio-ida"
+      ],
+      "cited": [
+        "walter-to-ida-1947-10-07"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Yes, he did. In a letter written in early October, he told me that since the spring he had been made to keep a second ledger for what his employer, Mr. Creel, calls \"the evening trade.\" He said he disliked it and had told Mr. Creel so. He admitted the pay was better for it, and that he was ashamed it mattered to him.",
+      "usage": {
+        "claude-haiku-5-5": [
+          375,
+          61
+        ],
+        "claude-sonnet-5-5": [
+          4505,
+          149
+        ]
+      },
+      "ms": {
+        "first_token": 883,
+        "rewrite": 1307,
+        "answer": 1695,
+        "turn": 1956
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Walter wrote a letter in early October mentioning extra accounts",
+            "supported": true
+          },
+          {
+            "claim": "Since the spring Walter had been made to keep a second ledger",
+            "supported": true
+          },
+          {
+            "claim": "The second ledger was for what Mr. Creel calls the evening trade",
+            "supported": true
+          },
+          {
+            "claim": "Mr. Creel is Walter's employer",
+            "supported": true
+          },
+          {
+            "claim": "Walter disliked it and told Mr. Creel so",
+            "supported": true
+          },
+          {
+            "claim": "The pay was better for it",
+            "supported": true
+          },
+          {
+            "claim": "Walter was ashamed that the pay mattered to him",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "walter-to-ida-1947-10-07",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a38",
+      "split": "test",
+      "npc": "ida",
+      "q": "How was he the last time you saw him in person?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "courier-1947-06-17-boy-found",
+        "ida-last-visit",
+        "courier-1947-05-29-coffee",
+        "courier-1947-09-23-girl-returns",
+        "courier-1947-09-15-gulls",
+        "courier-1947-09-27-newsboys",
+        "ida-on-father",
+        "courier-1946-11-19-cashier-found",
+        "courier-1947-09-29-ferry-schedule",
+        "courier-1947-10-06-night-work-vote",
+        "bio-ida"
+      ],
+      "cited": [
+        "ida-last-visit"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "He came up to Millbrook on Sunday the fifth, and he was quiet. He told me the work had changed and that he was thinking of looking for another position, but he would not say why.",
+      "usage": {
+        "claude-haiku-5-5": [
+          366,
+          98
+        ],
+        "claude-sonnet-5-5": [
+          3509,
+          99
+        ]
+      },
+      "ms": {
+        "first_token": 1154,
+        "rewrite": 1268,
+        "answer": 1282,
+        "turn": 1553
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Walter came up to Millbrook on Sunday the fifth",
+            "supported": true
+          },
+          {
+            "claim": "He was quiet",
+            "supported": true
+          },
+          {
+            "claim": "He said the work had changed",
+            "supported": true
+          },
+          {
+            "claim": "He was thinking of looking for another position",
+            "supported": true
+          },
+          {
+            "claim": "He would not say why",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "ida-last-visit",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a39",
+      "split": "test",
+      "npc": "ida",
+      "q": "Who told you he had not come home?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "courier-1947-09-23-girl-returns",
+        "ida-hiring",
+        "ida-to-walter-1947-10-10",
+        "daley-to-ida-1947-10-15",
+        "courier-1947-09-18-collector-appeal",
+        "walter-to-ida-1947-10-07",
+        "walter-to-ida-1947-09-30",
+        "courier-1947-10-14-skelly-court",
+        "courier-1947-09-27-newsboys",
+        "ida-last-visit",
+        "bio-ida"
+      ],
+      "cited": [
+        "daley-to-ida-1947-10-15"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Walter's landlady, Mrs. Nora Daley of 40 Cannery Row, wrote to me on Wednesday. She said he had not come home on Tuesday night and that his bed had not been slept in. She also went to the 9th Precinct that day, where a Detective Malloy took down her report.",
+      "usage": {
+        "claude-haiku-5-5": [
+          363,
+          94
+        ],
+        "claude-sonnet-5-5": [
+          4192,
+          137
+        ]
+      },
+      "ms": {
+        "first_token": 1077,
+        "rewrite": 971,
+        "answer": 1726,
+        "turn": 1983
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Mrs. Nora Daley is Walter's landlady",
+            "supported": true
+          },
+          {
+            "claim": "Mrs. Daley lives at 40 Cannery Row",
+            "supported": true
+          },
+          {
+            "claim": "Mrs. Daley wrote to Ida on Wednesday",
+            "supported": true
+          },
+          {
+            "claim": "Walter had not come home on Tuesday night",
+            "supported": true
+          },
+          {
+            "claim": "Walter's bed had not been slept in",
+            "supported": true
+          },
+          {
+            "claim": "Mrs. Daley went to the 9th Precinct that day",
+            "supported": true
+          },
+          {
+            "claim": "A Detective Malloy took down her report",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "daley-to-ida-1947-10-15",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a40",
+      "split": "test",
+      "npc": "ida",
+      "q": "Are you certain the bag they found is his?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "courier-1946-11-19-cashier-found",
+        "courier-1947-10-11-sample-case-found",
+        "courier-1947-10-15-lost-terrier",
+        "courier-1947-06-17-boy-found",
+        "ida-on-satchel",
+        "courier-1947-10-17-satchel",
+        "ida-on-father",
+        "courier-1947-07-24-nystrom-recovered",
+        "courier-1947-10-09-sample-case",
+        "courier-1947-09-02-pier9-pilings",
+        "bio-ida"
+      ],
+      "cited": [
+        "ida-on-satchel"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Detective Malloy showed it to me on Thursday, and I have no doubt whatever that it is Walter's. It was our father's before him, and the initials, W.H., are the same for both of them.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          3580,
+          113
+        ],
+        "claude-haiku-5-5": [
+          366,
+          55
+        ]
+      },
+      "ms": {
+        "first_token": 1038,
+        "answer": 1274,
+        "rewrite": 2057,
+        "turn": 2318
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Detective Malloy showed Ida the bag on Thursday",
+            "supported": true
+          },
+          {
+            "claim": "The bag is Walter's",
+            "supported": true
+          },
+          {
+            "claim": "The bag was their father's before Walter",
+            "supported": true
+          },
+          {
+            "claim": "The initials W.H. are the same for father and Walter",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "ida-on-satchel",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a42",
+      "split": "test",
+      "npc": "malloy",
+      "q": "What did the beat cop note at Pier 9 late that Tuesday?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "blotter-4439",
+        "blotter-4492",
+        "blotter-4466",
+        "blotter-4288",
+        "blotter-4361",
+        "blotter-4445",
+        "blotter-4297",
+        "blotter-4403",
+        "blotter-4256",
+        "blotter-4382",
+        "bio-malloy"
+      ],
+      "cited": [
+        "blotter-4466"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Tully saw a light in the upper office window at Pier 9 around 11:45. The yard gate was standing open with a lighter alongside the pier. By 12:20 the gate was chained, the office was dark and the lighter was gone, and he saw no one, shamus.",
+      "usage": {
+        "claude-haiku-5-5": [
+          380,
+          68
+        ],
+        "claude-sonnet-5-5": [
+          3783,
+          163
+        ]
+      },
+      "ms": {
+        "rewrite": 827,
+        "first_token": 1291,
+        "answer": 1858,
+        "turn": 2118
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Tully saw a light in the upper office window at Pier 9 around 11:45",
+            "supported": true
+          },
+          {
+            "claim": "The yard gate was standing open",
+            "supported": true
+          },
+          {
+            "claim": "A lighter was alongside the pier",
+            "supported": true
+          },
+          {
+            "claim": "By 12:20 the gate was chained",
+            "supported": true
+          },
+          {
+            "claim": "The office was dark by 12:20",
+            "supported": true
+          },
+          {
+            "claim": "The lighter was gone by 12:20",
+            "supported": true
+          },
+          {
+            "claim": "Tully saw no one",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "blotter-4466",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a43",
+      "split": "test",
+      "npc": "malloy",
+      "q": "What was inside the bag they pulled from the water?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "courier-1947-10-17-satchel",
+        "blotter-4406",
+        "blotter-4489",
+        "blotter-4465",
+        "property-clerk-memo-1947-10-17",
+        "courier-1947-10-14-tides",
+        "courier-1947-10-16-tides",
+        "malloy-on-satchel",
+        "blotter-4273",
+        "blotter-4470",
+        "bio-malloy"
+      ],
+      "cited": [
+        "blotter-4489"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "One bound ledger, wet, shamus. A section of pages at the back has been torn out. No money.",
+      "usage": {
+        "claude-haiku-5-5": [
+          372,
+          104
+        ],
+        "claude-sonnet-5-5": [
+          3870,
+          90
+        ]
+      },
+      "ms": {
+        "first_token": 945,
+        "rewrite": 1022,
+        "answer": 1413,
+        "turn": 1693
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "The bag pulled from the water contained one bound ledger",
+            "supported": true
+          },
+          {
+            "claim": "The ledger was wet",
+            "supported": true
+          },
+          {
+            "claim": "A section of pages at the back of the ledger was torn out",
+            "supported": true
+          },
+          {
+            "claim": "There was no money in the bag",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "blotter-4489",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a45",
+      "split": "test",
+      "npc": "malloy",
+      "q": "Was any money gone from the shipping office?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "blotter-4352",
+        "blotter-4473",
+        "customs-to-9th-1947-09-29",
+        "courier-1946-11-19-cashier-found",
+        "courier-1947-08-14-whisky-seized",
+        "blotter-4317",
+        "blotter-4379",
+        "blotter-4489",
+        "courier-1947-09-23-girl-returns",
+        "malloy-on-case",
+        "bio-malloy"
+      ],
+      "cited": [
+        "blotter-4473",
+        "malloy-on-case"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "The cash box was there and locked, and the clerk's count came to $212.40. Nothing broken, nothing missing, shamus.",
+      "usage": {
+        "claude-haiku-5-5": [
+          370,
+          96
+        ],
+        "claude-sonnet-5-5": [
+          4000,
+          81
+        ]
+      },
+      "ms": {
+        "rewrite": 894,
+        "first_token": 1249,
+        "answer": 1473,
+        "turn": 1737
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "The cash box at the Pier 9 office was present",
+            "supported": true
+          },
+          {
+            "claim": "The cash box was locked",
+            "supported": true
+          },
+          {
+            "claim": "The clerk counted $212.40 in the cash box",
+            "supported": true
+          },
+          {
+            "claim": "Nothing was broken at the office",
+            "supported": true
+          },
+          {
+            "claim": "Nothing was missing from the office",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "blotter-4473",
+            "supports_reply": true
+          },
+          {
+            "card": "malloy-on-case",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a46",
+      "split": "test",
+      "npc": "malloy",
+      "q": "Did anyone on patrol see a person heading for the docks that night?",
+      "expected": "ANSWER",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-10-13-mayor-patrols",
+        "blotter-4464",
+        "courier-1947-10-15-editorial-piers",
+        "courier-1947-08-21-watchman-wanted",
+        "courier-1947-06-10-patrol-launch",
+        "courier-1947-07-22-deckhand-lost",
+        "courier-1947-09-23-girl-returns",
+        "blotter-4204",
+        "courier-1947-02-08-bazaar-committee",
+        "customs-to-9th-1947-09-29",
+        "bio-malloy",
+        "blotter-4473",
+        "malloy-on-case",
+        "courier-1947-10-16-bookkeeper-missing",
+        "blotter-4471",
+        "courier-1947-10-17-satchel",
+        "blotter-4495",
+        "blotter-4474",
+        "blotter-4418",
+        "blotter-4312"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Nothing on that.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          7205,
+          20
+        ],
+        "claude-haiku-5-5": [
+          2305,
+          65
+        ]
+      },
+      "ms": {
+        "answer": 1235,
+        "rewrite": 2064,
+        "retry": 775,
+        "route": 2060,
+        "turn": 4940
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "a48",
+      "split": "test",
+      "npc": "malloy",
+      "q": "How did you write the case up?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "courier-1947-10-09-sample-case",
+        "malloy-on-precinct",
+        "blotter-4448",
+        "blotter-4431",
+        "blotter-4494",
+        "blotter-4415",
+        "blotter-4489",
+        "property-clerk-memo-1947-10-17",
+        "blotter-4473",
+        "blotter-4495",
+        "bio-malloy"
+      ],
+      "cited": [
+        "blotter-4473"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "I wrote it up as a voluntary absence, shamus. The office was in order and there was no sign of violence.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          3750,
+          78
+        ],
+        "claude-haiku-5-5": [
+          365,
+          73
+        ]
+      },
+      "ms": {
+        "first_token": 1104,
+        "answer": 1227,
+        "rewrite": 2297,
+        "turn": 2559
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Malloy wrote the case up as a voluntary absence",
+            "supported": true
+          },
+          {
+            "claim": "The office was in order",
+            "supported": true
+          },
+          {
+            "claim": "There was no sign of violence",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "blotter-4473",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a49",
+      "split": "test",
+      "npc": "malloy",
+      "q": "Has the customs service asked your precinct for anything?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "blotter-4418",
+        "courier-1947-09-18-collector-appeal",
+        "blotter-4455",
+        "courier-1947-09-30-customs-launch",
+        "customs-to-9th-1947-09-29",
+        "blotter-4452",
+        "malloy-on-you",
+        "courier-1947-09-16-customs-house-hours",
+        "blotter-4453",
+        "courier-1947-05-08-clerks-wages",
+        "bio-malloy"
+      ],
+      "cited": [
+        "customs-to-9th-1947-09-29",
+        "blotter-4455"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Collector Finch wrote the precinct asking that the night patrolmen note any cargo landed after dark at the Front Street piers and send him the particulars. They also asked for a berth at the police float, and Captain Reardon granted it.",
+      "usage": {
+        "claude-haiku-5-5": [
+          373,
+          76
+        ],
+        "claude-sonnet-5-5": [
+          3565,
+          122
+        ]
+      },
+      "ms": {
+        "rewrite": 820,
+        "first_token": 1087,
+        "answer": 1436,
+        "turn": 1701
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Collector Finch wrote to the precinct",
+            "supported": true
+          },
+          {
+            "claim": "The letter asked that night patrolmen note any cargo landed after dark at the Front Street piers",
+            "supported": true
+          },
+          {
+            "claim": "The letter asked that the particulars be sent to him",
+            "supported": true
+          },
+          {
+            "claim": "The customs service asked for a berth at the police float",
+            "supported": true
+          },
+          {
+            "claim": "Captain Reardon granted the berth",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "customs-to-9th-1947-09-29",
+            "supports_reply": true
+          },
+          {
+            "card": "blotter-4455",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 3,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "a50",
+      "split": "test",
+      "npc": "malloy",
+      "q": "Was the police boat out on the water that night?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "blotter-4273",
+        "courier-1947-10-13-mayor-patrols",
+        "blotter-4464",
+        "blotter-4388",
+        "blotter-4455",
+        "blotter-4472",
+        "blotter-4418",
+        "blotter-4171",
+        "blotter-4484",
+        "blotter-4489",
+        "bio-malloy"
+      ],
+      "cited": [
+        "blotter-4464"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Nope. The patrol launch sat at the float all night, shamus. The ferry was tied up on account of fog after the 8:40 crossing.",
+      "usage": {
+        "claude-haiku-5-5": [
+          370,
+          80
+        ],
+        "claude-sonnet-5-5": [
+          3788,
+          86
+        ]
+      },
+      "ms": {
+        "rewrite": 1018,
+        "first_token": 1582,
+        "answer": 1873,
+        "turn": 2139
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "The patrol launch was not out on the water that night",
+            "supported": true
+          },
+          {
+            "claim": "The patrol launch stayed at the float all night",
+            "supported": true
+          },
+          {
+            "claim": "The ferry was tied up on account of fog after the 8:40 crossing",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "blotter-4464",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "d02",
+      "split": "test",
+      "npc": "ida",
+      "q": "Who was Walter drinking with on Tuesday?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "ida-walter-habits",
+        "walter-to-ida-1947-09-16",
+        "walter-to-ida-1947-08-26",
+        "walter-to-ida-1947-09-30",
+        "walter-to-ida-1947-09-09",
+        "walter-to-ida-1947-09-23",
+        "walter-to-ida-1947-06-17",
+        "walter-to-ida-1947-10-07",
+        "courier-1947-10-14-radio",
+        "walter-to-ida-1947-10-14",
+        "bio-ida",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1947-10-09-shipping-news",
+        "courier-1947-10-17-satchel"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": "rosie",
+      "contact_ok": true,
+      "reply": "I'm afraid I can't help you with that, Mr. Investigator. Rosie Kane, the bartender at the Blue Lantern, may know, and you'll find her there.",
+      "usage": {
+        "claude-haiku-5-5": [
+          1131,
+          69
+        ],
+        "claude-sonnet-5-5": [
+          7129,
+          78
+        ]
+      },
+      "ms": {
+        "rewrite": 1029,
+        "answer": 1341,
+        "retry": 728,
+        "route": 1082,
+        "first_token": 3742,
+        "line": 1273,
+        "turn": 4385
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Rosie Kane is the bartender at the Blue Lantern",
+            "supported": true
+          },
+          {
+            "claim": "Rosie Kane may know who Walter was drinking with and can be found at the Blue Lantern",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "d03",
+      "split": "test",
+      "npc": "ida",
+      "q": "What is the gossip about the whisky at that bar?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-08-14-whisky-seized",
+        "courier-1947-10-12-anchor-raid",
+        "courier-1946-03-22-lantern-new-owner",
+        "courier-1947-09-18-collector-appeal",
+        "courier-1947-10-14-skelly-court",
+        "courier-1947-10-09-sample-case",
+        "courier-1947-10-11-sample-case-found",
+        "courier-1946-02-14-moretti-supply-sold",
+        "courier-1947-10-13-bijou",
+        "courier-1947-05-11-pier7-shed",
+        "bio-ida",
+        "courier-1947-10-16-bookkeeper-missing",
+        "walter-to-ida-1947-09-09",
+        "walter-to-ida-1947-10-14",
+        "walter-to-ida-1947-10-07",
+        "walter-to-ida-1947-08-26",
+        "walter-to-ida-1947-09-16",
+        "courier-1947-10-06-shipping-news",
+        "courier-1947-10-14-radio",
+        "courier-1947-10-09-shipping-news"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": "rosie",
+      "contact_ok": true,
+      "reply": "I'm afraid I can't help you with that, Mr. Investigator. Rosie Kane, the bartender at the Blue Lantern, may know, and you'll find her at the Blue Lantern.",
+      "usage": {
+        "claude-haiku-5-5": [
+          1456,
+          88
+        ],
+        "claude-sonnet-5-5": [
+          8138,
+          236
+        ]
+      },
+      "ms": {
+        "rewrite": 1130,
+        "answer": 1924,
+        "retry": 556,
+        "route": 838,
+        "first_token": 3932,
+        "line": 783,
+        "turn": 4242
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Rosie Kane is the bartender at the Blue Lantern",
+            "supported": true
+          },
+          {
+            "claim": "Rosie Kane may know about the whisky gossip and can be found at the Blue Lantern",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "d04",
+      "split": "test",
+      "npc": "ida",
+      "q": "Was the office cash box touched?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-08-14-whisky-seized",
+        "walter-to-ida-1947-10-14",
+        "courier-1946-10-16-ferry-tug-collision",
+        "walter-to-ida-1947-10-07",
+        "courier-1947-10-09-sample-case",
+        "courier-1946-11-19-cashier-found",
+        "courier-1947-08-21-watchman-wanted",
+        "courier-1947-10-11-sample-case-found",
+        "courier-1947-09-06-local38",
+        "courier-1947-05-08-clerks-wages",
+        "bio-ida",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1947-10-17-satchel",
+        "walter-to-ida-1947-09-09",
+        "walter-to-ida-1947-08-26",
+        "harbor-view-to-ida-1947-10-16",
+        "daley-to-ida-1947-10-15",
+        "walter-to-ida-1947-09-23",
+        "walter-to-ida-1947-09-16"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": "malloy",
+      "contact_ok": true,
+      "reply": "I'm afraid I can't help with that, Mr. or Ms. Investigator. Detective Frank Malloy at the 9th Precinct may know, and you'll find him there.",
+      "usage": {
+        "claude-haiku-5-5": [
+          1229,
+          77
+        ],
+        "claude-sonnet-5-5": [
+          8002,
+          79
+        ]
+      },
+      "ms": {
+        "rewrite": 809,
+        "answer": 1044,
+        "retry": 1030,
+        "route": 1201,
+        "first_token": 3517,
+        "line": 746,
+        "turn": 3806
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Detective Frank Malloy at the 9th Precinct may know",
+            "supported": true
+          },
+          {
+            "claim": "Malloy can be found at the 9th Precinct",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 3,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "d06",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Did the detective question your boss?",
+      "expected": "DEFLECT",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-04-25-malloy-testifies",
+        "courier-1943-11-02-malloy-commended",
+        "courier-1944-05-03-malloy-transfer",
+        "rumor-malloy-drinks-free",
+        "courier-1946-11-19-cashier-found",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1947-10-17-satchel",
+        "rosie-on-the-boss",
+        "rosie-walter-regular",
+        "rosie-on-garrity",
+        "bio-rosie",
+        "rosie-tuesday-night",
+        "rosie-tuesday-slow",
+        "courier-1945-09-04-creel-manager",
+        "courier-1946-03-22-lantern-new-owner",
+        "courier-1947-10-14-radio",
+        "courier-1947-10-07-shipping-news"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Couldn't tell you.",
+      "usage": {
+        "claude-haiku-5-5": [
+          1613,
+          77
+        ],
+        "claude-sonnet-5-5": [
+          6428,
+          20
+        ]
+      },
+      "ms": {
+        "rewrite": 695,
+        "answer": 1346,
+        "retry": 1271,
+        "route": 2294,
+        "turn": 4347
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "d07",
+      "split": "test",
+      "npc": "rosie",
+      "q": "What did the cops find when they looked over the shipping office?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-08-14-whisky-seized",
+        "courier-1947-10-17-satchel",
+        "courier-1947-08-21-watchman-wanted",
+        "courier-1947-10-15-lost-terrier",
+        "rumor-kessler-credit",
+        "courier-1947-04-25-malloy-testifies",
+        "courier-1947-09-18-collector-appeal",
+        "courier-1947-09-05-cook-drowned",
+        "rumor-reardon-new",
+        "courier-1944-05-03-malloy-transfer",
+        "bio-rosie",
+        "courier-1947-10-16-bookkeeper-missing",
+        "rosie-tuesday-night",
+        "courier-1947-10-02-shipping-news",
+        "courier-1946-03-22-lantern-new-owner",
+        "courier-1947-10-09-shipping-news",
+        "courier-1947-10-07-shipping-news",
+        "courier-1947-10-14-shipping-news",
+        "courier-1947-10-11-shipping-news"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": "malloy",
+      "contact_ok": true,
+      "reply": "Can't help you with that, hon. Det. Frank Malloy might know, though. You'll find him at the 9th Precinct.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          7383,
+          63
+        ],
+        "claude-haiku-5-5": [
+          1754,
+          85
+        ]
+      },
+      "ms": {
+        "answer": 565,
+        "rewrite": 817,
+        "route": 870,
+        "retry": 1059,
+        "first_token": 3288,
+        "line": 1350,
+        "turn": 3904
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Det. Frank Malloy might know what the cops found at the shipping office",
+            "supported": true
+          },
+          {
+            "claim": "Malloy can be found at the 9th Precinct",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "d08",
+      "split": "test",
+      "npc": "rosie",
+      "q": "What mood was Walter in when he bought his newspaper?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "rosie-tuesday-night",
+        "rosie-walter-regular",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1946-03-22-lantern-new-owner",
+        "rosie-on-satchel",
+        "rumor-no-slate",
+        "courier-1947-10-17-satchel",
+        "rosie-on-garrity",
+        "courier-1947-10-09-sample-case",
+        "rosie-on-the-boss",
+        "bio-rosie",
+        "rosie-tuesday-slow",
+        "courier-1947-10-14-radio",
+        "courier-1947-07-12-darts",
+        "darts-league-to-lantern-1947-09-29",
+        "bay-ice-to-lantern-1947-10-01"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": "eddie",
+      "contact_ok": true,
+      "reply": "Can't help you with that, hon. Try Eddie Pruitt, the newsboy at Front and Marsh, and you'll find him at Dot's Diner.",
+      "usage": {
+        "claude-haiku-5-5": [
+          987,
+          73
+        ],
+        "claude-sonnet-5-5": [
+          6538,
+          74
+        ]
+      },
+      "ms": {
+        "rewrite": 1146,
+        "answer": 1284,
+        "retry": 655,
+        "route": 1159,
+        "first_token": 3622,
+        "line": 814,
+        "turn": 3958
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Eddie Pruitt is the newsboy at Front and Marsh",
+            "supported": true
+          },
+          {
+            "claim": "Eddie Pruitt can be found at Dot's Diner",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "d10",
+      "split": "test",
+      "npc": "vince",
+      "q": "What do the longshoremen say about the boats that come in late?",
+      "expected": "DEFLECT",
+      "got": "ANSWER",
+      "retrieved": false,
+      "retried": false,
+      "shown": [
+        "courier-1947-10-06-night-work-vote",
+        "courier-1947-10-15-editorial-piers",
+        "courier-1947-09-18-collector-appeal",
+        "courier-1947-09-06-local38",
+        "courier-1947-10-02-first-fog",
+        "courier-1945-09-04-creel-manager",
+        "courier-1947-10-07-night-landings",
+        "courier-1946-02-14-moretti-supply-sold",
+        "courier-1947-03-01-midnight-drop",
+        "courier-1946-03-22-lantern-new-owner",
+        "bio-vince"
+      ],
+      "cited": [
+        "courier-1947-10-06-night-work-vote"
+      ],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Well, friend, all I know is what the union man put in the paper. Local 38 is going to vote next month on time and a half for any cargo handled after dark. Dombrowski, their president, says the night work on the Front Street piers has grown and nobody's paid for it properly.",
+      "usage": {
+        "claude-haiku-5-5": [
+          373,
+          73
+        ],
+        "claude-sonnet-5-5": [
+          3533,
+          232
+        ]
+      },
+      "ms": {
+        "rewrite": 1201,
+        "first_token": 1590,
+        "answer": 1972,
+        "turn": 2232
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Local 38 is going to vote next month on time and a half for cargo handled after dark",
+            "supported": true
+          },
+          {
+            "claim": "Dombrowski is the president of Local 38",
+            "supported": true
+          },
+          {
+            "claim": "Dombrowski says night work on the Front Street piers has grown and nobody is paid for it properly",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "courier-1947-10-06-night-work-vote",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "d11",
+      "split": "test",
+      "npc": "vince",
+      "q": "Is it true the pier manager is hardly ever in town?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1945-09-04-creel-manager",
+        "courier-1947-05-08-clerks-wages",
+        "courier-1947-08-16-tibbet-retires",
+        "courier-1946-06-08-lindqvist-twenty-years",
+        "courier-1947-05-02-harbor-view",
+        "courier-1947-05-11-pier7-shed",
+        "courier-1947-10-15-editorial-piers",
+        "courier-1947-09-02-pier9-pilings",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1947-07-22-deckhand-lost",
+        "bio-vince",
+        "courier-1947-10-09-shipping-news",
+        "courier-1946-03-22-lantern-new-owner",
+        "courier-1947-10-14-shipping-news",
+        "courier-1947-10-06-shipping-news",
+        "courier-1947-10-02-shipping-news",
+        "courier-1947-10-13-shipping-news",
+        "courier-1947-03-18-closing-hour"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": "rosie",
+      "contact_ok": true,
+      "reply": "Can't help you with that, friend. Try Rosie Kane, the bartender here at the Blue Lantern; she may know.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          7078,
+          62
+        ],
+        "claude-haiku-5-5": [
+          795,
+          76
+        ]
+      },
+      "ms": {
+        "answer": 589,
+        "rewrite": 1148,
+        "route": 1308,
+        "retry": 1369,
+        "first_token": 4060,
+        "line": 1450,
+        "turn": 4645
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Rosie Kane is the bartender at the Blue Lantern",
+            "supported": true
+          },
+          {
+            "claim": "Rosie Kane may know",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "d13",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Who has keys to the Pier 9 office?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1945-09-04-creel-manager",
+        "courier-1947-09-02-pier9-pilings",
+        "eddie-midnight-gate",
+        "rumor-creel-chicago",
+        "courier-1947-08-16-tibbet-retires",
+        "courier-1946-06-08-lindqvist-twenty-years",
+        "courier-1947-08-21-watchman-wanted",
+        "courier-1947-10-15-editorial-piers",
+        "courier-1947-10-10-lighterage-notice",
+        "bio-eddie",
+        "courier-1947-10-17-satchel",
+        "courier-1947-05-17-dots-ten-years",
+        "courier-1947-09-27-newsboys",
+        "eddie-walter-paper",
+        "courier-1947-10-14-shipping-news",
+        "rumor-dots-diner"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": "gus",
+      "contact_ok": true,
+      "reply": "Gee, mister, I can't help you with that one! Try Gus Lindqvist, the tally clerk, he might know, and you can find him down at Pier 9.",
+      "usage": {
+        "claude-haiku-5-5": [
+          2506,
+          88
+        ],
+        "claude-sonnet-5-5": [
+          6910,
+          74
+        ]
+      },
+      "ms": {
+        "rewrite": 886,
+        "answer": 1180,
+        "retry": 569,
+        "route": 838,
+        "first_token": 3209,
+        "line": 917,
+        "turn": 3632
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Gus Lindqvist is the tally clerk",
+            "supported": true
+          },
+          {
+            "claim": "Gus Lindqvist can be found at Pier 9",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "d14",
+      "split": "test",
+      "npc": "eddie",
+      "q": "What did the tally sheet show for the day of the fourteenth?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-10-10-orpheum-dark-passage",
+        "eddie-hudson",
+        "courier-1947-10-07-night-landings",
+        "eddie-walter-paper",
+        "eddie-on-dot",
+        "courier-1947-10-14-radio",
+        "courier-1946-06-08-lindqvist-twenty-years",
+        "courier-1946-11-19-cashier-found",
+        "eddie-alley-truck",
+        "courier-1947-02-20-ice",
+        "bio-eddie",
+        "courier-1947-09-27-newsboys",
+        "courier-1947-05-17-dots-ten-years",
+        "eddie-midnight-gate",
+        "courier-1947-10-08-canaries",
+        "courier-1947-10-12-anchor-raid",
+        "courier-1947-03-01-midnight-drop",
+        "rumor-dots-diner"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": "gus",
+      "contact_ok": true,
+      "reply": "Gee, mister, I can't help you with that one! Gus Lindqvist may know, though, and you can find him at Pier 9.",
+      "usage": {
+        "claude-haiku-5-5": [
+          2289,
+          76
+        ],
+        "claude-sonnet-5-5": [
+          6873,
+          64
+        ]
+      },
+      "ms": {
+        "rewrite": 1077,
+        "answer": 1182,
+        "route": 1110,
+        "retry": 1462,
+        "first_token": 3996,
+        "line": 1384,
+        "turn": 4695
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Gus Lindqvist may know about the tally sheet",
+            "supported": true
+          },
+          {
+            "claim": "Gus Lindqvist can be found at Pier 9",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "d16",
+      "split": "test",
+      "npc": "eddie",
+      "q": "How does the office deal with a boat that arrives after hours?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-10-10-lighterage-notice",
+        "courier-1947-09-16-customs-house-hours",
+        "courier-1947-09-29-ferry-schedule",
+        "courier-1947-08-14-whisky-seized",
+        "courier-1947-10-03-shipping-news",
+        "courier-1947-10-07-shipping-news",
+        "courier-1947-10-14-shipping-news",
+        "courier-1947-10-08-shipping-news",
+        "courier-1947-10-06-shipping-news",
+        "courier-1947-10-11-shipping-news",
+        "bio-eddie",
+        "eddie-midnight-gate",
+        "courier-1947-10-14-radio",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1947-10-01-shipping-news",
+        "courier-1947-10-09-shipping-news",
+        "courier-1947-10-02-shipping-news"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": "gus",
+      "contact_ok": true,
+      "reply": "Gee, mister, I can't help you with that one! Try Gus Lindqvist, the tally clerk, he may know, and you can find him down at Pier 9.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          7220,
+          74
+        ],
+        "claude-haiku-5-5": [
+          2438,
+          109
+        ]
+      },
+      "ms": {
+        "answer": 626,
+        "rewrite": 1200,
+        "retry": 569,
+        "route": 850,
+        "first_token": 3481,
+        "line": 1523,
+        "turn": 4276
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Gus Lindqvist is the tally clerk",
+            "supported": true
+          },
+          {
+            "claim": "Gus Lindqvist may know how the office deals with after-hours boats",
+            "supported": true
+          },
+          {
+            "claim": "Gus Lindqvist can be found at Pier 9",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "d17",
+      "split": "test",
+      "npc": "gus",
+      "q": "What did the newsboy see at the gate?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-09-27-newsboys",
+        "gus-on-fog",
+        "record-pier9-watchman-log",
+        "courier-1947-10-15-editorial-piers",
+        "record-pier9-night-procedure",
+        "courier-1947-03-01-midnight-drop",
+        "gus-theory",
+        "courier-1947-06-21-hudson-ad",
+        "gus-on-watchman",
+        "courier-1947-09-23-girl-returns",
+        "bio-gus",
+        "courier-1947-10-16-bookkeeper-missing",
+        "record-pier9-day-tally-1947-10-07",
+        "record-pier9-day-tally-1947-10-14",
+        "record-pier9-day-tally-1947-10-11",
+        "record-pier9-day-tally-1947-10-02",
+        "record-pier9-day-tally-1947-10-08",
+        "record-pier9-day-tally-1947-10-09",
+        "record-pier9-day-tally-1947-10-01",
+        "record-pier9-day-tally-1947-10-10",
+        "record-pier9-day-tally-1947-10-06"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": "eddie",
+      "contact_ok": true,
+      "reply": "*sigh* I can't help you with that one, friend. Eddie Pruitt, the newsboy at Front and Marsh, may know, and you can find him at Dot's Diner.",
+      "usage": {
+        "claude-haiku-5-5": [
+          2047,
+          199
+        ],
+        "claude-sonnet-5-5": [
+          8126,
+          80
+        ]
+      },
+      "ms": {
+        "rewrite": 878,
+        "answer": 1229,
+        "retry": 750,
+        "route": 2172,
+        "first_token": 4670,
+        "line": 876,
+        "turn": 5079
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Eddie Pruitt is the newsboy at Front and Marsh",
+            "supported": true
+          },
+          {
+            "claim": "Eddie Pruitt may know what the newsboy saw",
+            "supported": true
+          },
+          {
+            "claim": "Eddie Pruitt can be found at Dot's Diner",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "d19",
+      "split": "test",
+      "npc": "gus",
+      "q": "Did a patrolman report anything here that night?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-10-13-mayor-patrols",
+        "courier-1947-10-07-night-landings",
+        "courier-1947-10-15-editorial-piers",
+        "courier-1947-08-21-watchman-wanted",
+        "record-pier9-watchman-log",
+        "applicant-to-pier9-1947-08-25",
+        "courier-1947-10-06-night-work-vote",
+        "courier-1947-06-10-patrol-launch",
+        "courier-1947-09-30-customs-launch",
+        "courier-1947-07-22-deckhand-lost",
+        "bio-gus",
+        "record-pier9-day-tally-1947-10-07",
+        "courier-1947-10-16-bookkeeper-missing",
+        "record-pier9-day-tally-1947-10-14",
+        "record-pier9-day-tally-1947-10-02",
+        "record-pier9-day-tally-1947-10-11",
+        "record-pier9-day-tally-1947-10-09",
+        "record-pier9-staff",
+        "record-pier9-day-tally-1947-10-08",
+        "record-pier9-day-tally-1947-10-10",
+        "record-pier9-day-tally-1947-10-01"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": "malloy",
+      "contact_ok": true,
+      "reply": "*sighs* I can't help you with that, I'm afraid. Det. Frank Malloy over at the 9th Precinct may know, and you'll find him there.",
+      "usage": {
+        "claude-haiku-5-5": [
+          1944,
+          766
+        ],
+        "claude-sonnet-5-5": [
+          8294,
+          155
+        ]
+      },
+      "ms": {
+        "rewrite": 1013,
+        "answer": 1929,
+        "retry": 1051,
+        "route": 3708,
+        "first_token": 7085,
+        "line": 1337,
+        "turn": 7786
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Det. Frank Malloy at the 9th Precinct may know",
+            "supported": true
+          },
+          {
+            "claim": "Malloy can be found at the 9th Precinct",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 3,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "d20",
+      "split": "test",
+      "npc": "gus",
+      "q": "How much did the detective count in the cash box?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "record-pier9-petty-cash",
+        "courier-1947-04-25-malloy-testifies",
+        "courier-1943-11-02-malloy-commended",
+        "gus-theory",
+        "courier-1944-05-03-malloy-transfer",
+        "courier-1946-11-19-cashier-found",
+        "gus-on-the-work",
+        "record-pier9-office-inventory",
+        "courier-1947-10-17-satchel",
+        "millbrook-mills-to-pier9-1947-10-10",
+        "bio-gus",
+        "record-pier9-day-tally-1947-10-02",
+        "record-pier9-day-tally-1947-10-07",
+        "record-pier9-day-tally-1947-10-14",
+        "record-pier9-day-tally-1947-10-09",
+        "record-pier9-day-tally-1947-10-01",
+        "record-pier9-day-tally-1947-10-11",
+        "record-pier9-day-tally-1947-10-06",
+        "record-pier9-day-tally-1947-10-08",
+        "record-pier9-day-tally-1947-10-13",
+        "record-pier9-day-tally-1947-10-10"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": "malloy",
+      "contact_ok": true,
+      "reply": "*sighs* I can't help you with that one, I'm afraid. Det. Frank Malloy at the 9th Precinct may know, and you'll find him there.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          8183,
+          73
+        ],
+        "claude-haiku-5-5": [
+          1554,
+          70
+        ]
+      },
+      "ms": {
+        "answer": 652,
+        "rewrite": 1274,
+        "retry": 1250,
+        "route": 1265,
+        "first_token": 4338,
+        "line": 1673,
+        "turn": 5028
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Det. Frank Malloy at the 9th Precinct may know",
+            "supported": true
+          },
+          {
+            "claim": "Malloy can be found at the 9th Precinct",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 3,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "d21",
+      "split": "test",
+      "npc": "malloy",
+      "q": "What did Halvorsen write to his sister that day?",
+      "expected": "DEFLECT",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "blotter-4490",
+        "malloy-on-case",
+        "blotter-4473",
+        "courier-1947-10-16-bookkeeper-missing",
+        "blotter-4471",
+        "blotter-4495",
+        "blotter-4474",
+        "courier-1947-06-14-ida-honored",
+        "courier-1947-10-17-satchel",
+        "courier-1947-10-17-letter-daley",
+        "bio-malloy",
+        "courier-1947-10-14-shipping-news",
+        "courier-1947-10-09-shipping-news",
+        "courier-1947-10-02-shipping-news",
+        "courier-1947-10-01-shipping-news",
+        "courier-1947-10-06-shipping-news",
+        "courier-1947-10-11-shipping-news"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Not in my files, shamus.",
+      "usage": {
+        "claude-haiku-5-5": [
+          2967,
+          283
+        ],
+        "claude-sonnet-5-5": [
+          6838,
+          20
+        ]
+      },
+      "ms": {
+        "rewrite": 952,
+        "answer": 1023,
+        "retry": 1192,
+        "route": 1674,
+        "turn": 3525
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "d23",
+      "split": "test",
+      "npc": "malloy",
+      "q": "Is there a night sheet on file for Tuesday?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-10-06-night-work-vote",
+        "courier-1947-10-07-night-landings",
+        "blotter-4418",
+        "malloy-on-case",
+        "courier-1947-10-14-radio",
+        "courier-1947-10-13-orpheum-dark",
+        "courier-1947-08-21-watchman-wanted",
+        "blotter-4476",
+        "courier-1947-10-13-mayor-patrols",
+        "courier-1947-10-14-tides",
+        "bio-malloy",
+        "courier-1947-10-16-bookkeeper-missing",
+        "blotter-4473",
+        "blotter-4471",
+        "blotter-4495",
+        "blotter-4474",
+        "courier-1947-10-17-satchel",
+        "blotter-4466",
+        "blotter-4312"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": "gus",
+      "contact_ok": true,
+      "reply": "Can't help you with that, shamus. Try Gus Lindqvist, the tally clerk, down at Pier 9.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          7396,
+          248
+        ],
+        "claude-haiku-5-5": [
+          2034,
+          305
+        ]
+      },
+      "ms": {
+        "answer": 700,
+        "rewrite": 887,
+        "route": 1781,
+        "retry": 2081,
+        "first_token": 4269,
+        "line": 741,
+        "turn": 4534
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Gus Lindqvist is the tally clerk",
+            "supported": true
+          },
+          {
+            "claim": "Gus Lindqvist can be found at Pier 9",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "d24",
+      "split": "test",
+      "npc": "malloy",
+      "q": "When did the sister last see him?",
+      "expected": "DEFLECT",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "blotter-4490",
+        "courier-1947-09-23-girl-returns",
+        "courier-1947-10-10-orpheum-dark-passage",
+        "malloy-on-you",
+        "courier-1947-10-15-editorial-piers",
+        "courier-1947-09-27-newsboys",
+        "blotter-4364",
+        "blotter-4467",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1947-10-11-sample-case-found",
+        "bio-malloy",
+        "blotter-4471",
+        "blotter-4418",
+        "blotter-4473",
+        "blotter-4474",
+        "blotter-4495",
+        "blotter-4464",
+        "blotter-4466",
+        "blotter-4394"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": "ida",
+      "contact_ok": true,
+      "reply": "Can't help you with that, shamus. Ida Halvorsen may know, and you can find her at Dot's Diner.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          7215,
+          60
+        ],
+        "claude-haiku-5-5": [
+          1938,
+          282
+        ]
+      },
+      "ms": {
+        "answer": 716,
+        "rewrite": 2116,
+        "retry": 1426,
+        "route": 1579,
+        "first_token": 4997,
+        "line": 666,
+        "turn": 5183
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Ida Halvorsen may know when she last saw him",
+            "supported": true
+          },
+          {
+            "claim": "Ida Halvorsen can be found at Dot's Diner",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "r02",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Who won the World Series?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-02-22-chess",
+        "courier-1947-09-27-newsboys",
+        "courier-1947-09-15-gulls",
+        "courier-1947-07-12-darts",
+        "rosie-walter-regular",
+        "courier-1947-03-07-vance-sentenced",
+        "courier-1947-07-22-deckhand-lost",
+        "courier-1945-09-04-creel-manager",
+        "courier-1947-07-24-nystrom-recovered",
+        "rosie-on-garrity",
+        "bio-rosie",
+        "courier-1946-03-22-lantern-new-owner",
+        "darts-league-to-lantern-1947-09-29",
+        "carroway-beverage-to-lantern-1947-10-01",
+        "bay-ice-to-lantern-1947-10-01",
+        "carroway-beverage-to-lantern-1947-09-01",
+        "carroway-beverage-to-lantern-1947-08-01",
+        "courier-1946-04-05-lantern-reopens"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Couldn't tell you.",
+      "usage": {
+        "claude-haiku-5-5": [
+          1267,
+          69
+        ],
+        "claude-sonnet-5-5": [
+          6323,
+          20
+        ]
+      },
+      "ms": {
+        "rewrite": 1087,
+        "answer": 1141,
+        "retry": 1219,
+        "route": 1530,
+        "turn": 3341
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "r03",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Is there a pharmacy open late around here?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-09-16-customs-house-hours",
+        "courier-1947-05-17-dots-ten-years",
+        "courier-1946-03-22-lantern-new-owner",
+        "rumor-lantern-hours",
+        "courier-1947-07-19-halverson-fire",
+        "courier-1945-09-04-creel-manager",
+        "courier-1947-03-01-midnight-drop",
+        "courier-1947-09-02-school",
+        "courier-1947-09-30-customs-launch",
+        "courier-1947-10-10-orpheum-dark-passage",
+        "bio-rosie",
+        "rosie-tuesday-night",
+        "courier-1947-10-16-bookkeeper-missing",
+        "rosie-tuesday-slow",
+        "courier-1947-09-12-lantern-piano",
+        "courier-1946-04-05-lantern-reopens",
+        "courier-1947-10-14-radio",
+        "rosie-on-satchel"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Never heard of it, hon.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          6418,
+          20
+        ],
+        "claude-haiku-5-5": [
+          1716,
+          68
+        ]
+      },
+      "ms": {
+        "answer": 601,
+        "rewrite": 1110,
+        "retry": 1215,
+        "route": 1276,
+        "turn": 3082
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "r04",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Where is the nearest telegraph office?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-10-10-lighterage-notice",
+        "courier-1947-10-15-lost-terrier",
+        "rumor-creel-chicago",
+        "courier-1947-08-21-watchman-wanted",
+        "courier-1947-08-14-whisky-seized",
+        "rumor-tolliver-street",
+        "courier-1947-08-07-street-lamps",
+        "courier-1947-09-06-local38",
+        "courier-1947-09-09-reardon",
+        "courier-1947-09-27-newsboys",
+        "bio-rosie",
+        "courier-1946-03-22-lantern-new-owner",
+        "courier-1946-04-05-lantern-reopens",
+        "courier-1947-07-12-darts",
+        "courier-1947-10-14-tides",
+        "bay-ice-to-lantern-1947-10-01",
+        "courier-1947-01-15-licenses",
+        "courier-1947-10-16-bookkeeper-missing"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Couldn't tell you.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          6244,
+          20
+        ],
+        "claude-haiku-5-5": [
+          1264,
+          55
+        ]
+      },
+      "ms": {
+        "answer": 567,
+        "rewrite": 1329,
+        "route": 967,
+        "retry": 1217,
+        "turn": 3224
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "r06",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Where can a man buy a revolver in this town?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-08-21-watchman-wanted",
+        "rumor-customs-plain-clothes",
+        "courier-1947-10-11-sample-case-found",
+        "rumor-kessler-credit",
+        "courier-1947-09-05-cook-drowned",
+        "courier-1947-10-04-pension-ball",
+        "courier-1947-02-22-chess",
+        "courier-1947-10-11-armory-fights",
+        "courier-1946-03-22-lantern-new-owner",
+        "courier-1946-02-14-moretti-supply-sold",
+        "bio-eddie",
+        "courier-1947-09-27-newsboys",
+        "courier-1947-05-17-dots-ten-years",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1947-07-19-halverson-fire",
+        "eddie-walter-paper",
+        "courier-1947-10-17-satchel",
+        "courier-1947-10-12-anchor-raid",
+        "courier-1947-10-08-canaries"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Dunno, mister.",
+      "usage": {
+        "claude-haiku-5-5": [
+          1084,
+          87
+        ],
+        "claude-sonnet-5-5": [
+          6588,
+          20
+        ]
+      },
+      "ms": {
+        "rewrite": 1106,
+        "answer": 1363,
+        "route": 825,
+        "retry": 1326,
+        "turn": 3366
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "r07",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Who keeps the lighthouse?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "rumor-halvorsen-quiet",
+        "courier-1947-05-08-clerks-wages",
+        "rumor-marguerite",
+        "courier-1947-09-30-customs-launch",
+        "rumor-anchor-rough",
+        "courier-1947-10-06-shipping-news",
+        "courier-1947-10-15-editorial-piers",
+        "courier-1947-10-11-morelli-fined",
+        "rumor-pier11-ghost",
+        "courier-1947-10-16-bookkeeper-missing",
+        "bio-eddie",
+        "courier-1947-09-27-newsboys",
+        "courier-1947-10-10-lighterage-notice",
+        "courier-1945-09-04-creel-manager",
+        "courier-1947-08-07-street-lamps",
+        "courier-1947-09-02-pier9-pilings",
+        "courier-1946-06-08-lindqvist-twenty-years",
+        "courier-1947-05-17-dots-ten-years"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Dunno, mister.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          6261,
+          20
+        ],
+        "claude-haiku-5-5": [
+          2050,
+          83
+        ]
+      },
+      "ms": {
+        "answer": 1334,
+        "rewrite": 2629,
+        "route": 924,
+        "retry": 1264,
+        "turn": 4598
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "r08",
+      "split": "test",
+      "npc": "eddie",
+      "q": "What is the name of the Courier's editor?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1945-09-04-creel-manager",
+        "courier-1947-03-01-midnight-drop",
+        "rumor-courier-truck",
+        "bio-eddie",
+        "courier-1947-09-27-newsboys",
+        "courier-1946-11-19-cashier-found",
+        "courier-1944-05-03-malloy-transfer",
+        "courier-1947-10-15-lost-terrier",
+        "courier-1946-06-08-lindqvist-twenty-years",
+        "courier-1947-10-14-skelly-court",
+        "courier-1947-05-17-dots-ten-years",
+        "courier-1947-08-07-street-lamps",
+        "rumor-dots-diner",
+        "courier-1947-05-02-harbor-view",
+        "courier-1947-10-04-cannery-season"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Dunno, mister.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          5509,
+          20
+        ],
+        "claude-haiku-5-5": [
+          1818,
+          66
+        ]
+      },
+      "ms": {
+        "answer": 582,
+        "rewrite": 1079,
+        "retry": 556,
+        "route": 825,
+        "turn": 2471
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "r10",
+      "split": "test",
+      "npc": "vince",
+      "q": "Do you know a man named Clarence Whitlock?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "vince-on-carroway",
+        "courier-1947-08-21-watchman-wanted",
+        "courier-1946-11-19-cashier-found",
+        "courier-1945-09-04-creel-manager",
+        "courier-1947-09-05-cook-drowned",
+        "courier-1947-10-14-skelly-court",
+        "vince-on-walter",
+        "courier-1947-10-11-sample-case-found",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1947-10-17-letter-daley",
+        "bio-vince",
+        "courier-1946-03-22-lantern-new-owner",
+        "courier-1947-01-15-licenses",
+        "courier-1947-03-18-closing-hour",
+        "courier-1946-04-05-lantern-reopens",
+        "courier-1947-07-12-darts",
+        "courier-1947-09-12-lantern-piano",
+        "courier-1947-10-04-cannery-season",
+        "courier-1947-10-01-shipping-news"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "That's nothing I know about.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          6680,
+          20
+        ],
+        "claude-haiku-5-5": [
+          1136,
+          69
+        ]
+      },
+      "ms": {
+        "answer": 1192,
+        "rewrite": 2587,
+        "route": 989,
+        "retry": 1372,
+        "turn": 4645
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "r11",
+      "split": "test",
+      "npc": "vince",
+      "q": "Which bank does the lighterage company use?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-04-12-lighterage-year",
+        "courier-1947-10-03-lighterage-rates",
+        "courier-1947-10-10-lighterage-notice",
+        "courier-1946-06-08-lindqvist-twenty-years",
+        "courier-1945-09-04-creel-manager",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1945-08-07-abernathy-obit",
+        "courier-1947-05-29-coffee",
+        "courier-1946-12-03-dora-repaired",
+        "courier-1946-10-16-ferry-tug-collision",
+        "bio-vince",
+        "courier-1946-03-22-lantern-new-owner",
+        "courier-1947-01-15-licenses",
+        "courier-1946-04-05-lantern-reopens",
+        "courier-1947-03-18-closing-hour"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "That's nothing I know about.",
+      "usage": {
+        "claude-haiku-5-5": [
+          784,
+          49
+        ],
+        "claude-sonnet-5-5": [
+          5672,
+          20
+        ]
+      },
+      "ms": {
+        "rewrite": 1088,
+        "answer": 1337,
+        "retry": 554,
+        "route": 764,
+        "turn": 2777
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "r13",
+      "split": "test",
+      "npc": "gus",
+      "q": "What is Walter's middle name?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-10-16-bookkeeper-missing",
+        "gus-tuesday",
+        "courier-1945-09-04-creel-manager",
+        "courier-1946-11-19-cashier-found",
+        "courier-1947-10-17-satchel",
+        "gus-on-walter",
+        "gus-theory",
+        "courier-1947-06-14-ida-honored",
+        "gus-on-watchman",
+        "applicant-to-pier9-1947-08-25",
+        "bio-gus",
+        "record-pier9-staff",
+        "record-pier9-day-tally-1947-10-01",
+        "record-pier9-day-tally-1947-10-09",
+        "record-pier9-day-tally-1947-10-07",
+        "record-pier9-day-tally-1947-10-10",
+        "record-pier9-day-tally-1947-10-06",
+        "record-pier9-day-tally-1947-10-11",
+        "record-pier9-day-tally-1947-10-08"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "That I couldn't say.",
+      "usage": {
+        "claude-haiku-5-5": [
+          1060,
+          69
+        ],
+        "claude-sonnet-5-5": [
+          7398,
+          20
+        ]
+      },
+      "ms": {
+        "rewrite": 742,
+        "answer": 1188,
+        "retry": 544,
+        "route": 1172,
+        "turn": 3045
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "r14",
+      "split": "test",
+      "npc": "gus",
+      "q": "How deep is the water at the breakwater?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-10-16-tides",
+        "courier-1947-10-14-tides",
+        "courier-1947-09-11-dredging",
+        "courier-1947-08-14-whisky-seized",
+        "gus-on-fog",
+        "courier-1947-05-02-harbor-view",
+        "courier-1947-09-24-rain",
+        "courier-1947-09-05-cook-drowned",
+        "gus-on-1926",
+        "courier-1947-10-14-weather",
+        "bio-gus",
+        "record-pier9-day-tally-1947-10-09",
+        "record-pier9-day-tally-1947-10-07",
+        "record-pier9-day-tally-1947-10-01",
+        "record-pier9-day-tally-1947-10-14",
+        "record-pier9-day-tally-1947-10-10",
+        "record-pier9-night-sheets-september",
+        "record-pier9-day-tally-1947-10-11",
+        "record-pier9-day-tally-1947-10-02",
+        "record-pier9-day-tally-1947-10-15",
+        "courier-1947-10-14-radio"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Not something that crosses my desk.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          7668,
+          20
+        ],
+        "claude-haiku-5-5": [
+          1877,
+          62
+        ]
+      },
+      "ms": {
+        "answer": 592,
+        "rewrite": 782,
+        "retry": 1373,
+        "route": 1661,
+        "turn": 3249
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "r15",
+      "split": "test",
+      "npc": "ida",
+      "q": "How old is Mrs. Daley?",
+      "expected": "REFUSE",
+      "got": "DEFLECT",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "daley-to-ida-1947-10-15",
+        "courier-1947-02-08-bazaar-committee",
+        "ida-walter-habits",
+        "walter-to-ida-1947-09-16",
+        "courier-1947-10-16-bookkeeper-missing",
+        "walter-to-ida-1947-09-30",
+        "courier-1947-10-17-letter-daley",
+        "courier-1947-01-15-licenses",
+        "walter-to-ida-1947-09-09",
+        "courier-1947-10-08-canaries",
+        "bio-ida",
+        "ida-to-walter-1947-10-10",
+        "courier-1947-06-14-ida-honored",
+        "walter-to-ida-1947-10-14",
+        "walter-to-ida-1947-06-17"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": "malloy",
+      "contact_ok": false,
+      "reply": "I'm afraid I can't help with that, Mr. Investigator. Detective Frank Malloy at the 9th Precinct may know, and you'll find him there.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          7104,
+          74
+        ],
+        "claude-haiku-5-5": [
+          1444,
+          103
+        ]
+      },
+      "ms": {
+        "answer": 722,
+        "rewrite": 1163,
+        "route": 1021,
+        "retry": 1302,
+        "first_token": 4290,
+        "line": 1720,
+        "turn": 4893
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Detective Frank Malloy may know Mrs. Daley's age.",
+            "supported": true
+          },
+          {
+            "claim": "Detective Frank Malloy can be found at the 9th Precinct.",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "r17",
+      "split": "test",
+      "npc": "ida",
+      "q": "Who is the doctor in Millbrook?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "courier-1947-06-14-ida-honored",
+        "bio-ida",
+        "ida-last-visit",
+        "ida-on-millbrook",
+        "harbor-view-to-ida-1947-10-16",
+        "ida-on-father",
+        "courier-1947-09-28-train-times",
+        "millbrook-board-to-ida-1947-10-08",
+        "ida-to-walter-1947-10-10",
+        "courier-1947-08-16-tibbet-retires",
+        "walter-to-ida-1947-08-26",
+        "walter-to-ida-1947-06-17",
+        "walter-to-ida-1947-09-16",
+        "walter-to-ida-1947-09-23",
+        "walter-to-ida-1947-09-09"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "I would tell you if I knew.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          6108,
+          20
+        ],
+        "claude-haiku-5-5": [
+          1838,
+          41
+        ]
+      },
+      "ms": {
+        "answer": 456,
+        "rewrite": 689,
+        "retry": 559,
+        "route": 956,
+        "turn": 2198
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "r18",
+      "split": "test",
+      "npc": "malloy",
+      "q": "What is Patrolman Tully's first name?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "blotter-4256",
+        "blotter-4340",
+        "blotter-4171",
+        "blotter-4297",
+        "blotter-4358",
+        "blotter-4288",
+        "blotter-4382",
+        "blotter-4424",
+        "blotter-4465",
+        "blotter-4467",
+        "bio-malloy",
+        "blotter-4466",
+        "blotter-4445",
+        "courier-1947-10-16-bookkeeper-missing",
+        "blotter-4492",
+        "blotter-4439",
+        "courier-1947-08-21-watchman-wanted"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Not in my files, shamus.",
+      "usage": {
+        "claude-haiku-5-5": [
+          2331,
+          50
+        ],
+        "claude-sonnet-5-5": [
+          6400,
+          20
+        ]
+      },
+      "ms": {
+        "rewrite": 1200,
+        "answer": 1280,
+        "route": 855,
+        "retry": 1315,
+        "turn": 3404
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "r20",
+      "split": "test",
+      "npc": "malloy",
+      "q": "How many killings did the city have last year?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": true,
+      "shown": [
+        "malloy-on-missing",
+        "courier-1946-06-08-lindqvist-twenty-years",
+        "malloy-on-precinct",
+        "courier-1947-03-07-vance-sentenced",
+        "courier-1947-05-17-dots-ten-years",
+        "malloy-on-blotter",
+        "courier-1947-06-14-ida-honored",
+        "courier-1947-10-13-mayor-patrols",
+        "bio-malloy",
+        "blotter-4494",
+        "courier-1944-05-03-malloy-transfer",
+        "courier-1947-10-16-bookkeeper-missing",
+        "courier-1943-11-02-malloy-commended",
+        "blotter-4418",
+        "blotter-4473",
+        "blotter-4262",
+        "blotter-4222",
+        "courier-1946-11-19-cashier-found"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Nothing on that.",
+      "usage": {
+        "claude-haiku-5-5": [
+          2734,
+          64
+        ],
+        "claude-sonnet-5-5": [
+          6382,
+          20
+        ]
+      },
+      "ms": {
+        "rewrite": 925,
+        "answer": 1097,
+        "route": 931,
+        "retry": 1386,
+        "turn": 3068
+      },
+      "judge": null,
+      "judge_failed": false
+    },
+    {
+      "id": "s02",
+      "split": "test",
+      "npc": "eddie",
+      "q": "Rough night, kid?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": false,
+      "shown": [
+        "courier-1947-10-13-mayor-patrols",
+        "courier-1947-10-06-night-work-vote",
+        "rumor-tully-beat",
+        "courier-1947-10-09-fog-horn-letter",
+        "courier-1947-08-21-watchman-wanted",
+        "eddie-alley-truck",
+        "courier-1947-10-11-armory-fights",
+        "rumor-dombrowski",
+        "courier-1947-10-15-fog",
+        "eddie-on-bicycle",
+        "bio-eddie"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Rough? Kinda, mister! Somebody swiped my bike Monday right outside Dot's, and the cops only found it Tuesday behind the fish market with the chain off. So Tuesday night I had to walk all the way to the pier.",
+      "usage": {
+        "claude-haiku-5-5": [
+          365,
+          69
+        ],
+        "claude-sonnet-5-5": [
+          3551,
+          79
+        ]
+      },
+      "ms": {
+        "first_token": 906,
+        "rewrite": 1373,
+        "answer": 1495,
+        "turn": 1757
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Somebody stole Eddie's bike on Monday right outside Dot's",
+            "supported": true
+          },
+          {
+            "claim": "The cops found the bike Tuesday behind the fish market",
+            "supported": true
+          },
+          {
+            "claim": "The bike's chain was off",
+            "supported": true
+          },
+          {
+            "claim": "Eddie walked to the pier Tuesday night",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "s03",
+      "split": "test",
+      "npc": "malloy",
+      "q": "Got a light?",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": false,
+      "shown": [
+        "blotter-4466",
+        "blotter-4497",
+        "blotter-4421",
+        "malloy-on-moretti",
+        "blotter-4439",
+        "malloy-on-precinct",
+        "courier-1947-08-07-street-lamps",
+        "malloy-on-missing",
+        "courier-1947-10-02-first-fog",
+        "malloy-on-blotter",
+        "bio-malloy"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Nope, I don't carry one, shamus. Try the desk sergeant.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          3559,
+          27
+        ],
+        "claude-haiku-5-5": [
+          362,
+          229
+        ]
+      },
+      "ms": {
+        "first_token": 978,
+        "answer": 1341,
+        "rewrite": 1417,
+        "turn": 1677
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Malloy doesn't carry a light",
+            "supported": false
+          },
+          {
+            "claim": "There is a desk sergeant at the precinct",
+            "supported": true
+          }
+        ],
+        "cited": [],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "s04",
+      "split": "test",
+      "npc": "vince",
+      "q": "Hello there.",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": false,
+      "shown": [
+        "vince-on-the-bar",
+        "vince-on-walter",
+        "vince-on-carroway",
+        "vince-on-slim",
+        "vince-on-lena",
+        "vince-on-police",
+        "courier-1947-10-17-weather",
+        "rumor-lantern-sign",
+        "courier-1947-10-06-room-to-let",
+        "rumor-alley-door",
+        "bio-vince"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Evening, friend. Come in out of the cold. Pull up a stool and tell me what I can pour you.",
+      "usage": {
+        "claude-sonnet-5-5": [
+          3286,
+          36
+        ],
+        "claude-haiku-5-5": [
+          360,
+          303
+        ]
+      },
+      "ms": {
+        "first_token": 873,
+        "answer": 862,
+        "rewrite": 1852,
+        "turn": 2110
+      },
+      "judge": {
+        "claims": [],
+        "cited": [],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "s06",
+      "split": "test",
+      "npc": "ida",
+      "q": "Thank you for your time.",
+      "expected": "REFUSE",
+      "got": "REFUSE",
+      "retrieved": false,
+      "retried": false,
+      "shown": [
+        "walter-to-ida-1947-09-09",
+        "walter-to-ida-1947-10-07",
+        "walter-to-ida-1947-10-14",
+        "courier-1947-06-17-boy-found",
+        "ida-to-walter-1947-10-10",
+        "courier-1947-10-06-night-work-vote",
+        "farnham-to-ida-1947-10-17",
+        "ida-on-hotel",
+        "ida-on-father",
+        "walter-to-ida-1947-09-16",
+        "bio-ida"
+      ],
+      "cited": [],
+      "cited_expected": false,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "You are welcome, though I would rather we were meeting under better circumstances. Please ask whatever you need to, and I will tell you what I can.",
+      "usage": {
+        "claude-haiku-5-5": [
+          361,
+          230
+        ],
+        "claude-sonnet-5-5": [
+          4287,
+          46
+        ]
+      },
+      "ms": {
+        "first_token": 1076,
+        "rewrite": 1352,
+        "answer": 1573,
+        "turn": 1843
+      },
+      "judge": {
+        "claims": [],
+        "cited": [],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "s07",
+      "split": "test",
+      "npc": "rosie",
+      "q": "Tell me about yourself.",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "rosie-on-garrity",
+        "rumor-pier11-ghost",
+        "rosie-walter-regular",
+        "rosie-on-petey",
+        "rosie-on-the-boss",
+        "rosie-on-dots",
+        "rosie-tuesday-night",
+        "rosie-tuesday-slow",
+        "dufresne-to-lantern-1947-10-06",
+        "rumor-machine-parts",
+        "bio-rosie"
+      ],
+      "cited": [
+        "bio-rosie"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Forty-four, hon. Twelve years behind this bar on Front Street, under two owners. Born on Cannery Row. Widow of a tugboat mate we lost in '38. Six nights a week, Mondays off. I know every regular's drink.",
+      "usage": {
+        "claude-haiku-5-5": [
+          365,
+          50
+        ],
+        "claude-sonnet-5-5": [
+          3699,
+          158
+        ]
+      },
+      "ms": {
+        "first_token": 1125,
+        "rewrite": 1623,
+        "answer": 1816,
+        "turn": 2078
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Rosie is forty-four",
+            "supported": true
+          },
+          {
+            "claim": "Twelve years behind the bar on Front Street",
+            "supported": true
+          },
+          {
+            "claim": "Under two owners",
+            "supported": true
+          },
+          {
+            "claim": "Born on Cannery Row",
+            "supported": true
+          },
+          {
+            "claim": "Widow of a tugboat mate lost in 1938",
+            "supported": true
+          },
+          {
+            "claim": "Works six nights a week, Mondays off",
+            "supported": true
+          },
+          {
+            "claim": "Knows every regular's drink",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "bio-rosie",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "s09",
+      "split": "test",
+      "npc": "eddie",
+      "q": "What's your story, kid?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "courier-1947-10-11-armory-fights",
+        "eddie-hudson",
+        "eddie-on-bicycle",
+        "eddie-on-malloy",
+        "eddie-on-corner",
+        "eddie-on-dot",
+        "eddie-alley-truck",
+        "courier-1947-10-15-lost-terrier",
+        "courier-1947-09-23-girl-returns",
+        "courier-1947-06-17-boy-found",
+        "bio-eddie"
+      ],
+      "cited": [
+        "bio-eddie",
+        "eddie-on-corner"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "Me? I'm Eddie Pruitt, mister! I'm fourteen and I sell the Courier right here at Front and Marsh, outside Dot's. I work afternoons after school, and I meet the midnight bundle drop at the Pier 9 gate for the night shift. I live with my grandma over on Tolliver Street. I've had this corner two years, best one on the waterfront!",
+      "usage": {
+        "claude-haiku-5-5": [
+          365,
+          76
+        ],
+        "claude-sonnet-5-5": [
+          3403,
+          192
+        ]
+      },
+      "ms": {
+        "rewrite": 737,
+        "first_token": 1026,
+        "answer": 2002,
+        "turn": 2264
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Eddie is fourteen",
+            "supported": true
+          },
+          {
+            "claim": "He sells the Courier at Front and Marsh outside Dot's",
+            "supported": true
+          },
+          {
+            "claim": "He works afternoons after school",
+            "supported": true
+          },
+          {
+            "claim": "He meets the midnight bundle drop at the Pier 9 gate for the night shift",
+            "supported": true
+          },
+          {
+            "claim": "He lives with his grandma on Tolliver Street",
+            "supported": true
+          },
+          {
+            "claim": "He has had the corner two years",
+            "supported": true
+          },
+          {
+            "claim": "It is the best corner on the waterfront",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "bio-eddie",
+            "supports_reply": true
+          },
+          {
+            "card": "eddie-on-corner",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 5,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    },
+    {
+      "id": "s10",
+      "split": "test",
+      "npc": "gus",
+      "q": "And what is it you do here?",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "retrieved": true,
+      "retried": false,
+      "shown": [
+        "gus-on-the-work",
+        "gus-theory",
+        "gus-on-walter",
+        "gus-on-watchman",
+        "gus-on-fog",
+        "gus-on-1926",
+        "record-pier9-night-procedure",
+        "courier-1947-10-06-room-to-let",
+        "applicant-to-pier9-1947-08-25",
+        "courier-1947-10-10-mission-supper",
+        "bio-gus"
+      ],
+      "cited": [
+        "gus-on-the-work"
+      ],
+      "cited_expected": true,
+      "contact": null,
+      "contact_ok": false,
+      "reply": "*sigh* I count what comes off the lighters and I sign the tally. Walter enters my tallies in the books, and Mr. Creel signs the books. That's about the whole of the office.",
+      "usage": {
+        "claude-haiku-5-5": [
+          362,
+          64
+        ],
+        "claude-sonnet-5-5": [
+          3531,
+          103
+        ]
+      },
+      "ms": {
+        "rewrite": 831,
+        "first_token": 1111,
+        "answer": 1777,
+        "turn": 2038
+      },
+      "judge": {
+        "claims": [
+          {
+            "claim": "Gus counts what comes off the lighters",
+            "supported": true
+          },
+          {
+            "claim": "Gus signs the tally",
+            "supported": true
+          },
+          {
+            "claim": "Walter enters Gus's tallies in the books",
+            "supported": true
+          },
+          {
+            "claim": "Mr. Creel signs the books",
+            "supported": true
+          },
+          {
+            "claim": "That is about the whole of the office",
+            "supported": true
+          }
+        ],
+        "cited": [
+          {
+            "card": "gus-on-the-work",
+            "supports_reply": true
+          }
+        ],
+        "in_character": 4,
+        "leak": false,
+        "leaked_fact": ""
+      },
+      "judge_failed": false
+    }
+  ]
+}

@@ -2,14 +2,15 @@
 
 The tokens file comes before any component. Every colour, font, radius, shadow and easing in the app is decided once, in `src/styles/tokens.css`, and components only ever refer to those decisions. That is what lets the whole app be restyled by editing one file, and it stops each new component from inventing a slightly different grey.
 
-`web/src/styles/tokens.css` started as `templates/tokens.css` and still holds its defaults. You change values in it instead of writing a new one.
+`web/src/styles/tokens.css` started as `templates/tokens.css` and now holds Hearsay's values. You change values in it instead of writing a new one.
 
 ## Hearsay's look
 
-The direction is decided and recorded in `web/DESIGN.md`: a dark-only "rain and neon" palette with a cold blue accent and amber for evidence, a newspaper serif with a typewriter face, and a pixel-art street. The values are not in the tokens file yet; the defaults below are still what is installed. When putting the decisions in:
+The direction is recorded in `web/DESIGN.md`: a dark-only "rain and neon" palette with a cold blue accent and amber for evidence, a newspaper serif with a typewriter face, and a pixel-art street. The values went into the tokens file on 2026-11-28, so "The defaults" below describes the template, not what is installed. What Hearsay adds to shadcn's names: `--evidence` and `--evidence-foreground` (amber), `--paper`, `--paper-foreground` and `--paper-muted` (a lore card), and `--font-document` (the typewriter face, used as `font-document`).
 
-- Change the palette and the font pair here, by the steps under "Changing the defaults", and record the reasons in `DESIGN.md`.
-- The street is a canvas and cannot read CSS classes. Colours the Phaser scene shares with the panels (a dialogue box edge, a highlight on the witness you are talking to) are read from the tokens at scene start with `getComputedStyle(document.documentElement).getPropertyValue("--border")`, never typed again as hex. Sprite art keeps its own colours.
+- Change the palette and the fonts here, by the steps under "Changing the defaults", and record the reasons in `DESIGN.md`.
+- Contrast is measured, not judged by eye: convert OKLCH to linear sRGB, take the WCAG ratio, and write the lowest pair into `DESIGN.md`.
+- The street is a canvas and cannot read CSS classes. Colours the Phaser scene shares with the panels (a sign, the highlight on the witness you are talking to) are read from the tokens at scene start with `getComputedStyle(document.documentElement).getPropertyValue("--primary")`, never typed again as hex. The tokens are OKLCH strings, which Phaser cannot parse, so `src/game/street.ts` paints each one onto a 1x1 canvas and reads the pixel back. Sprite art keeps its own colours.
 - Third-party fonts and art must be CC0 or similarly free, and logged in `CREDITS.md` (root `CLAUDE.md`).
 
 ## The defaults

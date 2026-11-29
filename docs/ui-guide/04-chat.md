@@ -2,7 +2,7 @@
 
 The "chat" in Hearsay is a conversation with one witness. It is built from shadcn/ui's AI Elements, and it is driven by the FastAPI service, not by a model library in the browser. Use these parts for everything in the dialogue; do not hand-build a message list or a composer. The hard problems in a streaming chat are scroll position, anchoring the reader's turn and not re-rendering the whole thread on every token, and these components have already solved them.
 
-Nothing in this guide has been built or run in this repository yet. The install commands were verified upstream on 2026-11-27.
+The dialogue was built on 2026-11-28 from `message-scroller`, `message`, `bubble` and `input-group`, and played against the real service. `inline-citation`, `sources` and `suggestion` were not used: a citation is the app's own `CitationChip` atom under the reply.
 
 ## How it differs from an ordinary assistant chat
 
@@ -68,16 +68,19 @@ The pattern pages call `useChat` from `@ai-sdk/react`. Hearsay uses neither that
 | --- | --- | --- |
 | `meta` | In-scope candidates with their ranks, the count of out-of-scope candidates, retrieval time | Stores it for the inspector |
 | `delta` | A piece of text | Appends it to the witness's turn |
-| `citations` | Card ids and the cited text | Attaches them to the turn and files the cards in the notebook |
+| `reset` | Nothing | Drops the text so far and shows the thinking indicator again. The first search did not answer and the server is trying again |
+| `citations` | The cited cards in full, each with the passage cited | Attaches them to the turn and files the new ones in the notebook |
 | `done` | The outcome, the contact for a deflection, which steps ran and their timings | Ends the turn; marks it as answer, deflection or refusal; completes the inspector |
 
 `SPEC.md` is the contract. If the event names or fields there change, change this table in the same commit.
 
-`EventSource` cannot send a POST, so the stream is read with `fetch` and a reader over `response.body`. Write that once, in `src/api.ts`, as a function that takes callbacks for the four events and an `AbortSignal`. Do not write a general chat client.
+`EventSource` cannot send a POST, so the stream is read with `fetch` and a reader over `response.body`. That is written once, in `src/api.ts` (`talk`), as a function that takes a callback per event and an `AbortSignal`. Do not write a general chat client.
+
+A stream that ends without `done`, or a request that fails, is a dead line: the turn is marked failed and offers "Ask again". The client has no canned lines of its own; those come from the server.
 
 ## Build the dialogue before there is a server
 
-The FastAPI service comes later than the interface can start. Write a scripted stream in `.storybook/fixtures.ts` with the same four callbacks as the real function: it emits a fixed `meta`, then the text a few characters at a time on a timer, then `citations`, then `done`. Every story and test uses it, so they run the same way every time with no network. Build and review every state this way first, then swap in the real function.
+`.storybook/fixtures.ts` has a scripted stream (`scriptedTalk`) with the same callbacks as the real function: it emits a fixed `meta`, then the text a few characters at a time on a timer, then `citations`, then `done`. Stories use it, so they run the same way every time with no network. Build and review every new state this way first.
 
 Fixture text must come from cards a player is allowed to see. Never paste from `CASE.md`, `case.yaml` or `lore/truth/` into a story; the repository is public and those files are encrypted for a reason.
 
@@ -85,11 +88,11 @@ Fixture text must come from cards a player is allowed to see. Never paste from `
 
 The dialogue follows the tiers from guide 03.
 
-- `src/hooks/useDialogueScreen.ts` is the only place the stream is started. It returns one `DialogueScreenModel`: the witness (name, role, place), the turns, the status, the draft, the turns left, and the callbacks.
+- `src/stores/game.ts` (`ask`) is the only place the stream is started. `src/hooks/useDialogueScreen.ts` reads the store and returns one `DialogueScreenModel`: the witness, the turns, whether a reply is on its way, the draft, the turns left, and the callbacks.
 - `src/screens/DialogueScreen.tsx` takes that model and renders the thread and the composer. It has a story for every state below.
-- A turn row, a citation chip, the composer and the witness header are molecules and organisms built from the parts in `src/components/ui`.
-- The draft text is state, so it lives in the hook, and the composer receives `value` and `onChange`.
-- The notebook is fed by the same hook through a store (`src/stores`), so a card filed in the dialogue appears in the notebook without a second request.
+- `TurnRow` (one question and its reply), `Composer` and `PanelHeader` are molecules; `Thread` is the organism that puts turns in the message scroller. They are built from the parts in `src/components/ui`.
+- The draft text is state, so it lives in the store, one per witness, and the composer receives `value` and `onChange`.
+- The notebook reads the same store, so a card filed in the dialogue appears in the notebook without a second request.
 
 ## States the dialogue screen must have a story for
 
@@ -118,7 +121,7 @@ Use loading.dev for every in-progress indicator (setup in guide 03), through the
 - Enter sends, Shift+Enter makes a new line, and sending is disabled while a reply is streaming.
 - After sending, focus stays in the composer.
 - Opening the dialogue pauses the street and releases its keyboard capture (guide 03). Escape closes the dialogue and gives the keys back. Typing "e" or "n" in the composer must type a letter, not open the notebook.
-- Register panel shortcuts with TanStack Hotkeys and show them in tooltips.
+- Shortcuts are registered with TanStack Hotkeys and shown beside their control as a `Kbd`. There is one so far: N for the notebook, enabled only while walking. Escape belongs to the dialog.
 - Render the witness's text as plain text. It is never HTML and never markdown.
 - A citation is a control: it opens the card it cites, in the notebook. It has a visible focus state and an accessible name that includes the card's title.
 - When a card is filed, say so near the reply ("Filed: Rosie's account of Tuesday night"), and announce it to screen readers through a polite live region. Do not rely on an animation alone.

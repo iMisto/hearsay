@@ -45,8 +45,9 @@ jobs:
       - run: uv run python -m scripts.fetch_models
 
       # None of these print card text: the logs are public.
-      - run: uv run pytest -q
+      # Ingestion first: the route tests read the database.
       - run: uv run python -m scripts.ingest
+      - run: uv run pytest -q
       - run: uv run python -m scripts.eval_retrieval --check
 
   web:

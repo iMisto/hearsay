@@ -125,7 +125,9 @@ UI work starts from `../docs/ui-guide/README.md`. The guides write paths as `src
 
 ## Stack
 
-TanStack Start, React 19, Vite, Tailwind CSS v4, Biome, pnpm, Vercel. Phaser 3 for the street (not installed yet). No Prisma (see Decisions).
+TanStack Start, React 19, Vite, Tailwind CSS v4, Biome, pnpm, Vercel. TanStack Store holds the game state and TanStack Hotkeys the one shortcut. Phaser 3.90.0, pinned exactly, draws the street. Storybook 10 shows every component. No Prisma (see Decisions).
+
+The map of the components is `src/Anatomy.mdx`. Read it before adding one.
 
 ## Scaffold
 
@@ -141,12 +143,24 @@ TanStack Intent was set up on 2026-11-28 with `pnpm dlx @tanstack/intent@latest 
 
 ```bash
 pnpm build
-pnpm check     # Biome, then scripts/check-tiers.mjs
+pnpm check       # Biome, then tsc, then scripts/check-tiers.mjs
+pnpm storybook   # http://localhost:6006
 ```
+
+## Run the game locally
+
+Two terminals. The API needs `.env` at the repository root (database URL and Anthropic key).
+
+```bash
+uv run uvicorn api.app:app --port 8787    # from the repository root
+pnpm dev                                  # from web/, then open http://localhost:3000
+```
+
+Port 8000 is taken on the dev machine, which is why the API uses 8787.
 
 ## Environment variables
 
-None yet. The client will need the base URL of the FastAPI service once that exists. The Anthropic key and the database URL belong to the Python API, never to this app.
+`VITE_API_URL` is the base URL of the FastAPI service. It defaults to `http://localhost:8787`, so local play needs no file. The API allows the origins in its own `WEB_ORIGINS` variable (default `http://localhost:3000`). The Anthropic key and the database URL belong to the Python API, never to this app.
 
 ## UI SDK
 
@@ -157,15 +171,22 @@ Before using UI SDK, follow the ui-sdk skill if it is installed, and read `node_
 - **The app lives in `web/`, not the repository root.** Guide 01 says to move the scaffold into the root. The root is the Python project (`pyproject.toml`, `api/`), and `SPEC.md` already places the client in `web/`.
 - **No Prisma add-on.** The database belongs to the Python API (psycopg, Neon). A second schema owner in the client would conflict with it.
 - **The client does not call a model.** Dialogue streams from the FastAPI service over SSE. TanStack AI is not used; the chat parts (AI Elements) are. Guide 04 is rewritten for this.
-- **Two layers.** The street is a Phaser canvas mounted by one organism, with its code in `src/game`. Everything the player reads or types is React. Guide 03 has the rules for how they talk.
+- **Two layers.** The street is a Phaser canvas with its code in `src/game`. Everything the player reads or types is React. Guide 03 has the rules for how they talk.
+- **The hook owns the Phaser game, not the organism.** `src/hooks/useStreet.ts` mounts, pauses and destroys it; `Street` is a `<div>` that takes the ref. The tier check forbids effects below views, and it is right to.
+- **Phaser is imported as `import * as Phaser from "phaser"`,** and only through a dynamic `import()` in `useStreet`, because it needs a window and the app renders on the server first.
+- **One view.** The three panels are screens inside `GameScreen`; `useGameScreen()` composes their hooks. A panel is a UI SDK dialog (`Panel`), so focus, Escape and the inert street come from the library.
+- **The accuse form uses native radios and checkboxes.** They already have the keyboard behaviour; UI SDK would add nothing here.
+- **No devtools in the page.** The TanStack devtools button sat on top of the HUD. The packages are still installed.
+- **Stories never touch the network.** `createGame(api)` takes the server as an argument; the view story passes the scripted one from `.storybook/fixtures.ts`.
 - **The guides in `docs/ui-guide/` are adapted to Hearsay** (2026-11-28) and differ from upstream on purpose.
 - **`scripts/check-tiers.mjs` exempts `router.tsx`,** as guide 03 says.
 - **Line endings.** The guide's templates arrive with CRLF on Windows. `pnpm exec biome check --write` normalises them.
 
 ## Known problems and what comes next
 
-- Storybook is not installed. The tier check requires a story beside every component, so install it (guide 03, and the `molecularize-react` skill's `references/storybook.md`) before the first component.
-- `src/Anatomy.mdx` is not written yet; it comes with Storybook.
+- Stories are not run as tests. The Vitest addon needs a browser download and is not installed; `play` functions run only when a story is opened.
 - Deployment is undecided. This app and the Python function cannot share one Vercel project root as laid out now.
-- Phaser is not installed.
-- The look is decided (`DESIGN.md`) but not built: the tokens file still holds the neutral defaults.
+- The inspector (Tab) is not built. The store already keeps the last turn's `meta` and `done` events for it (`lastTurn`).
+- A reload keeps the session and the notebook (`sessionStorage`, `GET /notebook`) but not the conversations: the server has them and no route returns them.
+- No touch walking. On a phone the witnesses are reachable only through the keyboard-and-screen-reader buttons in the HUD.
+- The player cannot walk into buildings; every witness stands outside.

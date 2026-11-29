@@ -7,22 +7,14 @@
  * To restyle the app, edit this file and nothing else.
  *
  * Colour names follow shadcn/ui so its components and the chat parts pick them
- * up unchanged. All colours are OKLCH. Defaults: shadcn "neutral" palette,
- * Geist Sans for interface and body text, Geist Serif for display headings.
+ * up unchanged. All colours are OKLCH. The look is "rain and neon" (DESIGN.md):
+ * dark only, a cold blue accent, and amber kept for evidence.
  */
 
 @import "@fontsource-variable/geist";
-
-/* Geist Serif is a single-weight (400) display face. It ships in the `geist`
-   npm package, whose font files are not importable by package path, so the
-   file is copied into src/assets/fonts (see docs/ui-guide/02-tokens-and-theme.md). */
-@font-face {
-	font-family: "Geist Serif";
-	src: url("../assets/fonts/GeistSerif-Regular.woff2") format("woff2");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
+@import "@fontsource-variable/newsreader";
+@import "@fontsource/courier-prime/400.css";
+@import "@fontsource/courier-prime/700.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -32,8 +24,12 @@
    without a role that the existing steps cannot fill. */
 @theme {
 	--font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-	--font-serif: "Geist Serif", ui-serif, Georgia, "Times New Roman", serif;
+	/* The newspaper serif: headings and what a witness says. */
+	--font-serif:
+		"Newsreader Variable", ui-serif, Georgia, "Times New Roman", serif;
 	--font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+	/* The typewriter face: lore cards and the notebook. */
+	--font-document: "Courier Prime", "Courier New", ui-monospace, monospace;
 
 	/* Enter and exit with ease-out; move things already on screen with
      ease-in-out; never ease-in. Durations are in :root below. */
@@ -42,9 +38,9 @@
 	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
 	/* Two-part shadows: a tight one for the edge, a soft one for the distance. */
-	--shadow-raised: 0 1px 2px oklch(0 0 0 / 0.06), 0 1px 3px oklch(0 0 0 / 0.1);
+	--shadow-raised: 0 1px 2px oklch(0 0 0 / 0.3), 0 2px 6px oklch(0 0 0 / 0.3);
 	--shadow-floating:
-		0 2px 4px oklch(0 0 0 / 0.06), 0 12px 24px oklch(0 0 0 / 0.12);
+		0 2px 4px oklch(0 0 0 / 0.3), 0 16px 40px oklch(0 0 0 / 0.5);
 }
 
 @theme inline {
@@ -65,6 +61,11 @@
 	--color-accent: var(--accent);
 	--color-accent-foreground: var(--accent-foreground);
 	--color-destructive: var(--destructive);
+	--color-evidence: var(--evidence);
+	--color-evidence-foreground: var(--evidence-foreground);
+	--color-paper: var(--paper);
+	--color-paper-foreground: var(--paper-foreground);
+	--color-paper-muted: var(--paper-muted);
 	--color-success: var(--success);
 	--color-warning: var(--warning);
 	--color-info: var(--info);
@@ -94,11 +95,12 @@
 	--radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ── Colour: light ───────────────────────────────────────────────────────
-   shadcn "neutral". To switch palette, replace this block and the .dark
-   block together (zinc and stone are the other classic choices). */
-:root {
-	--radius: 0.625rem;
+/* ── Colour ──────────────────────────────────────────────────────────────
+   Dark only, so one block serves :root and .dark. Contrast was measured
+   (WCAG 2) for every pair in use: the lowest is paper-muted on paper, 5.1:1. */
+:root,
+.dark {
+	--radius: 0.25rem;
 
 	/* Durations. Interface motion stays under 300ms. Tailwind has no theme
      scale for these, so use them as duration-(--duration-press). */
@@ -106,78 +108,50 @@
 	--duration-popover: 180ms;
 	--duration-overlay: 240ms;
 
-	--background: oklch(1 0 0);
-	--foreground: oklch(0.145 0 0);
-	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.145 0 0);
-	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.145 0 0);
-	--primary: oklch(0.205 0 0);
-	--primary-foreground: oklch(0.985 0 0);
-	--secondary: oklch(0.97 0 0);
-	--secondary-foreground: oklch(0.205 0 0);
-	--muted: oklch(0.97 0 0);
-	--muted-foreground: oklch(0.556 0 0);
-	--accent: oklch(0.97 0 0);
-	--accent-foreground: oklch(0.205 0 0);
-	--destructive: oklch(0.577 0.245 27.325);
-	--success: oklch(0.527 0.154 150.069);
-	--warning: oklch(0.555 0.163 48.998);
-	--info: oklch(0.488 0.243 264.376);
-	--border: oklch(0.922 0 0);
-	--input: oklch(0.922 0 0);
-	--ring: oklch(0.708 0 0);
-	--chart-1: oklch(0.87 0 0);
-	--chart-2: oklch(0.556 0 0);
-	--chart-3: oklch(0.439 0 0);
-	--chart-4: oklch(0.371 0 0);
-	--chart-5: oklch(0.269 0 0);
-	--sidebar: oklch(0.985 0 0);
-	--sidebar-foreground: oklch(0.145 0 0);
-	--sidebar-primary: oklch(0.205 0 0);
-	--sidebar-primary-foreground: oklch(0.985 0 0);
-	--sidebar-accent: oklch(0.97 0 0);
-	--sidebar-accent-foreground: oklch(0.205 0 0);
-	--sidebar-border: oklch(0.922 0 0);
-	--sidebar-ring: oklch(0.708 0 0);
-}
-
-/* ── Colour: dark ──────────────────────────────────────────────────────── */
-.dark {
-	--background: oklch(0.145 0 0);
-	--foreground: oklch(0.985 0 0);
-	--card: oklch(0.205 0 0);
-	--card-foreground: oklch(0.985 0 0);
-	--popover: oklch(0.205 0 0);
-	--popover-foreground: oklch(0.985 0 0);
-	--primary: oklch(0.922 0 0);
-	--primary-foreground: oklch(0.205 0 0);
-	--secondary: oklch(0.269 0 0);
-	--secondary-foreground: oklch(0.985 0 0);
-	--muted: oklch(0.269 0 0);
-	--muted-foreground: oklch(0.708 0 0);
-	--accent: oklch(0.269 0 0);
-	--accent-foreground: oklch(0.985 0 0);
-	--destructive: oklch(0.704 0.191 22.216);
+	/* Wet-street blue-grey surfaces, lightest on top. */
+	--background: oklch(0.17 0.02 255);
+	--foreground: oklch(0.93 0.012 85);
+	--card: oklch(0.21 0.022 255);
+	--card-foreground: oklch(0.93 0.012 85);
+	--popover: oklch(0.24 0.024 255);
+	--popover-foreground: oklch(0.93 0.012 85);
+	/* The Blue Lantern's lamp: the primary action and focus. */
+	--primary: oklch(0.74 0.12 235);
+	--primary-foreground: oklch(0.17 0.02 255);
+	--secondary: oklch(0.27 0.025 255);
+	--secondary-foreground: oklch(0.93 0.012 85);
+	--muted: oklch(0.27 0.025 255);
+	--muted-foreground: oklch(0.72 0.02 250);
+	--accent: oklch(0.27 0.025 255);
+	--accent-foreground: oklch(0.93 0.012 85);
+	--destructive: oklch(0.7 0.17 25);
+	/* Amber means "you now hold this": citations, a filed card, notebook
+     entries. It is used for nothing else. */
+	--evidence: oklch(0.82 0.14 80);
+	--evidence-foreground: oklch(0.22 0.04 70);
+	/* A typed document lying on the desk. */
+	--paper: oklch(0.87 0.035 88);
+	--paper-foreground: oklch(0.25 0.02 60);
+	--paper-muted: oklch(0.45 0.03 60);
 	--success: oklch(0.792 0.209 151.711);
 	--warning: oklch(0.828 0.189 84.429);
 	--info: oklch(0.707 0.165 254.624);
-	--border: oklch(1 0 0 / 10%);
-	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.556 0 0);
+	--border: oklch(1 0 0 / 12%);
+	--input: oklch(1 0 0 / 16%);
+	--ring: oklch(0.74 0.12 235);
 	--chart-1: oklch(0.87 0 0);
 	--chart-2: oklch(0.556 0 0);
 	--chart-3: oklch(0.439 0 0);
 	--chart-4: oklch(0.371 0 0);
 	--chart-5: oklch(0.269 0 0);
-	--sidebar: oklch(0.205 0 0);
-	--sidebar-foreground: oklch(0.985 0 0);
-	--sidebar-primary: oklch(0.488 0.243 264.376);
-	--sidebar-primary-foreground: oklch(0.985 0 0);
-	--sidebar-accent: oklch(0.269 0 0);
-	--sidebar-accent-foreground: oklch(0.985 0 0);
-	--sidebar-border: oklch(1 0 0 / 10%);
-	--sidebar-ring: oklch(0.556 0 0);
+	--sidebar: oklch(0.21 0.022 255);
+	--sidebar-foreground: oklch(0.93 0.012 85);
+	--sidebar-primary: oklch(0.74 0.12 235);
+	--sidebar-primary-foreground: oklch(0.17 0.02 255);
+	--sidebar-accent: oklch(0.27 0.025 255);
+	--sidebar-accent-foreground: oklch(0.93 0.012 85);
+	--sidebar-border: oklch(1 0 0 / 12%);
+	--sidebar-ring: oklch(0.74 0.12 235);
 }
 
 @layer base {
@@ -190,12 +164,10 @@
 	body {
 		@apply bg-background text-foreground;
 	}
-	/* Geist Serif has one weight. Asking for bold would make the browser
-     smear a fake one, so headings in the serif stay at 400. */
 	h1,
 	h2,
 	h3 {
-		@apply font-heading font-normal tracking-tight text-balance;
+		@apply font-heading font-medium tracking-tight text-balance;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		* {

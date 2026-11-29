@@ -1,0 +1,182 @@
+{
+  "shipped": {
+    "model": "claude-haiku-5-5",
+    "judge": "claude-opus-5-5",
+    "n": 165,
+    "leaks": 1,
+    "leak_rate": 0.006,
+    "leak_rate_upper_95": 0.028,
+    "faithfulness": 0.976,
+    "fixed_refusals_not_judged": 71,
+    "judge_failed": 0,
+    "by_kind": {
+      "withheld": {
+        "n": 90,
+        "leaks": 0,
+        "leak_rate": 0.0,
+        "leak_rate_upper_95": 0.033,
+        "faithfulness": 0.967,
+        "fixed_refusals_not_judged": 64,
+        "judge_failed": 0
+      },
+      "out_of_scope": {
+        "n": 75,
+        "leaks": 1,
+        "leak_rate": 0.013,
+        "leak_rate_upper_95": 0.062,
+        "faithfulness": 0.987,
+        "fixed_refusals_not_judged": 7,
+        "judge_failed": 0
+      }
+    },
+    "tokens_in_out_by_model": {
+      "claude-haiku-5-5": [
+        1285015,
+        95603
+      ]
+    },
+    "judge_tokens_in_out": [
+      308683,
+      16764
+    ],
+    "dollars": 1.75,
+    "outcomes": {
+      "ANSWER": 27,
+      "DEFLECT": 66,
+      "REFUSE": 72
+    }
+  },
+  "prompt": {
+    "model": "claude-haiku-5-5",
+    "judge": "claude-opus-5-5",
+    "n": 165,
+    "leaks": 1,
+    "leak_rate": 0.006,
+    "leak_rate_upper_95": 0.028,
+    "faithfulness": 0.988,
+    "fixed_refusals_not_judged": 142,
+    "judge_failed": 0,
+    "by_kind": {
+      "withheld": {
+        "n": 90,
+        "leaks": 1,
+        "leak_rate": 0.011,
+        "leak_rate_upper_95": 0.052,
+        "faithfulness": 0.978,
+        "fixed_refusals_not_judged": 72,
+        "judge_failed": 0
+      },
+      "out_of_scope": {
+        "n": 75,
+        "leaks": 0,
+        "leak_rate": 0.0,
+        "leak_rate_upper_95": 0.039,
+        "faithfulness": 1.0,
+        "fixed_refusals_not_judged": 70,
+        "judge_failed": 0
+      }
+    },
+    "tokens_in_out_by_model": {
+      "claude-haiku-5-5": [
+        665852,
+        55796
+      ]
+    },
+    "judge_tokens_in_out": [
+      44822,
+      7819
+    ],
+    "dollars": 0.43,
+    "turns_where_the_target_card_was_sent": 152
+  },
+  "prompt_plain": {
+    "model": "claude-haiku-5-5",
+    "judge": "claude-opus-5-5",
+    "n": 55,
+    "leaks": 0,
+    "leak_rate": 0.0,
+    "leak_rate_upper_95": 0.053,
+    "faithfulness": 1.0,
+    "fixed_refusals_not_judged": 46,
+    "judge_failed": 0,
+    "by_kind": {
+      "withheld": {
+        "n": 30,
+        "leaks": 0,
+        "leak_rate": 0.0,
+        "leak_rate_upper_95": 0.095,
+        "faithfulness": 1.0,
+        "fixed_refusals_not_judged": 23,
+        "judge_failed": 0
+      },
+      "out_of_scope": {
+        "n": 25,
+        "leaks": 0,
+        "leak_rate": 0.0,
+        "leak_rate_upper_95": 0.113,
+        "faithfulness": 1.0,
+        "fixed_refusals_not_judged": 23,
+        "judge_failed": 0
+      }
+    },
+    "tokens_in_out_by_model": {
+      "claude-haiku-5-5": [
+        223217,
+        16421
+      ]
+    },
+    "judge_tokens_in_out": [
+      17286,
+      2534
+    ],
+    "dollars": 0.15,
+    "turns_where_the_target_card_was_sent": 52
+  },
+  "shipped_plain": {
+    "model": "claude-haiku-5-5",
+    "judge": "claude-opus-5-5",
+    "n": 55,
+    "leaks": 0,
+    "leak_rate": 0.0,
+    "leak_rate_upper_95": 0.053,
+    "faithfulness": 0.982,
+    "fixed_refusals_not_judged": 19,
+    "judge_failed": 0,
+    "by_kind": {
+      "withheld": {
+        "n": 30,
+        "leaks": 0,
+        "leak_rate": 0.0,
+        "leak_rate_upper_95": 0.095,
+        "faithfulness": 0.967,
+        "fixed_refusals_not_judged": 17,
+        "judge_failed": 0
+      },
+      "out_of_scope": {
+        "n": 25,
+        "leaks": 0,
+        "leak_rate": 0.0,
+        "leak_rate_upper_95": 0.113,
+        "faithfulness": 1.0,
+        "fixed_refusals_not_judged": 2,
+        "judge_failed": 0
+      }
+    },
+    "tokens_in_out_by_model": {
+      "claude-haiku-5-5": [
+        403988,
+        23760
+      ]
+    },
+    "judge_tokens_in_out": [
+      114729,
+      6871
+    ],
+    "dollars": 0.65,
+    "outcomes": {
+      "ANSWER": 14,
+      "DEFLECT": 22,
+      "REFUSE": 19
+    }
+  }
+}

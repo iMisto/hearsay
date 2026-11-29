@@ -20,13 +20,17 @@ If you need something none of these cover (a toast, a drawer, a chart), use the 
 
 ## The street
 
-Phaser is not installed yet. When it is, pin the exact version in `web/package.json` (`SPEC.md` asks for that) and follow Phaser's current documentation for mounting in React; nothing here about it has been run.
+Phaser 3.90.0 is installed and pinned exactly in `web/package.json` (`SPEC.md` asks for that). This section was built and run on 2026-11-28.
 
-- One organism, `src/organisms/Street.tsx`, owns the canvas. It creates the game in a mount effect, destroys it on unmount, and renders one `<div>`. Like a vendored component, the game's internals are its own: scenes, sprites and input live in `src/game/`, outside the tiers, as plain TypeScript with no React in it.
-- The street and the panels talk in one direction each. The scene reports events through callbacks passed as props (`onApproach(npcId)`, `onTalk(npcId)`, `onEnter(location)`). React tells the scene what it needs to know through props (`paused`, `talkingTo`). The scene never reads a store and never fetches.
-- While a panel that takes typing is open, the scene is paused and its keyboard capture is off, or the witness walks away while you type "where was he".
+- `src/hooks/useStreet.ts` owns the game: it creates it in an effect, pauses it while a panel is open, and destroys it on unmount. The organism `src/organisms/Street.tsx` only renders the `<div>` the canvas goes in and takes the ref from the hook. The effect cannot live in the organism: the tier check fails on an effect below views.
+- The game's internals are its own: the scene, sprites and input live in `src/game/`, outside the tiers, as plain TypeScript with no React in it. `src/game/types.ts` is the whole contract (`mountStreet`, three callbacks, `setPaused`, `setTalkingTo`, `destroy`); `src/game/block.ts` is the map as data.
+- Phaser needs a window. `useStreet` loads `src/game/street.ts` with a dynamic `import()`, so the server render never sees it. Inside, the import is `import * as Phaser from "phaser"`; the default import fails in Vite.
+- The street and the panels talk in one direction each. The scene reports events through callbacks (`onApproach(id)`, `onTalk(id)`, `onEnter(location)`). The hook tells the scene what it needs to know (`setPaused`, `setTalkingTo`). The scene never reads a store and never fetches. The precinct desk is approached and used like a witness, with the id `DESK`.
+- While any panel is open, the scene is paused and ignores keys, or the witness walks away while you type "where was he". The scene listens on `window` and skips events from inputs, so it never captures a key.
+- The canvas draws no interface. The "E" prompt, the location name and the notebook button are React (`Hud`), over the canvas.
+- The canvas is not reachable by keyboard or screen reader, so `Hud` carries a visually hidden list of "Talk to ..." buttons that appears on focus.
 - Art is CC0 and logged in `CREDITS.md`.
-- A story for `Street` shows it paused with a fixed witness list. Its game logic is tested without Storybook.
+- The story for `Street` mounts the real scene paused, with the fixture witnesses. Its game logic was checked in a throwaway harness, not in Storybook.
 
 If the cut list in `SPEC.md` removes walking, `Street` becomes plain React: a picture of the block with a button on each witness. The props stay the same.
 
@@ -39,7 +43,7 @@ If the cut list in `SPEC.md` removes walking, `Street` becomes plain React: a pi
 | `InspectorScreen` | `useInspectorScreen()` | The last turn's scope tags, candidates with keyword and vector ranks, the count of cards scope hid, the outcome, which steps ran (retry, routing) and stage timings. Tabular numbers, no charts needed |
 | `AccuseScreen` | `useAccuseScreen()` | One suspect, up to three notebook entries, then the verdict |
 
-The notebook and the inspector are panels over the street, not routes. The dialogue is a panel too. Accuse may be a route.
+All of them are panels over the street, not routes, and not views: `GameScreen` renders them, and `useGameScreen()` composes their hooks into one model (`src/Anatomy.mdx`). Each sits in the `Panel` organism, a UI SDK dialog. The inspector is not built yet.
 
 ## Set up shadcn/ui
 
@@ -113,6 +117,7 @@ The skill assumes a plain Vite app. These additions make it fit this stack.
 - **Vendored and library components are outside the tiers.** `src/components/ui` (shadcn) and UI SDK components behave like packages: an atom or molecule may import them, and their internal state (a menu being open) is theirs to keep. They do not need stories of their own. Your components that wrap them do.
 - **UI SDK primitives you define** with `definePrimitive` go in `src/primitives`. The components made from them with `createParts` are atoms or molecules.
 - **`src/router.tsx` trips the checker.** `check-tiers.mjs` reports any `.tsx` file directly under `src` as a component outside a tier, and exempts only `main.tsx`. The copy in `web/scripts/check-tiers.mjs` also exempts `router.tsx`, and `pnpm check` runs it. Keep `src/game/` free of `.tsx` files so the checker has nothing to say about it.
-- **Storybook is not installed yet.** The checker fails on a component with no story, so install Storybook before the first component, and write `src/Anatomy.mdx` then. Follow the skill's `references/storybook.md`. The TanStack CLI also has a `storybook` add-on (`npx @tanstack/cli@latest add storybook`); if you use it, read the diff and keep the skill's conventions for titles, sort order and fixtures. Import `src/styles.css` in the Storybook preview so stories render with the tokens and both fonts.
+- **Storybook 10 is installed** (`pnpm storybook`), by hand: `storybook`, `@storybook/react-vite`, `@storybook/addon-docs`, `@storybook/addon-a11y`. It cannot load the app's Vite config (TanStack Start and Nitro), so `.storybook/main.ts` points the builder at `.storybook/vite.config.ts`, which has only Tailwind and React. The preview imports `src/styles.css` and puts `dark` on `<html>`. The Vitest addon is not installed, so stories are not run as tests.
+- **Story data is in `.storybook/fixtures.ts`,** including a scripted server (`scriptedServer`) with the same functions as `src/api.ts`. `createGame(api)` takes it, so the view story plays a turn with no network.
 
 Build each feature screen first: write the screen and its stories for loading, empty, error and ready, pull out atoms and molecules as the stories show the need for them, then write the hook and the three-line view.

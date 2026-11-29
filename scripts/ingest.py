@@ -7,7 +7,7 @@ import sys
 
 from api import models
 from api.cards import load_archive, load_npcs
-from api.checks import check_all
+from api.checks import check_all, load_case
 from api.db import SCHEMA, connect, vector_literal
 
 
@@ -28,6 +28,10 @@ def main() -> int:
                 [(c.id, c.type, c.title, c.date, list(c.scope), c.header, c.body, vector_literal(v))
                  for c, v in zip(cards, vectors)],
             )
+        case = load_case()
+        conn.execute("DELETE FROM solution")
+        conn.execute("INSERT INTO solution (culprit, evidence, evidence_needed, epilogue) VALUES (%s, %s, %s, %s)",
+                     [case["culprit"], case["evidence"], case["evidence_needed"], case["epilogue"].strip()])
         count, withheld = conn.execute("SELECT count(*), count(*) FILTER (WHERE scope = '{}') FROM cards").fetchone()
     print(f"ingested {count} cards ({withheld} withheld)")
     return 0

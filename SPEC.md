@@ -60,6 +60,8 @@ A deflection is a lead, so the routing logic doubles as quest design.
 
 `case.yaml` names the culprit and the evidence cards. An accusation is correct when the suspect matches and at least two of the three attached cards are evidence cards. A CI check confirms the case is solvable: every evidence card is in the scope of at least one NPC.
 
+A session gets three accusations. A wrong one is not told which half was wrong, so the answer cannot be found by elimination. A correct one returns the epilogue, which is the only time the server tells the player what happened. The epilogue lives in `case.yaml`; ingestion copies the solution into the database, because `case.yaml` is not deployed.
+
 ## Knowledge model
 
 ### Scope means "will tell"
@@ -201,11 +203,13 @@ Each stage is timed separately and shown in the inspector.
 
 ### Sessions
 
-The server holds all game state. `POST /sessions` returns an opaque id that the client sends on every call. A session row in Postgres stores:
+The server holds all game state. `POST /sessions` returns an opaque id that the client sends on every call in the `X-Session-Id` header. Postgres stores, per session:
 
 - the turns with each NPC (so the client cannot forge history),
-- the cards the player has earned through citations,
-- the turn count.
+- the cards the player has earned through citations, with who told each one and the passage cited,
+- the turn count and the number of accusations made.
+
+A turn is saved only when it completes. A turn that fails part-way (the model call errors) answers with a fixed refusal line and is not counted.
 
 ### Security model
 
@@ -226,10 +230,23 @@ The server holds all game state. `POST /sessions` returns an opaque id that the 
 |---|---|---|
 | `POST` | `/sessions` | Start a game; returns the session id |
 | `GET` | `/npcs` | NPC list with name, location, sprite |
-| `POST` | `/npcs/{id}/talk` | Body: `{question}`. Streams SSE events: `meta` (in-scope candidates with their keyword and vector ranks, out-of-scope count, retrieval time), `delta` (text), `citations` (card ids and cited text), `done` (the outcome: answer, deflect or refuse; the contact for a deflection; which steps ran and how long each took) |
-| `GET` | `/cards/{id}` | One earned card, for the notebook |
-| `POST` | `/accuse` | Body: `{suspect, evidence: [card ids]}`. Returns the verdict |
+| `POST` | `/npcs/{id}/talk` | Body: `{question}`. Streams SSE events (below) |
+| `GET` | `/notebook` | Every card the session has earned, with who told it, and the turns and accusations left |
+| `GET` | `/cards/{id}` | One earned card. 404 for a card that is not earned, the same as for one that does not exist |
+| `POST` | `/accuse` | Body: `{suspect, evidence: [card ids]}`, one to three earned cards. Returns `{correct, accusations_left, epilogue}`. 409 once the case is closed |
 | `GET` | `/health` | Liveness |
+
+Every route but `/sessions`, `/npcs` and `/health` needs the `X-Session-Id` header.
+
+Events of a turn, in the order they can arrive:
+
+| Event | Carries |
+|---|---|
+| `meta` | `step` (`answer` or `retry`) and the in-scope candidates Claude is given for that step: id, title, keyword rank, vector rank. Sent once per answer call. The count of cards scope hid is added with the inspector (milestone 5) |
+| `delta` | A piece of the reply |
+| `reset` | Nothing. The text so far is dropped: the first search did not answer and the turn is trying again. The server holds back text that could still be `NO_ANSWER`, so this is rare in practice |
+| `citations` | The cards the reply cited, in full (id, type, title, header, body) with the passage cited. These cards are now earned |
+| `done` | `outcome` (`answer`, `deflect`, `refuse`), `contact` for a deflection (id, name, place), `steps` (`retry`, `route`), `ms` per stage, `turns_left`. `limit: true` when the turn cap was hit, `failed: true` when the model call failed |
 
 ## Web client
 
