@@ -50,6 +50,10 @@ def check_case(cards: list[Card], npcs: dict, case: dict) -> list[str]:
             errors.append(f"case: no NPC can tell evidence card {cid}")
     if len(case["evidence"]) < case["evidence_needed"]:
         errors.append("case: fewer evidence cards than an accusation needs")
+    # An accusation needs evidence from two witnesses (MIN_WITNESSES in app.py).
+    tellers = [{n for n, npc in npcs.items() if can_tell(npc, by_id[c].scope)} for c in case["evidence"] if c in by_id]
+    if not any(a != b for i, x in enumerate(tellers) for y in tellers[i + 1:] for a in x for b in y):
+        errors.append("case: no two evidence cards can come from two different witnesses")
     for cid in case["withheld"]:
         card = by_id.get(cid)
         if card is None:

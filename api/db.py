@@ -50,6 +50,18 @@ CREATE TABLE IF NOT EXISTS turns (
 );
 CREATE INDEX IF NOT EXISTS turns_session ON turns (session, npc, id);
 
+-- Limits for the public demo. Serverless functions keep no memory between requests.
+CREATE TABLE IF NOT EXISTS spend (
+  day     date PRIMARY KEY,
+  dollars numeric NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS ip_turns (
+  ip    text NOT NULL,
+  hour  timestamptz NOT NULL,
+  turns int NOT NULL DEFAULT 0,
+  PRIMARY KEY (ip, hour)
+);
+
 -- Cards the player has been told. Only these may leave the server or back an accusation.
 CREATE TABLE IF NOT EXISTS earned (
   session uuid NOT NULL REFERENCES sessions ON DELETE CASCADE,

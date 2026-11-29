@@ -1,13 +1,13 @@
 # Golden question set. DRAFT: every question still needs the owner's review.
 #
 # expect   ANSWER | DEFLECT | REFUSE (the decision the pipeline should reach)
-# cards    ANSWER: any of these in the final top 5 counts as a hit.
+# cards    ANSWER: any of these in the top 10 counts as a hit (recall@10).
 #          DEFLECT: the out-of-scope card the question is about.
 # contacts DEFLECT: the NPC may name any of these.
-# split    dev (threshold tuning) or test (reported numbers). About 30% dev.
+# split    dev (tuning) or test (reported numbers). About 30% dev.
 #
-# The REFUSE questions have not yet been run through retrieval against the full
-# archive (see SPEC.md, "Rules for writing it"). That waits for milestone 2.
+# Run the REFUSE questions through `uv run python -m scripts.audit_refuse` after changing
+# them or the archive (see SPEC.md, "Rules for writing it").
 
 # ---- answerable in scope (50)
 - {id: a01, split: dev,  npc: rosie,  expect: ANSWER, q: "When did you last lay eyes on Walter?", cards: [rosie-tuesday-night]}
@@ -80,7 +80,7 @@
 
 - {id: d10, split: test, npc: vince,  expect: DEFLECT, q: "What do the longshoremen say about the boats that come in late?", cards: [rumor-night-lighters], contacts: [rosie]}
 - {id: d11, split: test, npc: vince,  expect: DEFLECT, q: "Is it true the pier manager is hardly ever in town?", cards: [rumor-creel-chicago], contacts: [rosie]}
-- {id: d12, split: dev,  npc: vince,  expect: DEFLECT, q: "What is the talk about the diner on the corner?", cards: [rumor-dots-diner, rosie-on-dots], contacts: [rosie]}
+- {id: d12, split: dev,  npc: vince,  expect: DEFLECT, q: "Who eats at the diner on the corner at night?", cards: [rumor-dots-diner, rosie-on-dots], contacts: [rosie]}
 
 - {id: d13, split: test, npc: eddie,  expect: DEFLECT, q: "Who has keys to the Pier 9 office?", cards: [record-pier9-keys], contacts: [gus]}
 - {id: d14, split: test, npc: eddie,  expect: DEFLECT, q: "What did the tally sheet show for the day of the fourteenth?", cards: [record-pier9-day-tally-1947-10-14], contacts: [gus]}
@@ -99,7 +99,7 @@
 - {id: d25, split: dev,  npc: malloy, expect: DEFLECT, q: "When is the pier manager due back?", cards: [record-pier9-creel-away, creel-to-pier9-1947-10-11], contacts: [gus]}
 
 # ---- not in the archive (20)
-- {id: r01, split: dev,  npc: rosie,  expect: REFUSE, q: "Who skippers the Marguerite?"}
+- {id: r01, split: dev,  npc: rosie,  expect: REFUSE, q: "What does a streetcar ride cost these days?"}
 - {id: r02, split: test, npc: rosie,  expect: REFUSE, q: "Who won the World Series?"}
 - {id: r03, split: test, npc: rosie,  expect: REFUSE, q: "Is there a pharmacy open late around here?"}
 - {id: r04, split: test, npc: rosie,  expect: REFUSE, q: "Where is the nearest telegraph office?"}

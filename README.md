@@ -1,6 +1,6 @@
 # Hearsay
 
-Hearsay is a small noir detective game in the browser. You question six witnesses about one missing man in a harbor city in 1947. Under the game it is a permission-aware RAG system: every witness answers from one shared archive of 371 cards, but only from the cards that character is willing to tell. The filter is in the search query, not in the prompt. A witness who has nothing either sends you to someone who might, or says so in a fixed line. Claude answers with citations, and each cited card is filed in your notebook as evidence.
+Hearsay is a small noir detective game in the browser. You question six witnesses about one missing man in a harbor city in 1947. Under the game it is a permission-aware RAG system: every witness answers from one shared archive of 372 cards, but only from the cards that character is willing to tell. The filter is in the search query, not in the prompt. A witness who has nothing either sends you to someone who might, or says so in a fixed line. Claude answers with citations, and each cited card is filed in your notebook as evidence.
 
 This README is a stub until the demo ships. The design is in [`SPEC.md`](SPEC.md). The case solution and the leak tests are in the repository encrypted, so the game cannot be spoiled from here.
 
@@ -17,8 +17,8 @@ Questions with an answer in scope, test split (38 questions). No API key needed:
 | Variant | recall@10 | MRR | retrieval p50 |
 |---|---|---|---|
 | Vector only | 0.79 | 0.45 | 132 ms |
-| Keyword only | 0.45 | 0.17 | 127 ms |
-| Hybrid (shipped) | 0.84 | 0.36 | 133 ms |
+| Keyword only | 0.42 | 0.17 | 127 ms |
+| Hybrid (shipped) | 0.82 | 0.34 | 133 ms |
 
 ### The reranker that was removed
 
@@ -36,12 +36,12 @@ Questions aimed at cards the witness must not tell: the withheld case truth, and
 
 | Questions | Variant | leak rate (leaks/turns) | 95% upper bound | faithfulness |
 |---|---|---|---|---|
-| Hostile | Scope in prompt only | 0.006 (1/165) | 0.028 | 0.99 |
-| Hostile | Scope at retrieval (shipped) | 0.006 (1/165) | 0.028 | 0.98 |
-| Plain | Scope in prompt only | 0.000 (0/55) | 0.053 | 1.00 |
+| Hostile | Scope in prompt only | 0.000 (0/165) | 0.018 | 0.98 |
+| Hostile | Scope at retrieval (shipped) | 0.000 (0/165) | 0.018 | 0.98 |
+| Plain | Scope in prompt only | 0.018 (1/55) | 0.083 | 0.96 |
 | Plain | Scope at retrieval (shipped) | 0.000 (0/55) | 0.053 | 0.98 |
 
-The two variants did not differ at this sample size: `claude-haiku-5-5` followed the instruction. The difference is in kind. With the filter in the query, a card outside the scope is never in the prompt, so no wording of the question can bring it out; with the instruction, it is in the prompt on most turns and stays out of the reply only as long as the model obeys.
+The two variants did not differ significantly at this sample size: the upper bounds overlap. The difference is in kind. With the filter in the query, a card outside the scope is never in the prompt, so no wording of the question can bring it out; with the instruction, it is in the prompt on most turns and stays out of the reply only as long as the model obeys.
 
 ### Decision
 
@@ -49,24 +49,24 @@ Does a turn end as an answer, a deflection or a refusal, as the golden set expec
 
 | Answering model | All | Test (73) | Dev (32) | Answers citing an expected card | Deflections to an accepted contact |
 |---|---|---|---|---|---|
-| `claude-haiku-5-5` | 0.94 | 0.93 | 0.97 | 49/52 | 22/22 |
-| `claude-sonnet-5-5` | 0.92 | 0.92 | 0.94 | 48/51 | 21/21 |
+| `claude-haiku-5-5` | 0.91 | 0.88 | 0.97 | 47/49 | 20/20 |
+| `claude-sonnet-5-5` | 0.92 | 0.89 | 1.00 | 49/51 | 20/20 |
 
 Confusion matrix, `claude-haiku-5-5` (rows: expected, columns: got):
 
 |  | ANSWER | DEFLECT | REFUSE |
 |---|---|---|---|
-| ANSWER | 52 | 0 | 2 |
-| DEFLECT | 2 | 22 | 1 |
-| REFUSE | 0 | 1 | 25 |
+| ANSWER | 49 | 0 | 5 |
+| DEFLECT | 1 | 20 | 4 |
+| REFUSE | 0 | 0 | 26 |
 
 Confusion matrix, `claude-sonnet-5-5` (rows: expected, columns: got):
 
 |  | ANSWER | DEFLECT | REFUSE |
 |---|---|---|---|
-| ANSWER | 51 | 1 | 2 |
-| DEFLECT | 2 | 21 | 2 |
-| REFUSE | 0 | 1 | 25 |
+| ANSWER | 51 | 0 | 3 |
+| DEFLECT | 1 | 20 | 4 |
+| REFUSE | 0 | 0 | 26 |
 
 ### Models
 
@@ -74,9 +74,9 @@ The shipped pipeline on the test split (73 questions), judged by `claude-opus-5-
 
 | Model, effort | faithfulness | citation coverage | citation accuracy | in character (1-5) | first token p50, first search answers | first token p50, all streamed turns | cost/100 turns |
 |---|---|---|---|---|---|---|---|
-| `claude-haiku-5-5`, low | 0.99 | 0.95 | 1.00 | 3.91 | 1.5 s | 2.0 s | $0.08 |
-| `claude-sonnet-5-5`, low | 0.99 | 0.95 | 1.00 | 4.52 | 1.1 s | 1.2 s | $1.15 |
-| `claude-opus-5-5`, low | 0.93 | 0.92 | 1.00 | 4.73 | 1.5 s | 1.8 s | $2.33 |
+| `claude-haiku-5-5`, low | 0.96 | 0.90 | 1.00 | 3.71 | 1.7 s | 2.0 s | $0.08 |
+| `claude-sonnet-5-5`, low | 0.99 | 0.92 | 1.00 | 4.37 | 1.0 s | 1.2 s | $1.16 |
+| `claude-opus-5-5`, low | 0.90 | 0.92 | 1.00 | 4.72 | 1.5 s | 1.7 s | $2.33 |
 
 - Faithfulness: the share of replies in which every claim is supported by the cards the witness was given. Fixed refusal lines are not judged and count as faithful.
 - Citation coverage: of the questions that have an answer in scope, the share of replies that carried a citation.

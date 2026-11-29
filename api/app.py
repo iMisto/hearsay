@@ -11,7 +11,7 @@ import time
 from functools import lru_cache
 from uuid import UUID
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
@@ -19,14 +19,17 @@ from pydantic import BaseModel, Field
 from . import models
 from .cards import ROOT, load_npcs
 from .db import connect, load_env
-from .generate import PLACES, canned_refusal, turn_events
+from .generate import PLACES, canned_refusal, dollars, turn_events
 from .search import IN_K, OUT_K, search
 
 MAX_QUESTION = 300  # characters
 MAX_TURNS = 40  # per session
 MAX_ACCUSATIONS = 3  # per session
+MIN_WITNESSES = 2  # the evidence must come from this many different witnesses
 EVIDENCE_SLOTS = 3
 HISTORY = 6  # earlier turns with the same NPC that Claude sees
+IP_TURNS_PER_HOUR = 60
+SPEND_CAP = float(os.environ.get("SPEND_CAP_USD", "2"))  # dollars a day (UTC) for the whole demo
 
 load_env()
 NPCS = load_npcs()
@@ -77,6 +80,22 @@ def _session(conn, session: UUID, lock: bool = False) -> tuple[int, int, bool]:
     return row
 
 
+def _ip(request: Request) -> str:
+    # Vercel sets X-Forwarded-For to the client's address, replacing what the client sent.
+    forwarded = request.headers.get("x-forwarded-for")
+    return forwarded.split(",")[0].strip() if forwarded else request.client.host if request.client else "unknown"
+
+
+def _over_limit(conn, ip: str) -> bool:
+    """Count a turn against its IP. True if that IP, or the whole demo's daily spend, is over its limit."""
+    # shortcut: old ip_turns rows are never deleted; prune them if the table ever grows large.
+    per_ip = conn.execute(
+        "INSERT INTO ip_turns (ip, hour, turns) VALUES (%s, date_trunc('hour', now()), 1) "
+        "ON CONFLICT (ip, hour) DO UPDATE SET turns = ip_turns.turns + 1 RETURNING turns", [ip]).fetchone()[0]
+    spent = conn.execute("SELECT dollars FROM spend WHERE day = current_date").fetchone()
+    return per_ip > IP_TURNS_PER_HOUR or (spent[0] if spent else 0) >= SPEND_CAP
+
+
 def _sse(event: str, data: dict) -> str:
     return f"event: {event}\ndata: {json.dumps(data)}\n\n"
 
@@ -99,7 +118,7 @@ def npcs() -> list[dict]:
 
 
 @app.post("/npcs/{npc_id}/talk")
-def talk(npc_id: str, body: Question, x_session_id: UUID = Header()) -> StreamingResponse:
+def talk(npc_id: str, body: Question, request: Request, x_session_id: UUID = Header()) -> StreamingResponse:
     if npc_id not in NPCS:
         raise HTTPException(404, "no such witness")
     conn = _connect()
@@ -108,17 +127,17 @@ def talk(npc_id: str, body: Question, x_session_id: UUID = Header()) -> Streamin
     except Exception:
         conn.close()
         raise
-    return StreamingResponse(_talk(conn, x_session_id, npc_id, body.question.strip(), turns), media_type="text/event-stream",
+    return StreamingResponse(_talk(conn, x_session_id, npc_id, body.question.strip(), turns, _ip(request)), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
-def _talk(conn, session: UUID, npc_id: str, question: str, turns: int):
+def _talk(conn, session: UUID, npc_id: str, question: str, turns: int, ip: str):
     """The turn as server-sent events: meta, delta, reset, citations, then done."""
     npc = NPCS[npc_id]
     try:
-        if turns >= MAX_TURNS:
+        if turns >= MAX_TURNS or _over_limit(conn, ip):
             yield _sse("delta", {"text": canned_refusal(npc, question)})
-            yield _sse("done", {"outcome": "refuse", "limit": True, "turns_left": 0})
+            yield _sse("done", {"outcome": "refuse", "limit": True, "turns_left": max(MAX_TURNS - turns, 0)})
             return
 
         history = conn.execute(
@@ -160,6 +179,8 @@ def _talk(conn, session: UUID, npc_id: str, question: str, turns: int):
                 conn.execute("INSERT INTO earned (session, card, npc, quote) VALUES (%s, %s, %s, %s) ON CONFLICT DO NOTHING",
                              [session, card, npc_id, turn.quotes[card]])
             conn.execute("UPDATE sessions SET turns = turns + 1 WHERE id = %s", [session])
+            conn.execute("INSERT INTO spend (day, dollars) VALUES (current_date, %s) "
+                         "ON CONFLICT (day) DO UPDATE SET dollars = spend.dollars + excluded.dollars", [dollars(turn.usage)])
         contact = NPCS.get(turn.contact)
         yield _sse("done", {
             "outcome": turn.outcome.lower(),
@@ -196,6 +217,12 @@ def card(card_id: str, x_session_id: UUID = Header()) -> dict:
     return dict(zip(_CARD_KEYS, row))
 
 
+def is_proof(told: dict[str, str], proof: set[str], needed: int) -> bool:
+    """Enough evidence cards among those attached ({card: who told it}), from enough witnesses."""
+    hits = {card: npc for card, npc in told.items() if card in proof}
+    return len(hits) >= needed and len(set(hits.values())) >= MIN_WITNESSES
+
+
 @app.post("/accuse")
 def accuse(body: Accusation, x_session_id: UUID = Header()) -> dict:
     evidence = set(body.evidence)
@@ -203,13 +230,13 @@ def accuse(body: Accusation, x_session_id: UUID = Header()) -> dict:
         _, accusations, solved = _session(conn, x_session_id, lock=True)
         if solved or accusations >= MAX_ACCUSATIONS:
             raise HTTPException(409, "the case is closed")
-        earned = conn.execute("SELECT count(*) FROM earned WHERE session = %s AND card = ANY(%s)",
-                              [x_session_id, list(evidence)]).fetchone()[0]
-        if body.suspect not in NPCS or earned != len(evidence):
+        told = dict(conn.execute("SELECT card, npc FROM earned WHERE session = %s AND card = ANY(%s)",
+                                 [x_session_id, list(evidence)]).fetchall())
+        if body.suspect not in NPCS or len(told) != len(evidence):
             raise HTTPException(400, "evidence must come from your notebook")
         culprit, proof, needed, epilogue = conn.execute(
             "SELECT culprit, evidence, evidence_needed, epilogue FROM solution").fetchone()
-        correct = body.suspect == culprit and len(evidence & set(proof)) >= needed
+        correct = body.suspect == culprit and is_proof(told, set(proof), needed)
         conn.execute("UPDATE sessions SET accusations = accusations + 1, solved = %s WHERE id = %s", [correct, x_session_id])
     # A wrong accusation is not told which half was wrong.
     return {"correct": correct, "accusations_left": 0 if correct else MAX_ACCUSATIONS - accusations - 1,

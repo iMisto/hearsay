@@ -1,16 +1,16 @@
 {
   "k": 10,
-  "query_prefix": true,
+  "query_prefix": false,
   "prefix_on_dev": {
     "without": {
       "n": 16,
       "recall_at_10": 0.875,
-      "mrr": 0.445
+      "mrr": 0.434
     },
     "with": {
       "n": 16,
       "recall_at_10": 0.875,
-      "mrr": 0.453
+      "mrr": 0.434
     }
   },
   "variants": {
@@ -18,25 +18,25 @@
       "dev": {
         "n": 16,
         "recall_at_10": 0.812,
-        "mrr": 0.583
+        "mrr": 0.581
       },
       "test": {
         "n": 38,
         "recall_at_10": 0.789,
-        "mrr": 0.446
+        "mrr": 0.445
       },
       "p50_ms": 132
     },
     "keyword": {
       "dev": {
         "n": 16,
-        "recall_at_10": 0.5,
-        "mrr": 0.294
+        "recall_at_10": 0.438,
+        "mrr": 0.273
       },
       "test": {
         "n": 38,
-        "recall_at_10": 0.447,
-        "mrr": 0.175
+        "recall_at_10": 0.421,
+        "mrr": 0.173
       },
       "p50_ms": 127
     },
@@ -44,17 +44,18 @@
       "dev": {
         "n": 16,
         "recall_at_10": 0.875,
-        "mrr": 0.453
+        "mrr": 0.434
       },
       "test": {
         "n": 38,
-        "recall_at_10": 0.842,
-        "mrr": 0.357
+        "recall_at_10": 0.816,
+        "mrr": 0.341
       },
       "p50_ms": 133
     }
   },
   "misses_test": [
+    "a06",
     "a09",
     "a16",
     "a19",

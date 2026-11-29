@@ -58,7 +58,7 @@ A deflection is a lead, so the routing logic doubles as quest design.
 
 ### Winning
 
-`case.yaml` names the culprit and the evidence cards. An accusation is correct when the suspect matches and at least two of the three attached cards are evidence cards. A CI check confirms the case is solvable: every evidence card is in the scope of at least one NPC.
+`case.yaml` names the culprit and the evidence cards. An accusation is correct when the suspect matches and at least two of the three attached cards are evidence cards, told by at least two different witnesses, so no single interview wins the case. A CI check confirms the case is solvable: every evidence card is in the scope of at least one NPC, and two evidence cards can come from two different witnesses.
 
 A session gets three accusations. A wrong one is not told which half was wrong, so the answer cannot be found by elimination. A correct one returns the epilogue, which is the only time the server tells the player what happened. The epilogue lives in `case.yaml`; ingestion copies the solution into the database, because `case.yaml` is not deployed.
 
@@ -186,7 +186,7 @@ Draft 3 reranked the top 15 with a small cross-encoder, kept 5, and let code cho
 - Outcome accuracy was 0.40 on the test split. The reranker often ranked the right card first while scoring it near zero, so no threshold separated answers from refusals. Four small rerankers, a finer threshold and a relative rule were tried; the best reached 0.72 on dev.
 - The reranker did not help retrieval either. Reranked top 5 found the right card for 0.71 of test questions; the plain hybrid top 10 found it for 0.82.
 
-With Claude making the call as described above, outcome accuracy is 0.94 on all 105 questions with Haiku answering, and 0.91 with Sonnet. The numbers are in `evals/results/`.
+With Claude making the call as described above, outcome accuracy is 0.91 on all 105 questions with Haiku answering, and 0.92 with Sonnet (run of 2026-11-29). The numbers are in `evals/results/`.
 
 ### Latency budget
 
@@ -222,7 +222,7 @@ A turn is saved only when it completes. A turn that fails part-way (the model ca
   - The inspector data sent to the browser lists in-scope candidates with their ranks, and out-of-scope candidates as a count only. Full detail needs `HEARSAY_DEBUG=1`, which is for local use and the Loom, never the public demo.
   - The MCP server runs locally over stdio and is not deployed.
 - Player input is untrusted text: it goes only in the user turn, never in the system prompt, and is capped at 300 characters.
-- The public demo has per-IP rate limits, a cap of 40 turns per session, and a daily spend cap. The counters live in Postgres, because serverless functions keep no memory between requests. Past a limit, NPCs answer with canned refusals.
+- The public demo has a limit of 60 turns per IP per hour, a cap of 40 turns per session, and a daily spend cap (`SPEND_CAP_USD`, default $2 a day, UTC, counted at the prices in `api/generate.py`). The counters live in Postgres (`ip_turns`, `spend`), because serverless functions keep no memory between requests. Past a limit, NPCs answer with canned refusals and no model is called.
 
 ## API (FastAPI)
 
@@ -408,7 +408,7 @@ If time runs short, cut in this order. None of these touch the eval tables, whic
 2. Whether the street needs Phaser. It is the default; with cut 1 and 2 applied, the street is a plain React picture with a button on each witness.
 3. Whether follow-up handling (previous question appended) is good enough. The golden set is single-turn, so this is judged by playing.
 4. Final case content and the culprit.
-5. Spend cap value for the public demo.
+5. Spend cap value for the public demo. The code defaults to $2 a day; the owner sets `SPEND_CAP_USD` on Vercel.
 6. Whether one Vercel project can hold both the web client and the Python function, or whether the client needs a second project rooted at `web/`. Not yet tried.
 8. Cold start when the database is also asleep. Neon suspends after 5 minutes idle; the 1.8 s cold request was measured with the database awake.
 7. How slow deflections and refusals feel in play, and whether the router should run on every turn in parallel to shorten them.

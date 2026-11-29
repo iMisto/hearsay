@@ -30,7 +30,7 @@ def test_letter_card():
 
 def test_blotter_cards():
     cards = {c.id: c for c in parse_blotter(LORE / "blotter.csv")}
-    assert len(cards) == 88
+    assert len(cards) == 89
     entry = cards["blotter-4466"]
     assert entry.type == "police_report"
     assert entry.scope == ("role:police",)
@@ -42,5 +42,5 @@ def test_blotter_cards():
 
 def test_archive_is_consistent():
     cards = load_archive()
-    assert len(cards) == 371
+    assert len(cards) == 372
     assert check_all(cards, load_npcs()) == []

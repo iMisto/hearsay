@@ -38,10 +38,11 @@ blotter-4373,1947-09-15,Sgt. O'Dea,4373,"Mrs. N. Daley, 40 Cannery Row, complain
 blotter-4379,1947-09-17,Det. Shaw,4379,"Burglary at Kessler's Ship Chandlery. Till forced, $60 taken. Entry by the rear window.",role:police
 blotter-4382,1947-09-18,Ptl. Tully,4382,"Front Street beat. 11:45 pm: Pier 9 gate open, lighter alongside, two trucks in the yard. 1:10 am: gate chained.",role:police
 blotter-4388,1947-09-20,Ptl. Brandt (Harbor),4388,Skiff found adrift off Pier 11. Towed to the police float. Owner unknown.,role:police
-blotter-4394,1947-09-22,Det. Malloy,4394,Girl of sixteen reported missing from Tolliver Street by her mother. Returned from Carroway by ferry on Tuesday. Closed.,role:police
+blotter-4394,1947-09-22,Det. Malloy,4394,Girl of sixteen reported missing from Tolliver Street by her mother.,role:police
 blotter-4397,1947-09-23,Ptl. Kowalski,4397,Rain. Two automobiles collided at Marsh and Front. No injuries.,role:police
+blotter-4398,1947-09-23,Det. Malloy,4394,Girl in entry 4394 returned from Carroway by ferry. Closed.,role:police
 blotter-4403,1947-09-25,Ptl. Tully,4403,"Front Street beat. 11:30 pm: Pier 9 gate open, lighter alongside. 12:45 am: gate chained. Nothing else to report.",role:police
-blotter-4406,1947-09-26,Sgt. O'Dea,4406,Leather bag found on the ferry and handed in. Contains a salesman's samples of buttons. Claimed by the owner on Saturday.,role:police
+blotter-4406,1947-09-26,Sgt. O'Dea,4406,Leather bag found on the ferry and handed in. Contains a salesman's samples of buttons.,role:police
 blotter-4412,1947-09-28,Ptl. Kowalski,4412,Drunk on the Millbrook platform at Union Depot. Held overnight.,role:police
 blotter-4415,1947-09-29,Det. Shaw,4379,Kessler burglary: a youth of Cannery Row arrested with $22 and a marked bill. Charged.,role:police
 blotter-4418,1947-09-30,Det. Malloy,4418,The Customs House asks the precinct to report any night landings seen on the Front Street beat. Noted.,role:police
@@ -62,7 +63,7 @@ blotter-4452,1947-10-11,Sgt. O'Dea,4452,"Customs officers with two patrolmen ent
 blotter-4453,1947-10-11,Ptl. Tully,4452,Front Street beat. Crowd outside the Anchor Tavern after the customs seizure. Dispersed by eleven.,role:police
 blotter-4455,1947-10-12,Ptl. Brandt (Harbor),4455,Harbor. The customs launch asks for a berth at the police float. Granted by Capt. Reardon.,role:police
 blotter-4458,1947-10-13,Ptl. Tully,4458,Front Street beat. All pier gates chained. Nothing to report.,role:police
-blotter-4460,1947-10-13,Sgt. O'Dea,4460,"Bicycle reported stolen outside Dot's Diner, Front and Marsh. Owner E. Pruitt, newsboy. Recovered Tuesday behind the fish market.",role:police
+blotter-4460,1947-10-13,Sgt. O'Dea,4460,"Bicycle reported stolen outside Dot's Diner, Front and Marsh. Owner E. Pruitt, newsboy.",role:police
 blotter-4461,1947-10-14,Sgt. O'Dea,4460,Bicycle in entry 4460 recovered behind the fish market. Returned to the owner.,role:police
 blotter-4463,1947-10-14,Ptl. Kowalski,4463,Marsh Street beat. Heavy fog. A streetcar and a taxi collided at Marsh and Tolliver at 9:15 pm. No injuries.,role:police
 blotter-4464,1947-10-14,Ptl. Brandt (Harbor),4464,Harbor. Ferry tied up after the 8:40 crossing on account of fog. Patrol launch kept at the float all night.,role:police

@@ -5,6 +5,7 @@ Skipped without DATABASE_URL. The database must already be ingested.
 
 import json
 import os
+import uuid
 from types import SimpleNamespace
 
 import pytest
@@ -73,7 +74,8 @@ def play(monkeypatch):
     def start(claude):
         monkeypatch.setattr(api, "_client", lambda: claude)
         client = TestClient(api.app)
-        headers = {"X-Session-Id": client.post("/sessions").json()["session"]}
+        # A fresh address per test, so the per-IP limit never carries over between runs.
+        headers = {"X-Session-Id": client.post("/sessions").json()["session"], "X-Forwarded-For": f"test-{uuid.uuid4()}"}
 
         def talk(npc, question):
             response = client.post(f"/npcs/{npc}/talk", json={"question": question}, headers=headers)
@@ -160,6 +162,17 @@ def test_claude_is_sent_only_what_the_witness_will_tell(play):
         assert withheld.body[:60] not in json.dumps([c["messages"] for c in claude.calls])
 
 
+@pytest.mark.parametrize("limit", ["IP_TURNS_PER_HOUR", "SPEND_CAP"])
+def test_past_a_limit_the_witness_refuses_without_calling_claude(play, monkeypatch, limit):
+    claude = FakeClaude("He left at eleven, hon.", cite=True)
+    client, headers, talk = play(claude)
+    monkeypatch.setattr(api, limit, 0)
+    events = talk("rosie", "When did Walter leave on Tuesday?")
+    assert events[-1][1] == {"outcome": "refuse", "limit": True, "turns_left": api.MAX_TURNS}
+    assert said(events) in api.NPCS["rosie"]["canned_refusals"] and claude.calls == []
+    assert client.get("/notebook", headers=headers).json()["cards"] == []
+
+
 def test_an_accusation_takes_only_earned_cards(play):
     client, headers, talk = play(FakeClaude("He left at eleven, hon.", cite=True))
     assert client.post("/accuse", json={"suspect": "rosie", "evidence": ["truth-1"]}, headers=headers).status_code == 400
@@ -170,3 +183,10 @@ def test_an_accusation_takes_only_earned_cards(play):
         verdict = client.post("/accuse", json={"suspect": suspect, "evidence": [card["id"]]}, headers=headers).json()
         assert verdict == {"correct": False, "accusations_left": left, "epilogue": None}
     assert client.post("/accuse", json={"suspect": "rosie", "evidence": [card["id"]]}, headers=headers).status_code == 409
+
+
+def test_proof_needs_two_witnesses():
+    proof = {"a", "b", "c"}
+    assert api.is_proof({"a": "ida", "b": "rosie"}, proof, 2)
+    assert not api.is_proof({"a": "malloy", "b": "malloy"}, proof, 2)
+    assert not api.is_proof({"a": "ida", "x": "rosie"}, proof, 2)

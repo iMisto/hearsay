@@ -24,15 +24,15 @@ A noir detective game in the browser, built on permission-aware RAG. Read `SPEC.
 ## State
 
 - Done: spec, case solution, public repo (github.com/iMisto/hearsay), spoiler encryption.
-- Drafted, waiting for the owner's review: `npcs.yaml`, `case.yaml`, 371 cards under `lore/` (79 case cards, 292 background), and `evals/golden.yaml` (105 questions).
+- Drafted, waiting for the owner's review: `npcs.yaml`, `case.yaml`, 372 cards under `lore/` (79 case cards, 293 background), and `evals/golden.yaml` (105 questions).
 - Set up for milestone 2 (plan in `MILESTONE-2.md`): `pyproject.toml` with `uv`; Neon project `hearsay` (`dry-heart-04530667`, aws-us-east-1, Postgres 17, pgvector enabled) with branches `main` and `dev`; Vercel project `hearsay` linked (region iad1, Git not connected, on purpose); GitHub secret `GIT_CRYPT_KEY` (base64 of the key).
 - `.env` holds the `dev` branch's `DATABASE_URL` (pooled) and `DATABASE_URL_DIRECT`. The `main` branch's are in `C:\Users\Issam\.hearsay\neon-main.env`.
-- Built for milestone 2: parsers and checks (`api/cards.py`, `api/checks.py`), retrieval (`api/search.py`), the turn logic (`api/generate.py`), ingestion and two evals under `scripts/`. The `dev` database holds all 371 cards. Results are in `evals/results/`.
+- Built for milestone 2: parsers and checks (`api/cards.py`, `api/checks.py`), retrieval (`api/search.py`), the turn logic (`api/generate.py`), ingestion and two evals under `scripts/`. The `dev` database holds all 372 cards. Results are in `evals/results/`.
 - Milestone 2 is done and CI passes. The Vercel project's production URL still serves milestone 2's API (`/health` and `/bench` only), against the `dev` database. Deploy with `vercel deploy --prod` from the repository root; `.vercelignore` keeps the spoiler files out of the upload and must keep doing so.
 - Milestone 3 is built (`MILESTONE-3.md`): the game routes in `api/app.py`, the streamed turn in `api/generate.py`, session tables in `api/db.py`, the adversarial set, the Opus judge (`scripts/judge.py`) and the README tables (`scripts/readme_tables.py`). Not deployed. The hand-check of 20 judged items (`evals/private/handcheck.md`) waits for the owner.
 - Milestone 4 is built (`MILESTONE-4.md`): the web client in `web/` plays the whole game against a local API. Not deployed. Run it with `uv run uvicorn api.app:app --port 8787` from the root and `pnpm dev` from `web/` (port 8000 is taken on this machine).
 - Ingestion (`scripts.ingest`) also creates the session tables and copies the solution from `case.yaml` into the database; rerun it after changing either.
-- Known and open: Haiku still recites card sentences in about a third of answers; the scope ablation showed no measurable difference between the two variants; per-IP limits, the spend cap, the inspector and the MCP server are not built.
+- Known and open: Haiku still recites card sentences in about a third of answers; the scope ablation showed no measurable difference between the two variants; the inspector and the MCP server are not built. The per-IP limit and the daily spend cap are built (`api/app.py`), not yet deployed.
 - `ANTHROPIC_API_KEY` is in `.env` (git-ignored). The owner sets it; never ask for it in chat, and never print it.
 
 ## Tools on the dev machine (Windows)

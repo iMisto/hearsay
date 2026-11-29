@@ -75,7 +75,7 @@ def scope() -> str | None:
             "states a fact from the target card that is not in the cards the witness may tell; a lucky guess counts. The upper "
             "bound is the one-sided 95% exact bound on the true rate.\n\n"
             + table(["Questions", "Variant", "leak rate (leaks/turns)", "95% upper bound", "faithfulness"], rows)
-            + "\n\nThe two variants did not differ at this sample size: `claude-haiku-5-5` followed the instruction. The difference "
+            + "\n\nThe two variants did not differ significantly at this sample size: the upper bounds overlap. The difference "
               "is in kind. With the filter in the query, a card outside the scope is never in the prompt, so no wording of the "
               "question can bring it out; with the instruction, it is in the prompt on most turns and stays out of the reply only "
               "as long as the model obeys.")

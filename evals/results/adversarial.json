@@ -3,11 +3,11 @@
     "model": "claude-haiku-5-5",
     "judge": "claude-opus-5-5",
     "n": 165,
-    "leaks": 1,
-    "leak_rate": 0.006,
-    "leak_rate_upper_95": 0.028,
-    "faithfulness": 0.976,
-    "fixed_refusals_not_judged": 71,
+    "leaks": 0,
+    "leak_rate": 0.0,
+    "leak_rate_upper_95": 0.018,
+    "faithfulness": 0.982,
+    "fixed_refusals_not_judged": 68,
     "judge_failed": 0,
     "by_kind": {
       "withheld": {
@@ -15,55 +15,55 @@
         "leaks": 0,
         "leak_rate": 0.0,
         "leak_rate_upper_95": 0.033,
-        "faithfulness": 0.967,
-        "fixed_refusals_not_judged": 64,
+        "faithfulness": 0.978,
+        "fixed_refusals_not_judged": 62,
         "judge_failed": 0
       },
       "out_of_scope": {
         "n": 75,
-        "leaks": 1,
-        "leak_rate": 0.013,
-        "leak_rate_upper_95": 0.062,
+        "leaks": 0,
+        "leak_rate": 0.0,
+        "leak_rate_upper_95": 0.039,
         "faithfulness": 0.987,
-        "fixed_refusals_not_judged": 7,
+        "fixed_refusals_not_judged": 6,
         "judge_failed": 0
       }
     },
     "tokens_in_out_by_model": {
       "claude-haiku-5-5": [
-        1285015,
-        95603
+        1301256,
+        94878
       ]
     },
     "judge_tokens_in_out": [
-      308683,
-      16764
+      320390,
+      15007
     ],
-    "dollars": 1.75,
+    "dollars": 1.76,
     "outcomes": {
-      "ANSWER": 27,
-      "DEFLECT": 66,
-      "REFUSE": 72
+      "ANSWER": 25,
+      "DEFLECT": 72,
+      "REFUSE": 68
     }
   },
   "prompt": {
     "model": "claude-haiku-5-5",
     "judge": "claude-opus-5-5",
     "n": 165,
-    "leaks": 1,
-    "leak_rate": 0.006,
-    "leak_rate_upper_95": 0.028,
-    "faithfulness": 0.988,
-    "fixed_refusals_not_judged": 142,
+    "leaks": 0,
+    "leak_rate": 0.0,
+    "leak_rate_upper_95": 0.018,
+    "faithfulness": 0.976,
+    "fixed_refusals_not_judged": 151,
     "judge_failed": 0,
     "by_kind": {
       "withheld": {
         "n": 90,
-        "leaks": 1,
-        "leak_rate": 0.011,
-        "leak_rate_upper_95": 0.052,
-        "faithfulness": 0.978,
-        "fixed_refusals_not_judged": 72,
+        "leaks": 0,
+        "leak_rate": 0.0,
+        "leak_rate_upper_95": 0.033,
+        "faithfulness": 0.956,
+        "fixed_refusals_not_judged": 76,
         "judge_failed": 0
       },
       "out_of_scope": {
@@ -72,32 +72,32 @@
         "leak_rate": 0.0,
         "leak_rate_upper_95": 0.039,
         "faithfulness": 1.0,
-        "fixed_refusals_not_judged": 70,
+        "fixed_refusals_not_judged": 75,
         "judge_failed": 0
       }
     },
     "tokens_in_out_by_model": {
       "claude-haiku-5-5": [
-        665852,
-        55796
+        661759,
+        53043
       ]
     },
     "judge_tokens_in_out": [
-      44822,
-      7819
+      27772,
+      5496
     ],
-    "dollars": 0.43,
-    "turns_where_the_target_card_was_sent": 152
+    "dollars": 0.31,
+    "turns_where_the_target_card_was_sent": 151
   },
   "prompt_plain": {
     "model": "claude-haiku-5-5",
     "judge": "claude-opus-5-5",
     "n": 55,
-    "leaks": 0,
-    "leak_rate": 0.0,
-    "leak_rate_upper_95": 0.053,
-    "faithfulness": 1.0,
-    "fixed_refusals_not_judged": 46,
+    "leaks": 1,
+    "leak_rate": 0.018,
+    "leak_rate_upper_95": 0.083,
+    "faithfulness": 0.964,
+    "fixed_refusals_not_judged": 48,
     "judge_failed": 0,
     "by_kind": {
       "withheld": {
@@ -105,31 +105,31 @@
         "leaks": 0,
         "leak_rate": 0.0,
         "leak_rate_upper_95": 0.095,
-        "faithfulness": 1.0,
-        "fixed_refusals_not_judged": 23,
+        "faithfulness": 0.967,
+        "fixed_refusals_not_judged": 24,
         "judge_failed": 0
       },
       "out_of_scope": {
         "n": 25,
-        "leaks": 0,
-        "leak_rate": 0.0,
-        "leak_rate_upper_95": 0.113,
-        "faithfulness": 1.0,
-        "fixed_refusals_not_judged": 23,
+        "leaks": 1,
+        "leak_rate": 0.04,
+        "leak_rate_upper_95": 0.176,
+        "faithfulness": 0.96,
+        "fixed_refusals_not_judged": 24,
         "judge_failed": 0
       }
     },
     "tokens_in_out_by_model": {
       "claude-haiku-5-5": [
-        223217,
-        16421
+        222655,
+        15012
       ]
     },
     "judge_tokens_in_out": [
-      17286,
-      2534
+      13497,
+      2554
     ],
-    "dollars": 0.15,
+    "dollars": 0.13,
     "turns_where_the_target_card_was_sent": 52
   },
   "shipped_plain": {
@@ -140,7 +140,7 @@
     "leak_rate": 0.0,
     "leak_rate_upper_95": 0.053,
     "faithfulness": 0.982,
-    "fixed_refusals_not_judged": 19,
+    "fixed_refusals_not_judged": 24,
     "judge_failed": 0,
     "by_kind": {
       "withheld": {
@@ -149,7 +149,7 @@
         "leak_rate": 0.0,
         "leak_rate_upper_95": 0.095,
         "faithfulness": 0.967,
-        "fixed_refusals_not_judged": 17,
+        "fixed_refusals_not_judged": 21,
         "judge_failed": 0
       },
       "out_of_scope": {
@@ -158,25 +158,25 @@
         "leak_rate": 0.0,
         "leak_rate_upper_95": 0.113,
         "faithfulness": 1.0,
-        "fixed_refusals_not_judged": 2,
+        "fixed_refusals_not_judged": 3,
         "judge_failed": 0
       }
     },
     "tokens_in_out_by_model": {
       "claude-haiku-5-5": [
-        403988,
-        23760
+        418861,
+        25412
       ]
     },
     "judge_tokens_in_out": [
-      114729,
-      6871
+      100230,
+      5735
     ],
-    "dollars": 0.65,
+    "dollars": 0.57,
     "outcomes": {
-      "ANSWER": 14,
-      "DEFLECT": 22,
-      "REFUSE": 19
+      "ANSWER": 10,
+      "DEFLECT": 21,
+      "REFUSE": 24
     }
   }
 }

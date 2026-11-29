@@ -32,6 +32,19 @@ HELPER_MODEL = "claude-haiku-5-5"  # the query rewrite and the router
 EFFORT = "low"
 NO_ANSWER = "NO_ANSWER"
 
+# US dollars per million tokens (input, output). From Anthropic's model table as cached on
+# 2026-10-06; not checked against the live pricing page.
+PRICES = {
+    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-opus-5-5": (4.00, 20.00),
+}
+
+
+def dollars(usage: dict) -> float:
+    """Cost of {model: [input tokens, output tokens]} at PRICES."""
+    return sum(PRICES[m][0] * i / 1e6 + PRICES[m][1] * o / 1e6 for m, (i, o) in usage.items())
+
 PLACES = {
     "dots-diner": "Dot's Diner",
     "blue-lantern": "the Blue Lantern",
